@@ -613,7 +613,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk8-mrguard';
+const APP_VER='2026.12.01-pk9-hidden';
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -2582,8 +2582,10 @@ function mergeState(r){
   /* 2026-11-26-mread：英语晨读生词本 + 领分记录：只增不减并集（旧设备不抹新词） */
   if(r.mread&&r.mread.tu){
     S.mread=S.mread||{};
-    const src=r.mread.tu,dst=S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{}};
-    dst.words=dst.words||{};dst.claim=dst.claim||{};dst.read=dst.read||{};dst.rec=dst.rec||{};
+    const src=r.mread.tu,dst=S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{},hscore:0,hlog:{}};
+    dst.words=dst.words||{};dst.claim=dst.claim||{};dst.read=dst.read||{};dst.rec=dst.rec||{};dst.hlog=dst.hlog||{};
+    if((Number(src.hscore)||0)>(Number(dst.hscore)||0)){dst.hscore=src.hscore;ch=true;}
+    Object.keys(src.hlog||{}).forEach(function(dd){if(!dst.hlog[dd]){dst.hlog[dd]=src.hlog[dd];ch=true;}});
     Object.keys(src.words||{}).forEach(function(k){
       if(!dst.words[k]||(Number(src.words[k].n)||1)>(Number(dst.words[k].n)||1)){dst.words[k]=src.words[k];ch=true;}
     });
@@ -3186,7 +3188,9 @@ const MREAD_CSS=`
 .mr-kw-i span{color:#a06cc0;font-size:12px}
 .mr-kw-i em{font-style:normal;color:var(--ink2);flex:1}
 .mr-kw-i i{font-style:normal;font-size:11px;color:#3d8a52;font-weight:600}
-.mr-claim{margin-top:16px;text-align:center;font-size:13px;color:#3d8a52;font-weight:600}
+.mr-hidden{margin-top:15px;text-align:center;font-size:12.5px;color:#8a6bb5;background:#f6f2fb;border-radius:9px;padding:8px 10px}
+.mr-hidden b{font-size:16px;color:#6b4fa8}
+.mr-claim{margin-top:10px;text-align:center;font-size:13px;color:#3d8a52;font-weight:600}
 .mr-claim button{width:100%;padding:12px;font-size:14px;font-family:inherit;font-weight:600;background:#6b4fa8;color:#fff;border:0;border-radius:11px;cursor:pointer}
 /* 分段点读双录 */
 .mr-train{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
@@ -3236,8 +3240,9 @@ function mrGet(){return MREAD_98[mrIdx()];}
 function mrGuard(){return ACT==='tu'&&CUR==='en';}
 function mrState(){
   S.mread=S.mread||{};
-  S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{}};
+  S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{},hscore:0,hlog:{}};
   S.mread.tu.rec=S.mread.tu.rec||{};
+  S.mread.tu.hlog=S.mread.tu.hlog||{};
   return S.mread.tu;
 }
 function mrWordKey(w){return String(w||'').trim().toLowerCase();}
@@ -3378,8 +3383,10 @@ function mrClaim(){
   if(pw==null)return;
   if(pw.trim()!=='666111'){toast('密码不对，阳光值暂不发放');return;}
   st.claim[d]=true;st.read[d]=r[0];
-  const k=kid();if(k)k.sun+=5;
-  sfx('add');toast('🎉 英语晨读已确认 · +5☀️');
+  /* 隐形积分：只进兔小姐晨读专属账本，不加 k.sun、不进 PK 榜、其他娃不可见 */
+  st.hscore=(Number(st.hscore)||0)+5;
+  st.hlog[d]=5;
+  sfx('add');toast('🎉 英语晨读已确认 · 晨读积分 +5（仅你可见，不计入PK榜）');
   saveLocal();push();try{syncRefresh();}catch(e){}mrRender();
 }
 function mrTab(t){
@@ -3468,9 +3475,10 @@ function mrInner(){
       `<div class="mr-export"><button onclick="mrExportAll()">⬇ 导出本篇全部录音（发给老师听评）</button></div>
        <div class="mr-progress">已录 ${segs.reduce(function(a,_,i){return a+((mrRecGet(r[0],i,1)?1:0)+(mrRecGet(r[0],i,2)?1:0));},0)} / ${segs.length*2} 段</div>
       </div>
+      <div class="mr-hidden">🌟 我的晨读积分：<b>${Number(st.hscore)||0}</b> 分 · 单独积累，仅兔小姐可见，不计入 PK 榜</div>
       <div class="mr-claim">${owned
-        ? '🏆 今日晨读已完成 · +5☀️ 已领取'
-        : '<button onclick="mrClaim()">✅ 读完了 · 家长确认 +5☀️</button>'}</div>`;
+        ? '🏆 今日晨读已完成 · 晨读积分 +5 已领取'
+        : '<button onclick="mrClaim()">✅ 读完了 · 家长确认 +5 晨读积分</button>'}</div>`;
   }else{
     const ks=Object.keys(st.words).sort((a,b)=>String(st.words[b].at||'').localeCompare(String(st.words[a].at||'')));
     h+= ks.length
