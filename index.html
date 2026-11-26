@@ -613,7 +613,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk7-mread2';
+const APP_VER='2026.12.01-pk8-mrguard';
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -3232,6 +3232,8 @@ function mrIdx(){
   return ((day%MREAD_98.length)+MREAD_98.length)%MREAD_98.length;
 }
 function mrGet(){return MREAD_98[mrIdx()];}
+/* 统一身份守卫：晨读板块所有操作只对「兔小姐 + 英语」生效，防止控制台绕过 */
+function mrGuard(){return ACT==='tu'&&CUR==='en';}
 function mrState(){
   S.mread=S.mread||{};
   S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{}};
@@ -3249,17 +3251,20 @@ function mrJs(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").
 
 /* ── 生词本 ── */
 function mrAddWord(line,src){
+  if(!mrGuard())return;
   const p=mrParseWord(line),st=mrState(),k=mrWordKey(p.w);
   if(st.words[k]){toast('这个词已经在生词本里啦');return;}
   st.words[k]={w:p.w,ipa:p.ipa,cn:p.cn,src:src||'',at:today(),n:1};
   saveLocal();push();sfx('add');toast('⭐ 已收入生词本：'+p.w);mrRender();
 }
 function mrToggleMastered(k){
+  if(!mrGuard())return;
   const st=mrState();if(!st.words[k])return;
   st.words[k].n=(st.words[k].n===9?1:9);
   saveLocal();push();mrRender();
 }
 function mrDelWord(k){
+  if(!mrGuard())return;
   const st=mrState();if(!st.words[k])return;
   if(!confirm('从生词本移除「'+st.words[k].w+'」？'))return;
   delete st.words[k];saveLocal();push();toast('已从生词本移除');mrRender();
@@ -3284,6 +3289,7 @@ function mrRecMeta(n,seg,key){
   return (rec[n]&&rec[n][seg]&&rec[n][seg][key])||'';
 }
 function mrRecDel(n,seg,take){
+  if(!mrGuard())return;
   const rec=mrState().rec;
   if(rec[n]&&rec[n][seg]){delete rec[n][seg]['t'+take];delete rec[n][seg]['mime'+take];delete rec[n][seg]['at'+take];}
   saveLocal();push();mrRender();toast('已删除第'+take+'遍录音');
@@ -3292,6 +3298,7 @@ function mrRecDel(n,seg,take){
 /* ── 独立录音器（不碰语文背诵的 recToggle） ── */
 let MR2=null,MR2chunks=[],MR2id=null,MR2timer=null,MR2stream=null;
 function mrRecToggle(n,seg,take){
+  if(!mrGuard())return;
   const id='mr-'+n+'-'+seg+'-'+take;
   if(MR2&&MR2id===id){mrRecStop();return;}
   if(MR2)mrRecStop();
@@ -3329,6 +3336,7 @@ function mrRecStop(){
   MR2=null;MR2stream=null;MR2id=null;MR2chunks=[];
 }
 function mrPlayRec(n,seg,take){
+  if(!mrGuard())return;
   const d=mrRecGet(n,seg,take);
   if(!d){toast('还没有录第'+take+'遍');return;}
   try{const a=new Audio(d);a.play().catch(function(){toast('播放失败，先点一下页面再试');});}catch(e){}
@@ -3338,12 +3346,14 @@ function mrDownload(dataUrl,name){
   try{const a=document.createElement('a');a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){}
 }
 function mrExportOne(n,seg,take){
+  if(!mrGuard())return;
   const d=mrRecGet(n,seg,take);if(!d){toast('第'+take+'遍还没录');return;}
   const mime=mrRecMeta(n,seg,'mime'+take);
   const title=String(mrGet()[1]).replace(/[^A-Za-z0-9]/g,'_');
   mrDownload(d,'晨读'+n+'_'+title+'_段'+seg+'_第'+take+'遍.'+mrExt(mime));
 }
 function mrExportAll(){
+  if(!mrGuard())return;
   const n=mrGet()[0],rec=mrState().rec[n]||{};let cnt=0;
   Object.keys(rec).forEach(function(seg){
     [1,2].forEach(function(t){
@@ -3356,10 +3366,12 @@ function mrExportAll(){
 
 /* ── 点读 & 积分 ── */
 function mrPlaySeg(si){
+  if(!mrGuard())return;
   const segs=mrSegments(mrGet()[2]);const text=segs[si]||'';
   if(!text)return;toast('🔊 标准点读 1 遍');speak(text);
 }
 function mrClaim(){
+  if(!mrGuard())return;
   const st=mrState(),d=today(),r=mrGet();
   if(st.claim[d]){toast('今天的晨读已经领过啦，明天再来～');return;}
   const pw=prompt('🔐 家长确认 · 英语晨读\n\n请确认孩子已完整朗读今日美文：\n《'+r[1]+'》\n\n确认无误请输入家长密码，通过 +5☀️：');
@@ -3370,15 +3382,19 @@ function mrClaim(){
   sfx('add');toast('🎉 英语晨读已确认 · +5☀️');
   saveLocal();push();try{syncRefresh();}catch(e){}mrRender();
 }
-function mrTab(t){window.__MRTAB__=t;render();}
-function mrToggleZh(){const z=document.getElementById('mrZh');if(z)z.classList.toggle('hide');}
+function mrTab(t){
+  if(!mrGuard())return;window.__MRTAB__=t;render();}
+function mrToggleZh(){
+  if(!mrGuard())return;const z=document.getElementById('mrZh');if(z)z.classList.toggle('hide');}
 function mrReadSent(){
+  if(!mrGuard())return;
   const r=mrGet(),sents=r[2].match(/[^.!?]+[.!?]+/g)||[r[2]];
   const box=document.getElementById('mrSentBox');if(!box)return;
   box.innerHTML='<div class="mr-sents">'+sents.map((s,i)=>
     '<div class="mr-s" onclick="speak(this.textContent.replace(/^\\d+\\.\\s*/,\'\'))">'+(i+1)+'. '+s.trim()+'</div>').join('')+'</div>';
 }
 function mrPlayAll(){
+  if(!mrGuard())return;
   const r=mrGet(),sents=r[2].match(/[^.!?]+[.!?]+/g)||[r[2]];
   if(window.__MRPLAY__){window.__MRPLAY__=false;toast('已停止连续朗读');return;}
   window.__MRPLAY__=true;toast('🔊 连续朗读开始，再点一次可停止');let i=0;
@@ -3389,6 +3405,7 @@ function mrPlayAll(){
   })();
 }
 function mrRender(){
+  if(!mrGuard())return;
   if(CUR!=='en'||ACT!=='tu')return;
   const box=document.getElementById('mrBox');if(!box)return;
   box.innerHTML=mrInner();
