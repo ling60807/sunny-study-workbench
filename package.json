@@ -1,0 +1,8 @@
+{
+  "name": "sunshine-study-station-pk",
+  "version": "1.0.0",
+  "description": "六升七全学科5人PK学习工作台",
+  "scripts": {
+    "start": "python main.py"
+  }
+}

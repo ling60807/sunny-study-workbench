@@ -1,0 +1,26 @@
+# 隐私与凭证：绝不上传
+.ssh/
+serveo_fixed.conf
+
+# 运行数据：每天在变，不进版本库
+state.json
+数据备份/
+__pycache__/
+*.pyc
+*.log
+
+# 生成的二维码：守护脚本可随时重建
+扫码进入-公网二维码.png
+扫码进入-家里WiFi二维码.png
+当前公网链接.txt
+⚠️链接已更新_请重发二维码.txt
+
+# 大体积资源：本地源文件可恢复
+globe.html
+videos/
+qimg/
+ink/
+photos/
+
+# WorkBuddy 内部数据
+.workbuddy/

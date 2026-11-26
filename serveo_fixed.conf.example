@@ -1,0 +1,6 @@
+{
+  "_说明": "固定公网域名配置模板。复制本文件为 serveo_fixed.conf 并填好 host/key 后，守护脚本会自动用固定子域名建隧道，扫码地址永久不变。",
+  "_步骤": "1) 浏览器打开 https://console.serveo.net 用 GitHub 账号登录；2) 在 SSH Keys 页添加本机公钥（见本目录 .ssh/serveo_ed25519.pub）；3) 在 Domains 页预留一个固定主机名，例如 sunny-pk；4) 把 host 改成你预留的名字，key 保持默认，重命名为 serveo_fixed.conf 即生效。",
+  "host": "sunny-pk",
+  "key": ".ssh/serveo_ed25519"
+}
