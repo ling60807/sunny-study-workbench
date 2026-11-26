@@ -613,7 +613,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk9-hidden';
+const APP_VER='2026.12.01-pk10-review';
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -781,6 +781,11 @@ const SUBJECTS=[
       {q:'《卖油翁》的作者是谁（七下）？',a:['欧阳修'],h:'《卖油翁》作者欧阳修。'}
     ]}},
   ]},
+  /* 1-6年级回顾：六上六下诗文实际打卡滚完一遍后解锁，每日2条轮转，每项+5计入PK */
+  {n:'【回顾】1-6年级古诗词（每天2首·滚完解锁）',daily:true,gen:'rvpoem',needRoll:true,sun:5,t:[]},
+  {n:'【回顾】1-6年级古文（每天2篇·滚完解锁）',daily:true,gen:'rvprose',needRoll:true,sun:5,t:[]},
+  {n:'【回顾】1-6年级日积月累（每天2条·滚完解锁）',daily:true,gen:'rvaccum',needRoll:true,sun:5,t:[]},
+  {n:'【回顾】1-6年级字词积累（每天2组·滚完解锁）',daily:true,gen:'rvwords',needRoll:true,sun:5,t:[]},
  ]},
 {id:'ma',name:'数学',color:'#6B8EA8',
  units:[
@@ -1951,7 +1956,168 @@ function genPoem(ds){
   const i1=((base*2)%n+n)%n, i2=((base*2+1)%n+n)%n;
   return [pool[i1],pool[i2]];
 }
-function buildGen(u){const ds=today();if(u.gen==='poem')return genPoem(ds);if(u.gen==='medium')return genMedium(ds);if(u.gen==='high')return genHigh(ds);if(u.gen==='schard')return genSchard(ds);if(u.gen==='calcu')return genCalcu(ds);if(u.gen==='sc6d')return genSc6d(ds);if(u.gen==='en6d')return genEn6d(ds);return [];}
+/* ═══════════ 1-6年级语文回顾（v-pk10，六上六下滚完后解锁） ═══════════
+   四类内容：古诗词 / 古文 / 日积月累 / 字词积累。
+   判定「六上六下滚完一遍」：遍历历史每日古诗任务(ch-0-t-日期)，
+   统计 genPoem 池(29首)被实际打卡覆盖的篇数，覆盖全部即解锁。 */
+const RV_POEMS=[
+["一上·《咏鹅》骆宾王","鹅，鹅，鹅，曲项向天歌。\n白毛浮绿水，红掌拨清波。","骆宾王七岁所作。易错：「曲项」弯着脖子；「拨」划动。"],
+["一上·《江南》汉乐府","江南可采莲，莲叶何田田。\n鱼戏莲叶间。\n鱼戏莲叶东，鱼戏莲叶西，鱼戏莲叶南，鱼戏莲叶北。","汉乐府民歌。易错：「田田」荷叶茂盛；「戏」嬉戏。"],
+["一上·《画》王维","远看山有色，近听水无声。\n春去花还在，人来鸟不惊。","谜语诗，谜底是画。易错：「色」颜色；「惊」惊动。"],
+["一上·《悯农（其二）》李绅","锄禾日当午，汗滴禾下土。\n谁知盘中餐，粒粒皆辛苦。","劝珍惜粮食。易错：「锄禾」用锄头松土；「皆」都。"],
+["一上·《古朗月行（节选）》李白","小时不识月，呼作白玉盘。\n又疑瑶台镜，飞在青云端。","写童年对月亮的想象。易错：「呼作」叫作；「疑」怀疑、以为。"],
+["一上·《风》李峤","解落三秋叶，能开二月花。\n过江千尺浪，入竹万竿斜。","谜语诗，谜底是风。易错：「解」能够；「三秋」秋季三个月。"],
+["二上·《梅花》王安石","墙角数枝梅，凌寒独自开。\n遥知不是雪，为有暗香来。","赞梅花凌寒傲骨。易错：「凌寒」冒着严寒；「遥」远远地。"],
+["二上·《小儿垂钓》胡令能","蓬头稚子学垂纶，侧坐莓苔草映身。\n路人借问遥招手，怕得鱼惊不应人。","写小孩钓鱼的天真。易错：「稚子」小孩；「垂纶」钓鱼；「莓苔」青苔。"],
+["二上·《登鹳雀楼》王之涣","白日依山尽，黄河入海流。\n欲穷千里目，更上一层楼。","寓站得高看得远。易错：「依」依傍；「穷」尽、极。"],
+["二上·《望庐山瀑布》李白","日照香炉生紫烟，遥看瀑布挂前川。\n飞流直下三千尺，疑是银河落九天。","夸张写瀑布。易错：「香炉」香炉峰；「九天」天的最高处。"],
+["二上·《江雪》柳宗元","千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。","写孤寂清冷。易错：「绝」断绝；「径」小路；「蓑笠」蓑衣斗笠。"],
+["二下·《村居》高鼎","草长莺飞二月天，拂堤杨柳醉春烟。\n儿童散学归来早，忙趁东风放纸鸢。","写春景与放风筝。易错：「拂堤」轻拂堤岸；「纸鸢」风筝。"],
+["二下·《咏柳》贺知章","碧玉妆成一树高，万条垂下绿丝绦。\n不知细叶谁裁出，二月春风似剪刀。","咏柳咏春。易错：「碧玉」喻柳叶；「丝绦」丝带；「裁」剪裁。"],
+["二下·《晓出净慈寺送林子方》杨万里","毕竟西湖六月中，风光不与四时同。\n接天莲叶无穷碧，映日荷花别样红。","写西湖六月荷景。易错：「毕竟」终归；「四时」四季。"],
+["二下·《绝句》杜甫","两个黄鹂鸣翠柳，一行白鹭上青天。\n窗含西岭千秋雪，门泊东吴万里船。","对仗工整。易错：「含」包含；「泊」停泊。"],
+["二下·《悯农（其一）》李绅","春种一粒粟，秋收万颗子。\n四海无闲田，农夫犹饿死。","写农民辛劳与不公。易错：「粟」谷子；「犹」还、仍然。"],
+["三上·《山行》杜牧","远上寒山石径斜，白云生处有人家。\n停车坐爱枫林晚，霜叶红于二月花。","赞秋枫。易错：「坐」因为；「霜叶」经霜的枫叶。"],
+["三上·《赠刘景文》苏轼","荷尽已无擎雨盖，菊残犹有傲霜枝。\n一年好景君须记，最是橙黄橘绿时。","勉励友人。易错：「擎」举；「傲霜」不怕霜。"],
+["三上·《夜书所见》叶绍翁","萧萧梧叶送寒声，江上秋风动客情。\n知有儿童挑促织，夜深篱落一灯明。","写秋夜思乡。易错：「萧萧」风声；「挑促织」捉蟋蟀；「篱落」篱笆。"],
+["三上·《望天门山》李白","天门中断楚江开，碧水东流至此回。\n两岸青山相对出，孤帆一片日边来。","写长江壮阔。易错：「中断」从中断开；「回」回旋。"],
+["三上·《饮湖上初晴后雨》苏轼","水光潋滟晴方好，山色空蒙雨亦奇。\n欲把西湖比西子，淡妆浓抹总相宜。","以西子喻西湖。易错：「潋滟」水波闪动；「空蒙」细雨迷蒙。"],
+["三下·《绝句》杜甫","迟日江山丽，春风花草香。\n泥融飞燕子，沙暖睡鸳鸯。","写春日生机。易错：「迟日」春日；「泥融」泥土湿润松软。"],
+["三下·《惠崇春江晚景》苏轼","竹外桃花三两枝，春江水暖鸭先知。\n蒌蒿满地芦芽短，正是河豚欲上时。","题画诗。易错：「蒌蒿」一种野草；「芦芽」芦苇嫩芽。"],
+["三下·《三衢道中》曾几","梅子黄时日日晴，小溪泛尽却山行。\n绿阴不减来时路，添得黄鹂四五声。","写初夏游山。易错：「泛尽」乘船到尽头；「却」再。"],
+["三下·《元日》王安石","爆竹声中一岁除，春风送暖入屠苏。\n千门万户曈曈日，总把新桃换旧符。","写春节。易错：「屠苏」药酒；「曈曈」日出明亮；「桃符」春联。"],
+["三下·《清明》杜牧","清明时节雨纷纷，路上行人欲断魂。\n借问酒家何处有？牧童遥指杏花村。","写清明。易错：「断魂」形容哀伤；「借问」请问。"],
+["三下·《九月九日忆山东兄弟》王维","独在异乡为异客，每逢佳节倍思亲。\n遥知兄弟登高处，遍插茱萸少一人。","写重阳思亲。易错：「倍」加倍；「茱萸」一种植物。"],
+["四上·《暮江吟》白居易","一道残阳铺水中，半江瑟瑟半江红。\n可怜九月初三夜，露似真珠月似弓。","写江边暮色。易错：「瑟瑟」碧绿色；「可怜」可爱。"],
+["四上·《题西林壁》苏轼","横看成岭侧成峰，远近高低各不同。\n不识庐山真面目，只缘身在此山中。","寓当局者迷。易错：「缘」因为；「识」看清。"],
+["四上·《雪梅》卢钺","梅雪争春未肯降，骚人搁笔费评章。\n梅须逊雪三分白，雪却输梅一段香。","写梅雪各有所长。易错：「降」服输；「逊」不如；「骚人」诗人。"],
+["四上·《出塞》王昌龄","秦时明月汉时关，万里长征人未还。\n但使龙城飞将在，不教胡马度阴山。","边塞诗。易错：「但使」只要；「龙城飞将」指李广；「不教」不让。"],
+["四上·《凉州词》王翰","葡萄美酒夜光杯，欲饮琵琶马上催。\n醉卧沙场君莫笑，古来征战几人回。","边塞豪情。易错：「夜光杯」美玉杯；「沙场」战场。"],
+["四上·《夏日绝句》李清照","生当作人杰，死亦为鬼雄。\n至今思项羽，不肯过江东。","赞气节。易错：「人杰」人中豪杰；「鬼雄」鬼中英雄。"],
+["四上·《别董大》高适","千里黄云白日曛，北风吹雁雪纷纷。\n莫愁前路无知己，天下谁人不识君。","送别豪迈。易错：「曛」昏暗；「知己」知心朋友。"],
+["四下·《宿新市徐公店》杨万里","篱落疏疏一径深，树头新绿未成阴。\n儿童急走追黄蝶，飞入菜花无处寻。","写暮春童趣。易错：「疏疏」稀疏；「急走」快跑。"],
+["四下·《四时田园杂兴（其二十五）》范成大","梅子金黄杏子肥，麦花雪白菜花稀。\n日长篱落无人过，惟有蜻蜓蛱蝶飞。","写初夏田园。易错：「肥」果实饱满；「蛱蝶」蝴蝶。"],
+["四下·《清平乐·村居》辛弃疾","茅檐低小，溪上青青草。\n醉里吴音相媚好，白发谁家翁媪？\n大儿锄豆溪东，中儿正织鸡笼。\n最喜小儿亡赖，溪头卧剥莲蓬。","写农村生活。易错：「吴音」吴地方言；「翁媪」老翁老妇；「亡赖」同「无赖」，顽皮。"],
+["四下·《芙蓉楼送辛渐》王昌龄","寒雨连江夜入吴，平明送客楚山孤。\n洛阳亲友如相问，一片冰心在玉壶。","送别表清白。易错：「平明」天亮；「冰心」纯洁的心。"],
+["四下·《塞下曲》卢纶","月黑雁飞高，单于夜遁逃。\n欲将轻骑逐，大雪满弓刀。","写边塞追敌。易错：「单于」匈奴首领；「遁逃」逃跑；「轻骑」轻装骑兵。"],
+["四下·《墨梅》王冕","我家洗砚池头树，朵朵花开淡墨痕。\n不要人夸好颜色，只留清气满乾坤。","托物言志。易错：「洗砚池」洗毛笔砚台的池；「乾坤」天地。"],
+["五上·《蝉》虞世南","垂緌饮清露，流响出疏桐。\n居高声自远，非是藉秋风。","咏蝉喻品格。易错：「垂緌」蝉的触须；「藉」凭借。"],
+["五上·《乞巧》林杰","七夕今宵看碧霄，牵牛织女渡河桥。\n家家乞巧望秋月，穿尽红丝几万条。","写七夕习俗。易错：「碧霄」蓝天；「乞巧」向织女求巧。"],
+["五上·《示儿》陆游","死去元知万事空，但悲不见九州同。\n王师北定中原日，家祭无忘告乃翁。","临终爱国遗愿。易错：「元知」本来就知道；「九州同」国家统一；「乃翁」你们的父亲。"],
+["五上·《题临安邸》林升","山外青山楼外楼，西湖歌舞几时休？\n暖风熏得游人醉，直把杭州作汴州。","讽刺南宋苟安。易错：「邸」旅店；「休」停止；「汴州」北宋都城。"],
+["五上·《己亥杂诗》龚自珍","九州生气恃风雷，万马齐喑究可哀。\n我劝天公重抖擞，不拘一格降人才。","呼唤变革。易错：「生气」生机；「恃」依靠；「喑」沉默。"],
+["五上·《少年中国说（节选）》梁启超","故今日之责任，不在他人，而全在我少年。\n少年智则国智，少年富则国富，少年强则国强……","梁启超名篇。易错：「故」所以；「则」就。"],
+["五下·《四时田园杂兴（其三十一）》范成大","昼出耘田夜绩麻，村庄儿女各当家。\n童孙未解供耕织，也傍桑阴学种瓜。","写农家劳作。易错：「耘田」除草；「绩麻」搓麻线；「未解」不懂。"],
+["五下·《稚子弄冰》杨万里","稚子金盆脱晓冰，彩丝穿取当银钲。\n敲成玉磬穿林响，忽作玻璃碎地声。","写孩童玩冰。易错：「稚子」幼童；「钲」乐器；「磬」打击乐器。"],
+["五下·《村晚》雷震","草满池塘水满陂，山衔落日浸寒漪。\n牧童归去横牛背，短笛无腔信口吹。","写乡村暮景。易错：「陂」池塘岸；「衔」含；「寒漪」凉凉的水波。"],
+["五下·《从军行》王昌龄","青海长云暗雪山，孤城遥望玉门关。\n黄沙百战穿金甲，不破楼兰终不还。","边塞壮志。易错：「穿金甲」磨破铠甲；「楼兰」西域古国。"],
+["五下·《秋夜将晓出篱门迎凉有感》陆游","三万里河东入海，五千仞岳上摩天。\n遗民泪尽胡尘里，南望王师又一年。","忧国忧民。易错：「仞」长度单位；「摩天」碰到天；「遗民」沦陷区百姓。"],
+["五下·《闻官军收河南河北》杜甫","剑外忽传收蓟北，初闻涕泪满衣裳。\n却看妻子愁何在，漫卷诗书喜欲狂。","生平第一快诗。易错：「剑外」剑门关以南；「妻子」妻儿；「漫卷」胡乱卷起。"],
+["六上·《宿建德江》孟浩然","移舟泊烟渚，日暮客愁新。\n野旷天低树，江清月近人。","羁旅愁思。易错：「渚」水中小洲；「旷」空阔。"],
+["六上·《六月二十七日望湖楼醉书》苏轼","黑云翻墨未遮山，白雨跳珠乱入船。\n卷地风来忽吹散，望湖楼下水如天。","骤雨速写。易错：「遮」遮挡；「卷地」席卷地面。"],
+["六上·《西江月·夜行黄沙道中》辛弃疾","明月别枝惊鹊，清风半夜鸣蝉。\n稻花香里说丰年，听取蛙声一片。","夏夜田园。易错：「别枝」横斜的树枝；「见」通「现」。"],
+["六上·《浪淘沙》刘禹锡","九曲黄河万里沙，浪淘风簸自天涯。\n如今直上银河去，同到牵牛织女家。","黄河磅礴。易错：「簸」颠簸；「天涯」天边。"],
+["六上·《江南春》杜牧","千里莺啼绿映红，水村山郭酒旗风。\n南朝四百八十寺，多少楼台烟雨中。","写江南春景。易错：「山郭」山城；「楼台」亭台楼阁。"],
+["六上·《书湖阴先生壁》王安石","茅檐长扫净无苔，花木成畦手自栽。\n一水护田将绿绕，两山排闼送青来。","赞庭院主人。易错：「畦」菜畦；「排闼」推门。"],
+["六下·《寒食》韩翃","春城无处不飞花，寒食东风御柳斜。\n日暮汉宫传蜡烛，轻烟散入五侯家。","借寒食讽权贵。易错：「御柳」皇家柳；「五侯」权贵。"],
+["六下·《迢迢牵牛星》","迢迢牵牛星，皎皎河汉女。\n纤纤擢素手，札札弄机杼。\n终日不成章，泣涕零如雨。","织女相思。易错：「擢」举；「杼」梭；「脉脉」含情相视。"],
+["六下·《长歌行》汉乐府","青青园中葵，朝露待日晞。\n少壮不努力，老大徒伤悲！","惜时劝学。易错：「晞」晒干；「徒」白白地。"],
+["六下·《马诗》李贺","大漠沙如雪，燕山月似钩。\n何当金络脑，快走踏清秋。","托物言志。易错：「燕山」yān；「金络脑」金络头。"],
+["六下·《石灰吟》于谦","千锤万凿出深山，烈火焚烧若等闲。\n粉骨碎身浑不怕，要留清白在人间。","坚守清白。易错：「等闲」平常；「浑」全。"],
+["六下·《竹石》郑燮","咬定青山不放松，立根原在破岩中。\n千磨万击还坚劲，任尔东西南北风。","坚韧不拔。易错：「坚劲」jìng；「任」任凭。"],
+["六下·《采薇（节选）》","昔我往矣，杨柳依依。\n今我来思，雨雪霏霏。","征戍悲苦。易错：「依依」轻柔；「霏霏」雪盛。"],
+["六下·《送元二使安西》王维","渭城朝雨浥轻尘，客舍青青柳色新。\n劝君更尽一杯酒，西出阳关无故人。","送别名篇。易错：「浥」湿润；「更尽」再喝完。"],
+["六下·《早春呈水部张十八员外》韩愈","天街小雨润如酥，草色遥看近却无。\n最是一年春好处，绝胜烟柳满皇都。","赞早春。易错：「酥」酥油；「绝胜」远胜过。"],
+["六下·《江上渔者》范仲淹","江上往来人，但爱鲈鱼美。\n君看一叶舟，出没风波里。","同情渔民。易错：「但」只；「出没」时隐时现。"]
+];
+const RV_PROSES=[
+["《杨氏之子》","梁国杨氏子九岁，甚聪惠。孔君平诣其父，父不在，乃呼儿出。为设果，果有杨梅。孔指以示儿曰：「此是君家果。」儿应声答曰：「未闻孔雀是夫子家禽。」","《世说新语》。易错：「惠」同「慧」；「诣」拜访；「夫子」对孔君平的尊称。"],
+["《学弈》","弈秋，通国之善弈者也。使弈秋诲二人弈，其一人专心致志，惟弈秋之为听。","《孟子》。易错：「弈」下棋；「诲」教导；「惟」只。"],
+["《两小儿辩日》","孔子东游，见两小儿辩斗，问其故。一儿曰：「我以日始出时去人近，而日中时远也。」","《列子》。易错：「辩斗」辩论；「去」距离；「及」到。"],
+["《伯牙鼓琴》","伯牙鼓琴，锺子期听之。方鼓琴而志在太山，锺子期曰：「善哉乎鼓琴，巍巍乎若太山。」","《吕氏春秋》。易错：「鼓」弹奏；「志」心志；「巍巍」高峻。"],
+["《书戴嵩画牛》","蜀中有杜处士，好书画，所宝以百数。有戴嵩《牛》一轴，尤所爱，锦囊玉轴，常以自随。","苏轼。易错：「处士」读书人；「所宝」所珍藏；「曝」晒。"],
+["《囊萤夜读》","胤恭勤不倦，博学多通。家贫不常得油，夏月则练囊盛数十萤火以照书，以夜继日焉。","《晋书》。易错：「恭勤」恭敬勤奋；「练囊」白绢袋；「以夜继日」夜以继日。"],
+["《铁杵成针》","磨针溪，在象耳山下。世传李太白读书山中，未成，弃去。过是溪，逢老媪方磨铁杵。","《方舆胜览》。易错：「世传」世世代代相传；「媪」老妇人；「杵」锤子。"],
+["《古人谈读书》","敏而好学，不耻下问。知之为知之，不知为不知，是知也。默而识之，学而不厌，诲人不倦。","《论语》。易错：「耻」以……为耻；「识」记住；「厌」满足。"],
+["《自相矛盾》","楚人有鬻盾与矛者，誉之曰：「吾盾之坚，物莫能陷也。」又誉其矛曰：「吾矛之利，于物无不陷也。」","《韩非子》。易错：「鬻」卖；「誉」称赞；「陷」刺破。"],
+["《守株待兔》","宋人有耕者。田中有株，兔走触株，折颈而死。因释其耒而守株，冀复得兔。","《韩非子》。易错：「株」树桩；「走」跑；「释」放下；「耒」农具。"],
+["《精卫填海》","炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。","《山海经》。易错：「少女」小女儿；「溺」淹没；「堙」填塞。"],
+["《司马光》","群儿戏于庭，一儿登瓮，足跌没水中。众皆弃去，光持石击瓮破之，水迸，儿得活。","《宋史》。易错：「庭」庭院；「瓮」大水缸；「迸」涌出。"]
+];
+const RV_ACCUM=[
+["一上·金木水火土","一二三四五，金木水火土。\n天地分上下，日月照今古。","《金木水火土》。数字与五行启蒙。"],
+["二上·《小儿垂钓》积累","有山皆图画，无水不文章。\n一畦春韭绿，十里稻花香。","对联积累。注意对仗工整。"],
+["二下·《赋得古原草送别》","离离原上草，一岁一枯荣。\n野火烧不尽，春风吹又生。","白居易。易错：「离离」茂盛；「枯荣」枯萎与茂盛。"],
+["二下·节气歌","春雨惊春清谷天，夏满芒夏暑相连。\n秋处露秋寒霜降，冬雪雪冬小大寒。","二十四节气歌。注意顺序。"],
+["三上·读书名言","读书须用意，一字值千金。\n读书破万卷，下笔如有神。","关于读书的谚语。"],
+["三下·成语积累","邯郸学步　滥竽充数　掩耳盗铃\n自相矛盾　刻舟求剑　画蛇添足","寓言成语。易错：「滥竽充数」的「竽」是乐器。"],
+["四上·天气谚语","一场秋雨一场寒，十场秋雨要穿棉。\n朝霞不出门，晚霞行千里。","生活谚语积累。"],
+["四下·《江畔独步寻花》","黄四娘家花满蹊，千朵万朵压枝低。\n留连戏蝶时时舞，自在娇莺恰恰啼。","杜甫。易错：「蹊」小路；「留连」舍不得离开。"],
+["五上·《渔歌子》","西塞山前白鹭飞，桃花流水鳜鱼肥。\n青箬笠，绿蓑衣，斜风细雨不须归。","张志和。易错：「鳜鱼」guì；「箬笠」竹叶斗笠。"],
+["五上·惜时名言","盛年不重来，一日难再晨。\n及时当勉励，岁月不待人。","陶渊明。劝珍惜时光。"],
+["五下·《游子吟》","慈母手中线，游子身上衣。\n谁言寸草心，报得三春晖。","孟郊。易错：「寸草心」喻孝心；「三春晖」喻母爱。"],
+["六上·五行五谷","五行：金、木、水、火、土\n五谷：稻、麦、黍、菽、稷\n五音：宫、商、角、徵、羽\n五彩：黄、青、赤、白、黑","文化常识积累。易错：「黍」shǔ；「菽」shū；「徵」zhǐ。"],
+["六下·《长歌行》惜时","百川东到海，何时复西归？\n少壮不努力，老大徒伤悲！","汉乐府。劝人珍惜少年时光。"]
+];
+const RV_WORDS=[
+["一上·常见字词","【易错】人口/入口　木/禾　日/月","低年级字形的细微差别，注意笔顺。"],
+["二上·形近字","【形近】晴/清/请/睛　披/被/破\n晴日、清水、请问、眼睛","偏旁表意：日字旁与天气、三点水与水、言字旁与说话。"],
+["二下·多音字","【多音】长(cháng/zhǎng)　乐(lè/yuè)\n行(háng/xíng)　觉(jué/jiào)","长：长短/长大；乐：快乐/音乐。"],
+["三上·易错成语","【易错】再接再厉（非「再接再励」）\n一如既往（非「一如继往」）","注意成语中的固定用字。"],
+["三下·近反义词","【近义】盼望—希望　慈祥—和蔼\n【反义】热闹—冷清　傲慢—谦逊","积累近义词与反义词，丰富表达。"],
+["四上·成语积累","【AABB】浩浩荡荡　坑坑洼洼\n【ABAC】若隐若现　人山人海","注意成语的结构类型。"],
+["四下·多音字","【多音】系(xì/jì)　荷(hé/hè)\n转(zhuǎn/zhuàn)　曲(qū/qǔ)","系：关系/系鞋带；曲：曲折/歌曲。"],
+["五上·易错字","【易错】衰/哀　拔/拨\n毫/豪　即/既","衰（shuāi）与哀（āi）；拔（bá）与拨（bō）。"],
+["五下·词语辨析","【辨析】改正/改善/改进\n严肃/严厉/严格","近义词搭配对象不同，注意语境。"],
+["六上·易错成语","【易错】鞠躬尽瘁（非「鞠躬尽翠」）\n以身作则（非「以身作责」）","高频易错成语，注意固定字形。"],
+["六下·文言实词","【实词】之：的/他/去　其：他的/大概\n而：表转折/顺承　以：因为/用","一词多义，结合语境判断。"]
+];
+
+/* 统计某娃六上六下诗文的实际打卡覆盖：返回 {done,total,pct,rolled} */
+function poemCovered(kid){
+  const ch=SUBJECTS.find(function(s){return s.id==='ch';});
+  const pool=[];
+  (ch.units||[]).forEach(function(u){
+    if(u.restrictKids||u.hard)return;
+    (u.t||[]).forEach(function(x){if(x&&x.c&&x.c.kind==='recite'&&x.c.body)pool.push(x);});
+  });
+  const total=pool.length;if(!total)return {done:0,total:0,pct:0,rolled:false};
+  const k=S.kids.find(function(x){return x.id===kid;});
+  const done=k&&k.done?k.done:{};
+  /* 反查每首诗出现在哪一天(哪个 t 槽位)，看对应任务是否打过卡 */
+  const covered={};
+  const start=Date.parse('2026-09-01T00:00:00');
+  const todayMs=Date.parse(today()+'T00:00:00');
+  const maxBase=Math.max(0,Math.floor((todayMs-start)/86400000));
+  for(let base=0;base<=maxBase;base++){
+    const d=new Date(start+base*86400000);
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const i1=((base*2)%total+total)%total, i2=((base*2+1)%total+total)%total;
+    if(done['ch-0-0-'+ds])covered[i1]=true;
+    if(done['ch-0-1-'+ds])covered[i2]=true;
+  }
+  const doneN=Object.keys(covered).length;
+  return {done:doneN,total:total,pct:Math.round(doneN/total*100),rolled:doneN>=total};
+}
+/* 四个回顾单元按日期轮转，每天固定取 2 条 */
+function genReview(ds,pool){
+  if(!pool||!pool.length)return [];
+  const base=Math.floor((Date.parse(ds+'T00:00:00')-Date.parse('2026-09-01T00:00:00'))/86400000);
+  const n=pool.length;
+  const i1=((base*2)%n+n)%n,i2=((base*2+1)%n+n)%n;
+  return [pool[i1],pool[i2]];
+}
+function rvItem(x,kind){
+  return {t:x[0],c:{kind:kind,body:x[1],note:x[2]}};
+}
+
+function buildGen(u){const ds=today();
+  if(u.gen==='poem')return genPoem(ds);if(u.gen==='medium')return genMedium(ds);if(u.gen==='high')return genHigh(ds);if(u.gen==='schard')return genSchard(ds);if(u.gen==='calcu')return genCalcu(ds);if(u.gen==='sc6d')return genSc6d(ds);if(u.gen==='en6d')return genEn6d(ds);
+  if(u.gen==='rvpoem')return genReview(ds,RV_POEMS).map(function(x){return rvItem(x,'recite');});
+  if(u.gen==='rvprose')return genReview(ds,RV_PROSES).map(function(x){return rvItem(x,'recite');});
+  if(u.gen==='rvaccum')return genReview(ds,RV_ACCUM).map(function(x){return rvItem(x,'recite');});
+  if(u.gen==='rvwords')return genReview(ds,RV_WORDS).map(function(x){return rvItem(x,'recite');});
+  return [];}
 
 /* 错题库 */
 function addWrong(id,i,wrong,unitName){
@@ -2326,6 +2492,8 @@ function isDaily(id){return DAILY.has(id);}
 function unitVisible(u){
   if(u.hidden)return false;
   if(u.days&&u.days.length){const d=new Date().getDay();if(!u.days.includes(d))return false;}
+  /* 1-6年级回顾：六上六下诗文实际打卡滚完一遍后才解锁 */
+  if(u.needRoll&&!poemCovered(ACT).rolled)return false;
   return true;
 }
 
@@ -2508,6 +2676,8 @@ async function boot(){
   startStream(); // 启动跨设备即时同步（服务端 SSE 推送，断线自动回退轮询）
   /* 后台合并完成后重绘一次，让 PK/进度立即反映最新 */
   try{applyTheme(S&&S.theme?S.theme:'default');render();}catch(e){console.error('post-boot render',e);}
+  /* 探测英语晨读系统评分服务是否在线（异步，不阻塞启动） */
+  try{mrProbeAsr();setTimeout(function(){try{mrProbeAsr();}catch(e){}},6000);}catch(e){}
   /* 版本自检：服务端已更新而本机还是旧版时，自动跳转一次拿新版 */
   try{addVerBadge();}catch(e){}
   checkVer();
@@ -2997,6 +3167,15 @@ function renderSubj(){
   let html=`<div class="sec-t"><span class="dot" style="width:12px;height:12px;border-radius:4px;background:${s.color};display:inline-block"></span>${s.name}
     <span class="bar"><i style="width:${pct}%"></i></span><span class="pctx">${pct}%</span></div>
     <div class="sec-sub">${isD?`今日 ${dc.tot} 项 · 完成 ${dc.dn} 项（每晚自动刷新）`:`${s.name}共 ${dc.tot} 项小任务 · 完成 ${dc.dn} 项`}</div>`;
+  // 语文：六上六下诗文滚完进度提示（滚完后解锁「1-6年级回顾」四单元）
+  if(s.id==='ch'){
+    const cov=poemCovered(ACT);
+    html+=`<div style="margin:8px 0 12px;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.6;background:${cov.rolled?'#eef7f0':'#fff7e8'};border:.5px solid ${cov.rolled?'#bfe0c8':'#f0d9a8'};color:${cov.rolled?'#3d8a52':'#9a6b1f'}">
+      ${cov.rolled
+        ? '🎉 <b>六上六下诗文已全部滚动一遍</b> · 「1-6年级古诗词 / 古文 / 日积月累 / 字词积累」回顾已解锁，每天各 2 条，见下方单元。'
+        : `🔒 <b>1-6年级回顾（古诗词·古文·日积月累·字词）待解锁</b> · 六上六下诗文进度 <b>${cov.done}/${cov.total}</b>（${cov.pct}%）——把每天的「古诗文诵读」都打过卡，滚完一遍即自动解锁。`}
+    </div>`;
+  }
   // 排序显示：基础/中等在前，难度与成就奖单元排最后（只改显示顺序，任务索引 ui 不变，已完成的记录不受影响）
   const order=s.units.map((u,i)=>i).sort((a,b)=>((s.units[a].hard?1:0)-(s.units[b].hard?1:0))||((s.units[a].ach?1:0)-(s.units[b].ach?1:0))||(a-b));
   order.forEach(ui=>{
@@ -3192,6 +3371,19 @@ const MREAD_CSS=`
 .mr-hidden b{font-size:16px;color:#6b4fa8}
 .mr-claim{margin-top:10px;text-align:center;font-size:13px;color:#3d8a52;font-weight:600}
 .mr-claim button{width:100%;padding:12px;font-size:14px;font-family:inherit;font-weight:600;background:#6b4fa8;color:#fff;border:0;border-radius:11px;cursor:pointer}
+/* 自动评分 */
+.mr-score-btn{background:linear-gradient(135deg,#6b4fa8,#8e6fd0)!important;color:#fff!important}
+.mr-score-res{margin-top:9px;padding:10px 12px;background:#faf7ff;border:1px solid #e4d9f5;border-radius:10px;font-size:12.5px;color:#5c4a7a}
+.mr-score-res .sc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mr-score-res .sc-total{font-size:24px;font-weight:800;color:#6b4fa8}
+.mr-score-res .sc-stars{font-size:17px;letter-spacing:2px}
+.mr-score-res .sc-bars{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.mr-score-res .sc-bars span{background:#fff;border:.5px solid #e4d9f5;border-radius:7px;padding:3px 8px}
+.mr-score-res .sc-bars b{color:#6b4fa8}
+.mr-score-res .sc-trans{color:#7a6a95;font-style:italic;line-height:1.6}
+.mr-score-res .sc-cmt{color:#3d8a52;margin-top:5px}
+.mr-score-all{margin-top:10px;width:100%;padding:11px;font-size:14px;font-family:inherit;font-weight:600;background:linear-gradient(135deg,#e8a13a,#f0b860);color:#fff;border:0;border-radius:11px;cursor:pointer}
+.mr-score-busy{opacity:.6;pointer-events:none}
 /* 分段点读双录 */
 .mr-train{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
 .mr-train-h{font-size:14px;font-weight:700;color:#6b4fa8;margin-bottom:4px}
@@ -3369,6 +3561,86 @@ function mrExportAll(){
   toast('开始导出 '+cnt+' 段录音，请在浏览器下载栏查看');
 }
 
+/* ── 系统自动评分（本地 faster-whisper，经 /api/score 代理） ── */
+function mrScoreHtml(n,seg,st){
+  st.score=st.score||{};const s=(st.score[n]||{})[seg];
+  if(!s)return '';
+  const stars='⭐'.repeat(s.stars||0)+'☆'.repeat(3-(s.stars||0));
+  return `<div class="mr-score-res"><div class="sc-top">
+      <span class="sc-total">${s.total}</span><span class="sc-stars">${stars}</span>
+      <span style="font-size:12px;color:#8a7aa5">系统评分 · ${s.at||''}</span></div>
+    <div class="sc-bars"><span>🎯 准确 <b>${s.accuracy}</b></span><span>⚡ 流利 <b>${s.fluency}</b></span><span>📢 完整 <b>${s.completeness}</b></span><span>🚀 语速 <b>${s.wpm||'-'}</b>/分</span></div>
+    <div class="sc-trans">识别到：${mrJs(s.transcript||'')}</div>
+    <div class="sc-cmt">${mrJs(s.comment||'')}</div></div>`;
+}
+function mrScoreOne(n,seg,take,dur){
+  return new Promise(function(resolve){
+    if(!mrGuard()){resolve(null);return;}
+    const data=mrRecGet(n,seg,take||2);
+    if(!data){resolve(null);return;}
+    const segs=mrSegments(mrGet()[2]),ref=segs[seg]||'';
+    fetch('/api/score',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({audio:data,text:ref,dur:dur||0,kid:'tu',n:n,seg:seg,take:take||2})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(o){
+        if(o.ok&&o.j&&o.j.ok){
+          const st=mrState();st.score=st.score||{};st.score[n]=st.score[n]||{};
+          st.score[n][seg]={total:o.j.total,accuracy:o.j.accuracy,fluency:o.j.fluency,
+            completeness:o.j.completeness,stars:o.j.stars,wpm:o.j.wpm,
+            transcript:o.j.transcript,comment:o.j.comment,at:today()};
+          resolve(o.j);
+        }else resolve(null);
+      }).catch(function(){resolve(null);});
+  });
+}
+/* 录第2遍时记录开始时间，供语速计算 */
+function mrScore(n,seg){
+  if(!mrGuard())return;
+  if(window.__MR_SCORING__){toast('正在评分中，请稍候…');return;}
+  const data=mrRecGet(n,seg,2);
+  if(!data){toast('先录好第 2 遍再评分哦');return;}
+  window.__MR_SCORING__=true;
+  const btn=document.querySelector('#mrseg-'+seg+' .mr-score-btn');
+  if(btn){btn.textContent='⏳ 评分中';btn.classList.add('mr-score-busy');}
+  toast('🤖 系统正在听评第 '+(seg+1)+' 段…');
+  mrScoreOne(n,seg,2,0).then(function(res){
+    window.__MR_SCORING__=false;
+    if(!res){toast('评分失败，请确认评分服务在线（或稍后重试）');mrRender();return;}
+    saveLocal();push();
+    sfx('add');toast('第 '+(seg+1)+' 段评分 '+res.total+' 分 '+('⭐'.repeat(res.stars||0)));
+    mrRender();
+  });
+}
+function mrScoreAll(){
+  if(!mrGuard())return;
+  if(window.__MR_SCORING__){toast('正在评分中，请稍候…');return;}
+  const r=mrGet(),segs=mrSegments(r[2]);
+  const todo=[];
+  segs.forEach(function(_,i){if(mrRecGet(r[0],i,2))todo.push(i);});
+  if(!todo.length){toast('还没有录好的第 2 遍，先朗读录音吧');return;}
+  window.__MR_SCORING__=true;
+  const btn=document.getElementById('mrScoreAllBtn');
+  if(btn){btn.textContent='⏳ 正在评分 '+todo.length+' 段…';btn.classList.add('mr-score-busy');}
+  toast('🤖 开始智能评分 '+todo.length+' 段，请稍候…');
+  (function next(k){
+    if(k>=todo.length){
+      window.__MR_SCORING__=false;saveLocal();push();
+      const st=mrState();st.score=st.score||{};const sc=st.score[r[0]]||{};
+      const vals=todo.map(function(i){return (sc[i]||{}).total||0;});
+      const avg=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+      sfx('add');toast('✅ 全部评分完成 · 本篇平均 '+avg+' 分');
+      mrRender();return;
+    }
+    mrScoreOne(r[0],todo[k],2,0).then(function(){next(k+1);});
+  })(0);
+}
+/* 异步探测评分服务是否在线，结果缓存，重渲染时显示就绪状态 */
+function mrProbeAsr(){
+  fetch('/api/asrhealth',{cache:'no-store'}).then(function(r){return r.json();})
+    .then(function(j){window.__ASR_OK__=!!(j&&j.ok);})
+    .catch(function(){window.__ASR_OK__=false;});
+}
+
 /* ── 点读 & 积分 ── */
 function mrPlaySeg(si){
   if(!mrGuard())return;
@@ -3422,6 +3694,7 @@ function mrInner(){
   const words=(r[3]||'').split('|').filter(Boolean);
   const owned=!!st.claim[today()];
   const tab=window.__MRTAB__||'read';
+  const asrOn=(window.__ASR_OK__===true);   // 自动评分服务是否就绪（异步探测，见文件末）
   let h=`<style>${MREAD_CSS}</style><div class="mr-box" id="mrBox">
     <div class="mr-h">🌅 英语晨读美文 <span class="mr-sub">兔小姐专属 · 每日一篇 · 98 篇轮换</span></div>
     <div class="mr-tabs">
@@ -3450,7 +3723,7 @@ function mrInner(){
       }).join('')+`</div>
       <div class="mr-train">
         <div class="mr-train-h">🎙️ 朗读训练 · 点读 1 遍 + 自己读 2 遍</div>
-        <div class="mr-train-tip">每段按上面流程：① 点「🔊 点读本段」听标准发音 1 遍 → ② 点「🎙 录第 1 遍」自己读 → ③ 点「🎙 录第 2 遍」再读一遍。录完可 ▷回放、⬇导出，把录音发给老师逐句听评。</div>`+
+        <div class="mr-train-tip">每段流程：① 点「🔊 点读本段」听标准发音 1 遍 → ② 点「🎙 录第 1 遍」自己读 → ③ 点「🎙 录第 2 遍」再读一遍 → ④ 点「🤖 评分」让系统自动打分（准确/流利/完整三维），或最后用「一键智能评分」把所有录好的段一起评。也可以 ▷回放、⬇导出备用。</div>`+
       segs.map(function(sg,i){
         const t1=mrRecGet(r[0],i,1),t2=mrRecGet(r[0],i,2);
         return `<div class="mr-seg" id="mrseg-${i}">
@@ -3468,12 +3741,15 @@ function mrInner(){
             <div class="mr-take ${t2?'done':''}"><div class="mr-take-t">第 2 遍 ${t2?'· 已录':'· 未录'}</div>
               <div class="mr-take-b"><button onclick="mrPlayRec(${r[0]},${i},2)" ${t2?'':'disabled'}>▷ 回放</button>
               <button onclick="mrExportOne(${r[0]},${i},2)" ${t2?'':'disabled'}>⬇ 导出</button>
+              <button class="mr-score-btn" onclick="mrScore(${r[0]},${i})" ${t2?'':'disabled'}>🤖 评分</button>
               <button onclick="mrRecDel(${r[0]},${i},2)" ${t2?'':'disabled'}>🗑 删除</button></div></div>
           </div>
-        </div>`;
+          ${mrScoreHtml(r[0],i,st)}`+
+        '</div>';
       }).join('')+
-      `<div class="mr-export"><button onclick="mrExportAll()">⬇ 导出本篇全部录音（发给老师听评）</button></div>
-       <div class="mr-progress">已录 ${segs.reduce(function(a,_,i){return a+((mrRecGet(r[0],i,1)?1:0)+(mrRecGet(r[0],i,2)?1:0));},0)} / ${segs.length*2} 段</div>
+      `<button class="mr-score-all" id="mrScoreAllBtn" onclick="mrScoreAll()">🤖 一键智能评分（已录的每段自动打分）</button>
+       <div class="mr-export"><button onclick="mrExportAll()">⬇ 导出本篇全部录音（备用：发给老师听评）</button></div>
+       <div class="mr-progress">已录 ${segs.reduce(function(a,_,i){return a+((mrRecGet(r[0],i,1)?1:0)+(mrRecGet(r[0],i,2)?1:0));},0)} / ${segs.length*2} 段${asrOn?' · <span style="color:#3d8a52">✅ 自动评分已就绪</span>':' · <span style="color:#b06a2a">⚠️ 评分服务连接中</span>'}</div>
       </div>
       <div class="mr-hidden">🌟 我的晨读积分：<b>${Number(st.hscore)||0}</b> 分 · 单独积累，仅兔小姐可见，不计入 PK 榜</div>
       <div class="mr-claim">${owned

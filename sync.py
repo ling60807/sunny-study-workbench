@@ -560,6 +560,23 @@ class H(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self):
+        if self.path.startswith("/api/asrhealth"):
+            # 前端探测「系统自动评分」是否可用（ASR 服务 8902 是否在线）
+            try:
+                import http.client
+                conn = http.client.HTTPConnection("127.0.0.1", 8902, timeout=5)
+                conn.request("GET", "/api/health")
+                resp = conn.getresponse()
+                body = resp.read()
+                conn.close()
+                self.send_response(resp.status)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception as e:
+                self._send(503, {"ok": False, "err": str(e)})
+            return
         if self.path.startswith("/api/ver"):
             self._send(200, {"ver": app_ver(), "ts": int(time.time())})
             return
@@ -611,6 +628,27 @@ class H(BaseHTTPRequestHandler):
             self._send(404, "index.html not found")
 
     def do_POST(self):
+        if self.path.startswith("/api/score"):
+            # 英语晨读系统自动评分：反向代理到本地 ASR 服务(8902，faster-whisper)。
+            # 前端用相对路径 /api/score，随 serveo 隧道一起出公网，安卓平板也能评。
+            try:
+                import http.client
+                n = int(self.headers.get("Content-Length", 0) or 0)
+                raw = self.rfile.read(n) if n else b"{}"
+                conn = http.client.HTTPConnection("127.0.0.1", 8902, timeout=120)
+                conn.request("POST", "/api/score", body=raw,
+                             headers={"Content-Type": "application/json"})
+                resp = conn.getresponse()
+                body = resp.read()
+                conn.close()
+                self.send_response(resp.status)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception as e:
+                self._send(503, {"ok": False, "err": "ASR 评分服务未就绪: " + str(e)})
+            return
         if self.path.startswith("/api/log"):
             try:
                 n = int(self.headers.get("Content-Length", 0) or 0)
@@ -971,7 +1009,37 @@ class H(BaseHTTPRequestHandler):
             pass
 
 
+def ensure_asr():
+    """英语晨读系统评分：随 sync.py 启动拉起本地 ASR 服务(8902)。
+    ASR 跑在独立 venv（含 faster-whisper），只在本机回访失败时才拉起，
+    用 start_new_session 脱离本进程组，避免随终端/守护进程退出被杀。"""
+    import subprocess
+    import urllib.request as _ur
+    try:
+        op = _ur.build_opener(_ur.ProxyHandler({}))
+        with op.open("http://127.0.0.1:8902/api/health", timeout=3) as r:
+            if r.status == 200:
+                print("[asr] 已在运行")
+                return
+    except Exception:
+        pass
+    asr_py = os.path.expanduser(
+        "~/.workbuddy/binaries/python/envs/asr/bin/python")
+    asr_script = os.path.join(HERE, "asr_server.py")
+    if not os.path.exists(asr_py) or not os.path.exists(asr_script):
+        print("[asr] 缺少运行环境，跳过（系统将降级为离线听评）")
+        return
+    try:
+        f = open(os.path.join(HERE, "asr_server.log"), "ab")
+        p = subprocess.Popen([asr_py, asr_script], cwd=HERE, stdout=f,
+                             stderr=subprocess.STDOUT, start_new_session=True)
+        print("[asr] 已拉起 pid=%d（模型加载约 10-30 秒）" % p.pid)
+    except Exception as e:
+        print("[asr] 拉起失败:", e)
+
+
 if __name__ == "__main__":
+    ensure_asr()
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), H)
     print("阳光学习能量站已启动 → http://0.0.0.0:%d" % PORT)
     print("同 Wi-Fi 设备访问：http://<本机IP>:%d/" % PORT)
