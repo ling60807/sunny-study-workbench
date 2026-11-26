@@ -493,6 +493,28 @@ def merge_states(old, new):
             if b is not None and (a is None or b < a):
                 cur["at"] = b
 
+    # 百日练习项目分 p100（v-pk11）：逐娃按审核日期并集、当日发放分取大（记录只增不减）
+    if isinstance(new.get("p100"), dict):
+        ov = out.get("p100")
+        if not isinstance(ov, dict):
+            ov = {}
+            out["p100"] = ov
+        for kid_id, rec in new["p100"].items():
+            if not isinstance(rec, dict) or not isinstance(rec.get("days"), dict):
+                continue
+            cur = ov.get(kid_id)
+            if not isinstance(cur, dict):
+                cur = {}
+                ov[kid_id] = cur
+            cd = cur.get("days")
+            if not isinstance(cd, dict):
+                cd = {}
+                cur["days"] = cd
+            for dt, val in rec["days"].items():
+                b, a = _num(val), _num(cd.get(dt))
+                if b is not None and (a is None or b > a):
+                    cd[dt] = val
+
     logs, seen = [], set()                            # 操作流水：并集去重，保留最近 500 条
     for entry in (out.get("log") or []) + (new.get("log") or []):
         try:

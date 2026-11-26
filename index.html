@@ -565,6 +565,7 @@ header{
     <div class="rhythm" id="rhythm" data-page-node-id="6ndGn0CZ7cjUFXlfe2avFA"></div>
     <div class="side" id="side" data-page-node-id="zCE4WGXscSCUunKpHGz6qo"></div>
     <div class="content" data-page-node-id="ww9HlDzqcXAlWhhbKybSQP">
+      <div class="sec" id="p100Sec"></div>
       <div class="sec" id="subjSec" data-page-node-id="NVzxWEb3pkdO5aSRLrWlTx"></div>
 
       <div class="sec" data-page-node-id="7j6yfSWHi0sMhc1QXUXhjE">
@@ -613,7 +614,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk10-review';
+const APP_VER='2026.12.01-pk11-p100';
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -2498,7 +2499,7 @@ function unitVisible(u){
 }
 
 /* 本地初始化：先试服务器，失败用 localStorage */
-function seed(){return {kids:KIDS0.map(k=>({...k,done:{},days:[],hardDays:[]})),redeemed:{piao:[],you:[],tu:[],hu:[],lu:[]},wrong:{piao:[],you:[],tu:[],hu:[],lu:[]},rec:{},sbq:{},tmr:{},tmrDone:{},tmrBonus:{},qday:{},ciPay:{},ciAch:{},mvq:{},lvq:{},photo:{},vwatch:{}};}
+function seed(){return {kids:KIDS0.map(k=>({...k,done:{},days:[],hardDays:[]})),redeemed:{piao:[],you:[],tu:[],hu:[],lu:[]},wrong:{piao:[],you:[],tu:[],hu:[],lu:[]},rec:{},sbq:{},tmr:{},tmrDone:{},tmrBonus:{},qday:{},ciPay:{},ciAch:{},mvq:{},lvq:{},photo:{},vwatch:{},p100:{}};}
 /* ═══ 2026-10-23 学科整合迁移：运动(sp)/睡眠(sl)/睡前平板(pt) → 兔小姐专属(tz) ═══
    旧任务的 done / wdone / pending 键名改写为新 tz 索引，历史进度与每周核定记录不丢；幂等，可重复执行 */
 const MERGE_MAP={'sp-0':'tz-7','sp-1':'tz-8','sp-2':'tz-9','sl-0':'tz-10','pt-0':'tz-11','pt-1':'tz-12'};
@@ -2584,7 +2585,8 @@ function normalizeState(s){
     mvq:(s.mvq&&typeof s.mvq==='object'&&!Array.isArray(s.mvq))?s.mvq:{},  // 每日数学视频任务台账
     lvq:(s.lvq&&typeof s.lvq==='object'&&!Array.isArray(s.lvq))?s.lvq:{},  // 每日语文视频任务台账
     photo:(s.photo&&typeof s.photo==='object'&&!Array.isArray(s.photo))?s.photo:{},  // 数学练习拍照打卡台账
-    vwatch:(s.vwatch&&typeof s.vwatch==='object'&&!Array.isArray(s.vwatch))?s.vwatch:{}  // 七年级视频观看记录 {kid|date|vid:{n,ok,at,end,t}}
+    vwatch:(s.vwatch&&typeof s.vwatch==='object'&&!Array.isArray(s.vwatch))?s.vwatch:{},  // 七年级视频观看记录 {kid|date|vid:{n,ok,at,end,t}}
+    p100:(s.p100&&typeof s.p100==='object'&&!Array.isArray(s.p100))?s.p100:{},  // 百日练习项目分 {kid:{days:{date:sun}}}
   };
   /* z6 新娃（小鹿）：老状态里 wrong/redeemed 可能缺新娃键，按名单补齐空数组 */
   kids.forEach(function(k){
@@ -2781,6 +2783,18 @@ function mergeState(r){
         });
       });
     }
+  }
+  /* 2026-11-26-p100：百日练习项目分，逐娃按审核日期并集取值取大（旧设备不抹新记录） */
+  if(r.p100&&typeof r.p100==='object'){
+    S.p100=S.p100||{};
+    Object.keys(r.p100).forEach(function(id){
+      const src=r.p100[id]||{},dst=S.p100[id]=S.p100[id]||{days:{}};
+      dst.days=dst.days||{};
+      Object.keys(src.days||{}).forEach(function(dt){
+        const sv=Number(src.days[dt])||0,dv=Number(dst.days[dt])||0;
+        if(sv>dv){dst.days[dt]=src.days[dt];ch=true;}
+      });
+    });
   }
   /* 科学原题5题答题状态：尝试数取大、答对/错题记录并集、笔迹文件名取新 */
   if(r.sbq&&typeof r.sbq==='object'){
@@ -3054,6 +3068,7 @@ function render(){
         <span class="pct">${pct}%</span></button>`;
     }).join('');
   try{ renderSubj(); }catch(e){ console.error('renderSubj failed',e); window.__showFatal&&window.__showFatal('学习区渲染异常(已自动容错): '+(e&&e.message||e)); }
+  try{ renderP100(); }catch(e){ console.error('renderP100 failed',e); }
   const rhythm=document.getElementById('rhythm');
   if(rhythm){
     const ih=ACT==='you'||ACT==='tu';
@@ -3151,6 +3166,67 @@ function tzPassCard(){
     </div>
   </div>`;
 }
+
+/* ═══════════ 百日练习项目分（v-pk11，2026-11-26 起） ═══════════
+   对象：仅柚子(you)/兔小姐(tu)。每日完成练习→家长输 666111 审核→+30☀️ 计入 k.sun 进 PK 榜。
+   100 天按「累计审核天数」达成，漏一天不清零（不强制连续）；满 100 天仍可继续，只是显示已达成。
+   台账 S.p100[kid].days[日期]=当日发放分；项目分累计另显，不额外进 sun。 */
+const P100_KIDS=['you','tu'],P100_START='2026-11-26',P100_SUN=30,P100_GOAL=100;
+const P100_CSS=".p100-box{background:linear-gradient(135deg,#fff6e9,#fff);border:1px solid #f0d9a8;border-radius:14px;padding:14px 16px;margin-bottom:14px}\n.p100-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#a86a1f;margin-bottom:3px}\n.p100-sub{font-size:12px;color:#9a8c72;line-height:1.6;margin-bottom:10px}\n.p100-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}\n.p100-n{font-size:30px;font-weight:800;color:#e08b2a;line-height:1}\n.p100-n small{font-size:15px;color:#b9a98d;font-weight:600}\n.p100-earned{margin-left:auto;font-size:13px;color:#7a6647;background:#fff;border:.5px solid #f0e0c4;border-radius:9px;padding:5px 10px}\n.p100-earned b{font-size:17px;color:#e08b2a}\n.p100-bar{height:12px;background:#f3ead8;border-radius:7px;overflow:hidden;margin-bottom:8px}\n.p100-bar i{display:block;height:100%;background:linear-gradient(90deg,#f0b860,#e08b2a);border-radius:7px;transition:width .4s}\n.p100-done{border:0;width:100%;padding:11px;font-size:14px;font-family:inherit;font-weight:600;border-radius:11px;cursor:pointer;background:linear-gradient(135deg,#e8a13a,#f0b860);color:#fff}\n.p100-done.got{background:#eef7f0;color:#3d8a52;cursor:default}\n.p100-reach{background:#eef7f0;color:#3d8a52;border-radius:9px;padding:6px 10px;font-size:12.5px;margin-bottom:8px;text-align:center;font-weight:600}\n.p100-log{margin-top:9px;font-size:11.5px;color:#a08b6a;line-height:1.7}\n.p100-log b{color:#8a7048}";
+function p100Guard(){return P100_KIDS.indexOf(ACT)>=0;}
+function p100State(){
+  S.p100=S.p100||{};
+  P100_KIDS.forEach(function(id){
+    if(!S.p100[id]||typeof S.p100[id]!=='object')S.p100[id]={days:{}};
+    if(!S.p100[id].days||typeof S.p100[id].days!=='object')S.p100[id].days={};
+  });
+  return S.p100;
+}
+function p100Days(kidId){
+  const st=p100State(),d=(st[kidId]||{}).days||{};
+  return Object.keys(d).filter(function(x){return x>=P100_START;}).length;
+}
+function p100Claim(){
+  if(!p100Guard())return;
+  const st=p100State(),id=ACT,d=today(),rec=st[id];
+  if(d<P100_START){toast('百日项目从 '+P100_START+' 开始哦');return;}
+  if(rec.days[d]){toast('今天的练习已经审核过啦，明天继续～');return;}
+  const k=kid(),nm=k?(k.av+' '+k.name):'';
+  const pw=prompt('🔐 家长审核 · 百日练习项目（'+nm+'）\n\n请确认孩子已完成今天的练习。\n累计第 '+(p100Days(id)+1)+' 天 · 确认无误请输入家长密码，通过 +'+P100_SUN+'☀️（计入 PK 榜）：');
+  if(pw==null)return;
+  if(pw.trim()!=='666111'){toast('密码不对，项目分暂不发放');return;}
+  rec.days[d]=P100_SUN;
+  if(k)k.sun=(Number(k.sun)||0)+P100_SUN;
+  sfx('add');toast('🎉 '+nm+' 今日练习已审核 · +'+P100_SUN+'☀️ · 已完成 '+p100Days(id)+'/'+P100_GOAL+' 天');
+  saveLocal();push();try{syncRefresh();}catch(e){}render();
+}
+function p100Inner(){
+  if(!p100Guard())return '';
+  const st=p100State(),id=ACT,d=today();
+  const doneN=p100Days(id),earned=doneN*P100_SUN;
+  const pct=Math.min(100,Math.round(doneN/P100_GOAL*100));
+  const reached=doneN>=P100_GOAL,claimed=!!st[id].days[d];
+  const k=kid(),nm=k?(k.av+' '+k.name):'';
+  const dates=Object.keys(st[id].days).sort().reverse();
+  const recent=dates.slice(0,6).join('、');
+  let h='<style>'+P100_CSS+'</style><div class="p100-box">'
+    +'<div class="p100-h">🏅 百日练习项目 <span style="font-size:11px;font-weight:500;color:#b9a98d">仅柚子 / 兔小姐 · '+P100_START+' 起</span></div>'
+    +'<div class="p100-sub">每日完成练习后，由家长审核记 <b>+'+P100_SUN+'☀️</b>（计入 PK 总榜）。累计审核满 '+P100_GOAL+' 天即达成，漏一天不清零、不用连续。</div>'
+    +'<div class="p100-top"><span class="p100-n">'+doneN+'<small> / '+P100_GOAL+' 天</small></span>'
+    +'<span class="p100-earned">🏅 累计项目分 <b>'+earned+'</b> ☀️</span></div>'
+    +'<div class="p100-bar"><i style="width:'+pct+'%"></i></div>';
+  if(reached)h+='<div class="p100-reach">🎉 恭喜 '+nm+' 已达成百日目标！可继续每日练习，项目分继续累积</div>';
+  h+= claimed
+    ? '<div class="p100-done got">✅ 今日练习已审核 · +'+P100_SUN+'☀️ 已计入 · 明天继续</div>'
+    : '<button class="p100-done" onclick="p100Claim()">✅ 家长审核 · 今日练习已完成 → +'+P100_SUN+'☀️</button>';
+  if(recent)h+='<div class="p100-log"><b>最近审核：</b>'+recent+(dates.length>6?' …（共 '+dates.length+' 天）':'')+'</div>';
+  return h+'</div>';
+}
+function renderP100(){
+  const box=document.getElementById('p100Sec');if(!box)return;
+  box.innerHTML=p100Inner();
+}
+
 function renderSubj(){
   /* 2026-11-24 z4：视频区改为「当天打卡 + 家长密码」双门禁，禁拖进度条、观看留痕；
      未解锁专属日常时仍渲染「密码卡 + 视频门禁卡」。 */
