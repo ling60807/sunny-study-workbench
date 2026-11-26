@@ -613,7 +613,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk6-mread';
+const APP_VER='2026.12.01-pk7-mread2';
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -2582,14 +2582,33 @@ function mergeState(r){
   /* 2026-11-26-mread：英语晨读生词本 + 领分记录：只增不减并集（旧设备不抹新词） */
   if(r.mread&&r.mread.tu){
     S.mread=S.mread||{};
-    const src=r.mread.tu,dst=S.mread.tu=S.mread.tu||{words:{},claim:{},read:{}};
-    dst.words=dst.words||{};dst.claim=dst.claim||{};dst.read=dst.read||{};
+    const src=r.mread.tu,dst=S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{}};
+    dst.words=dst.words||{};dst.claim=dst.claim||{};dst.read=dst.read||{};dst.rec=dst.rec||{};
     Object.keys(src.words||{}).forEach(function(k){
       if(!dst.words[k]||(Number(src.words[k].n)||1)>(Number(dst.words[k].n)||1)){dst.words[k]=src.words[k];ch=true;}
     });
     ['claim','read'].forEach(function(f){
       Object.keys(src[f]||{}).forEach(function(k){if(!dst[f][k]){dst[f][k]=src[f][k];ch=true;}});
     });
+    /* 录音数据：以 at 时间戳取大，旧的空快照不会抹掉新录音 */
+    if(src.rec&&typeof src.rec==='object'){
+      dst.rec=dst.rec||{};
+      Object.keys(src.rec).forEach(function(n){
+        dst.rec[n]=dst.rec[n]||{};
+        Object.keys(src.rec[n]||{}).forEach(function(sg){
+          dst.rec[n][sg]=dst.rec[n][sg]||{};
+          [1,2].forEach(function(tk){
+            const sv=src.rec[n][sg]['t'+tk],dv=dst.rec[n][sg]['t'+tk];
+            const sa=Number(src.rec[n][sg]['at'+tk])||0,da=Number(dst.rec[n][sg]['at'+tk])||0;
+            if(sv&&(!dv||sa>da)){
+              dst.rec[n][sg]['t'+tk]=sv;
+              dst.rec[n][sg]['mime'+tk]=src.rec[n][sg]['mime'+tk]||'audio/webm';
+              dst.rec[n][sg]['at'+tk]=sa;ch=true;
+            }
+          });
+        });
+      });
+    }
   }
   /* 科学原题5题答题状态：尝试数取大、答对/错题记录并集、笔迹文件名取新 */
   if(r.sbq&&typeof r.sbq==='object'){
@@ -3136,9 +3155,9 @@ const MREAD_98=[
 [98,'Olympic Gold Medal','Winning an Olympic gold medal is a big dream. Athletes train very hard. They practice every day. The competition is tough. Many countries want to win. The gold medal is tiny and bright. It means you are the best. Families and friends cheer for the winners. The medal brings joy and pride. It shows great effort and success.','gold /gəʊld/ adj. 金的|medal /\'mɛdəl/ n. 奖牌|athletes /\'æθli:ts/ n. 运动员|train /trein/ v. 训练|practice /\'præktɪs/ v. 练习|competition /_kɒmpə\'tɪʃən/ n. 竞争','奥运金牌赢得奥运金牌是一个伟大的梦想。运动员们非常努力训练。他们每天都在练习。竞争很激烈。很多国家都想赢。金牌闪亮明亮。它意味着你是最好的。家人和朋友为获胜者欢呼。奖牌带来喜悦和自豪。它展示了巨大的努力和成功。奥运金牌←']
 ];
 /* ═══════════════════════════════════════════════════════════════════════
-   兔小姐专属 · 英语晨读美文（98篇）+ 生词本   2026-11-26-mread
+   兔小姐专属 · 英语晨读美文（98篇）+ 生词本 + 分段点读双录  2026-11-26-mread2
    素材：ima 妙库《英语晨读100篇_扫码听读版.pdf》98篇（短文+Keywords+译文）
-   规则：仅 tu 在「英语」板块可见；每日按日期取模轮换一篇；家长密码 666111 确认 +5☀️
+   每段流程：🔊 点读1遍（有道真人发音）→ 🎙 自己读2遍（两次录音）→ ▷回放/⬇导出 → 家长/老师听评
    ═══════════════════════════════════════════════════════════════════════ */
 const MREAD_CSS=`
 .mr-box{font-family:inherit;color:var(--ink);border:1.5px solid #d9cfe8;border-radius:16px;padding:16px;margin-top:14px;background:linear-gradient(160deg,#faf7ff 0%,#fff 60%)}
@@ -3149,7 +3168,7 @@ const MREAD_CSS=`
 .mr-tabs button.on{color:#6b4fa8;border-bottom-color:#6b4fa8;font-weight:600}
 .mr-day{font-size:12px;color:var(--ink3);margin-bottom:6px}
 .mr-title{font-size:20px;font-weight:700;color:#3d2b63;margin-bottom:10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.mr-spk,.mr-ctl button,.mr-w-top button{font-family:inherit;cursor:pointer;border-radius:8px}
+.mr-spk,.mr-ctl button,.mr-w-top button,.mr-seg button{font-family:inherit;cursor:pointer;border-radius:8px}
 .mr-spk{font-size:12px;padding:4px 9px;border:1px solid #c9b8e8;background:#fff;color:#6b4fa8}
 .mr-body{font-size:15px;line-height:1.95;color:#2c2c2a;background:#fff;border-radius:12px;padding:13px 14px;border:.5px solid var(--line2)}
 .mr-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
@@ -3159,7 +3178,6 @@ const MREAD_CSS=`
 .mr-zh{margin-top:11px;font-size:13.5px;line-height:1.85;color:#5f5e5a;background:#f6f2fb;border-radius:11px;padding:11px 13px}
 .mr-sents{margin-top:10px}
 .mr-s{font-size:14px;line-height:1.7;padding:7px 10px;margin-bottom:5px;background:#fff;border:.5px solid var(--line2);border-radius:8px;cursor:pointer;color:#4a3a70}
-.mr-s:active{background:#f3edff}
 .mr-kw{margin-top:14px}
 .mr-kw-t{font-size:13px;font-weight:600;color:#6b4fa8;margin-bottom:8px}
 .mr-kw-i{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;padding:8px 10px;margin-bottom:6px;background:#fff;border:.5px solid var(--line2);border-radius:9px;cursor:pointer}
@@ -3168,8 +3186,33 @@ const MREAD_CSS=`
 .mr-kw-i span{color:#a06cc0;font-size:12px}
 .mr-kw-i em{font-style:normal;color:var(--ink2);flex:1}
 .mr-kw-i i{font-style:normal;font-size:11px;color:#3d8a52;font-weight:600}
-.mr-claim{margin-top:14px;text-align:center;font-size:13px;color:#3d8a52;font-weight:600}
+.mr-claim{margin-top:16px;text-align:center;font-size:13px;color:#3d8a52;font-weight:600}
 .mr-claim button{width:100%;padding:12px;font-size:14px;font-family:inherit;font-weight:600;background:#6b4fa8;color:#fff;border:0;border-radius:11px;cursor:pointer}
+/* 分段点读双录 */
+.mr-train{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
+.mr-train-h{font-size:14px;font-weight:700;color:#6b4fa8;margin-bottom:4px}
+.mr-train-tip{font-size:12px;color:var(--ink3);line-height:1.7;margin-bottom:12px}
+.mr-seg{background:#fff;border:.5px solid #ddd4ee;border-radius:12px;padding:12px;margin-bottom:11px}
+.mr-seg.on{background:#faf7ff;border-color:#b9a3e0;box-shadow:0 2px 8px rgba(107,79,168,.10)}
+.mr-seg-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mr-seg-n{font-size:11px;font-weight:700;color:#fff;background:#6b4fa8;border-radius:6px;padding:2px 7px}
+.mr-seg-txt{font-size:14px;line-height:1.85;color:#2c2c2a}
+.mr-seg-btn{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.mr-seg button{padding:7px 11px;font-size:12.5px;border:1px solid #c9b8e8;background:#fff;color:#6b4fa8}
+.mr-seg button.read{background:#6b4fa8;color:#fff;border-color:#6b4fa8}
+.mr-seg button.rec{border-color:#d98a8a;color:#a33}
+.mr-seg button.rec.recing{background:#d94848;color:#fff;border-color:#d94848}
+.mr-seg button.has{background:#eef7f0;color:#2d6b42;border-color:#bfe0c8}
+.mr-seg button:disabled{opacity:.45;cursor:default}
+.mr-takes{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.mr-take{flex:1;min-width:190px;background:#fbf9fd;border:.5px solid var(--line2);border-radius:9px;padding:9px}
+.mr-take.done{background:#f2f9f4;border-color:#bfe0c8}
+.mr-take-t{font-size:11px;color:var(--ink3);margin-bottom:6px}
+.mr-take-b{display:flex;gap:6px;flex-wrap:wrap}
+.mr-take-b button{font-size:11.5px!important;padding:5px 8px!important}
+.mr-export{margin-top:14px;text-align:center}
+.mr-export button{padding:11px 16px;font-size:13px;font-family:inherit;font-weight:600;background:#fff;color:#6b4fa8;border:1.5px solid #6b4fa8;border-radius:11px;cursor:pointer}
+.mr-progress{font-size:12px;color:var(--ink3);margin-top:8px;text-align:center}
 .mr-wb{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}
 .mr-w{background:#fff;border:.5px solid var(--line2);border-radius:11px;padding:11px}
 .mr-w.ok{background:#f2f8f3;border-color:#bfe0c8}
@@ -3180,10 +3223,9 @@ const MREAD_CSS=`
 .mr-w-cn{font-size:12.5px;color:var(--ink2);line-height:1.6}
 .mr-w-cn em{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);margin-top:4px}
 .mr-empty{text-align:center;padding:32px 16px;color:var(--ink3);font-size:13px;line-height:1.8}
-@media(max-width:600px){.mr-box{padding:13px}.mr-title{font-size:18px}.mr-body{font-size:14px;line-height:1.85}.mr-wb{grid-template-columns:1fr}}
+@media(max-width:600px){.mr-box{padding:13px}.mr-title{font-size:18px}.mr-body{font-size:14px;line-height:1.85}.mr-wb{grid-template-columns:1fr}.mr-seg button{font-size:12px;padding:6px 9px}}
 `;
 
-/* 今日篇号：按本地日期取模，98 篇每天轮换一篇 */
 function mrIdx(){
   const d=new Date();
   const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
@@ -3192,7 +3234,8 @@ function mrIdx(){
 function mrGet(){return MREAD_98[mrIdx()];}
 function mrState(){
   S.mread=S.mread||{};
-  S.mread.tu=S.mread.tu||{words:{},claim:{},read:{}};
+  S.mread.tu=S.mread.tu||{words:{},claim:{},read:{},rec:{}};
+  S.mread.tu.rec=S.mread.tu.rec||{};
   return S.mread.tu;
 }
 function mrWordKey(w){return String(w||'').trim().toLowerCase();}
@@ -3203,6 +3246,8 @@ function mrParseWord(line){
   return m2?{w:m2[1],ipa:'',cn:m2[2]}:{w:String(line),ipa:'',cn:''};
 }
 function mrJs(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+
+/* ── 生词本 ── */
 function mrAddWord(line,src){
   const p=mrParseWord(line),st=mrState(),k=mrWordKey(p.w);
   if(st.words[k]){toast('这个词已经在生词本里啦');return;}
@@ -3219,6 +3264,101 @@ function mrDelWord(k){
   if(!confirm('从生词本移除「'+st.words[k].w+'」？'))return;
   delete st.words[k];saveLocal();push();toast('已从生词本移除');mrRender();
 }
+
+/* ── 分段：按句切成 2–4 句一段 ── */
+function mrSegments(body){
+  const sents=String(body||'').match(/[^.!?]+[.!?]+/g)||[String(body||'')];
+  const segs=[];let cur=[];
+  sents.forEach(function(s,i){
+    cur.push(s.trim());
+    if(cur.length>=3||i===sents.length-1){segs.push(cur.join(' '));cur=[];}
+  });
+  return segs.filter(function(x){return x.length>0;});
+}
+function mrRecGet(n,seg,take){
+  const rec=mrState().rec;
+  return (rec[n]&&rec[n][seg]&&rec[n][seg]['t'+take])||null;
+}
+function mrRecMeta(n,seg,key){
+  const rec=mrState().rec;
+  return (rec[n]&&rec[n][seg]&&rec[n][seg][key])||'';
+}
+function mrRecDel(n,seg,take){
+  const rec=mrState().rec;
+  if(rec[n]&&rec[n][seg]){delete rec[n][seg]['t'+take];delete rec[n][seg]['mime'+take];delete rec[n][seg]['at'+take];}
+  saveLocal();push();mrRender();toast('已删除第'+take+'遍录音');
+}
+
+/* ── 独立录音器（不碰语文背诵的 recToggle） ── */
+let MR2=null,MR2chunks=[],MR2id=null,MR2timer=null,MR2stream=null;
+function mrRecToggle(n,seg,take){
+  const id='mr-'+n+'-'+seg+'-'+take;
+  if(MR2&&MR2id===id){mrRecStop();return;}
+  if(MR2)mrRecStop();
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('当前环境不支持录音（请用 https 公网链接或 localhost）');return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    MR2stream=stream;MR2chunks=[];MR2id=id;
+    try{MR2=new MediaRecorder(stream);}catch(e){toast('录音启动失败：'+e.message);return;}
+    MR2.ondataavailable=function(e){if(e.data&&e.data.size)MR2chunks.push(e.data);};
+    MR2.onstop=function(){
+      try{
+        const blob=new Blob(MR2chunks,{type:MR2.mimeType||'audio/webm'});
+        const rd=new FileReader();
+        rd.onload=function(){
+          const rec=mrState().rec;
+          rec[n]=rec[n]||{};rec[n][seg]=rec[n][seg]||{};
+          rec[n][seg]['t'+take]=rd.result;
+          rec[n][seg]['mime'+take]=blob.type||'audio/webm';
+          rec[n][seg]['at'+take]=Date.now();
+          saveLocal();push();sfx('add');toast('🎙️ 第'+take+'遍朗读已保存');mrRender();
+        };
+        rd.readAsDataURL(blob);
+      }catch(e){toast('录音保存失败：'+e.message);}
+      if(MR2stream)MR2stream.getTracks().forEach(function(t){t.stop();});
+    };
+    MR2.start();
+    const btn=document.getElementById('recBtn-'+id);
+    if(btn){btn.textContent='🔴 录音中·点此停止';btn.classList.add('recing');}
+    MR2timer=setTimeout(function(){if(MR2&&MR2.state==='recording')mrRecStop();},40000);
+  }).catch(function(err){toast('无法访问麦克风：'+(err&&err.message||err));});
+}
+function mrRecStop(){
+  if(MR2&&MR2.state!=='inactive'){try{MR2.stop();}catch(e){}}
+  clearTimeout(MR2timer);
+  if(MR2stream)MR2stream.getTracks().forEach(function(t){t.stop();});
+  MR2=null;MR2stream=null;MR2id=null;MR2chunks=[];
+}
+function mrPlayRec(n,seg,take){
+  const d=mrRecGet(n,seg,take);
+  if(!d){toast('还没有录第'+take+'遍');return;}
+  try{const a=new Audio(d);a.play().catch(function(){toast('播放失败，先点一下页面再试');});}catch(e){}
+}
+function mrExt(mime){return String(mime||'').indexOf('mp4')>=0?'m4a':(String(mime||'').indexOf('ogg')>=0?'ogg':'webm');}
+function mrDownload(dataUrl,name){
+  try{const a=document.createElement('a');a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){}
+}
+function mrExportOne(n,seg,take){
+  const d=mrRecGet(n,seg,take);if(!d){toast('第'+take+'遍还没录');return;}
+  const mime=mrRecMeta(n,seg,'mime'+take);
+  const title=String(mrGet()[1]).replace(/[^A-Za-z0-9]/g,'_');
+  mrDownload(d,'晨读'+n+'_'+title+'_段'+seg+'_第'+take+'遍.'+mrExt(mime));
+}
+function mrExportAll(){
+  const n=mrGet()[0],rec=mrState().rec[n]||{};let cnt=0;
+  Object.keys(rec).forEach(function(seg){
+    [1,2].forEach(function(t){
+      if(rec[seg]['t'+t]){setTimeout(function(){mrExportOne(n,seg,t);},cnt*450);cnt++;}
+    });
+  });
+  if(!cnt){toast('还没有录音可导出');return;}
+  toast('开始导出 '+cnt+' 段录音，请在浏览器下载栏查看');
+}
+
+/* ── 点读 & 积分 ── */
+function mrPlaySeg(si){
+  const segs=mrSegments(mrGet()[2]);const text=segs[si]||'';
+  if(!text)return;toast('🔊 标准点读 1 遍');speak(text);
+}
 function mrClaim(){
   const st=mrState(),d=today(),r=mrGet();
   if(st.claim[d]){toast('今天的晨读已经领过啦，明天再来～');return;}
@@ -3233,23 +3373,19 @@ function mrClaim(){
 function mrTab(t){window.__MRTAB__=t;render();}
 function mrToggleZh(){const z=document.getElementById('mrZh');if(z)z.classList.toggle('hide');}
 function mrReadSent(){
-  const r=mrGet();
-  const sents=r[2].match(/[^.!?]+[.!?]+/g)||[r[2]];
+  const r=mrGet(),sents=r[2].match(/[^.!?]+[.!?]+/g)||[r[2]];
   const box=document.getElementById('mrSentBox');if(!box)return;
   box.innerHTML='<div class="mr-sents">'+sents.map((s,i)=>
     '<div class="mr-s" onclick="speak(this.textContent.replace(/^\\d+\\.\\s*/,\'\'))">'+(i+1)+'. '+s.trim()+'</div>').join('')+'</div>';
 }
 function mrPlayAll(){
-  const r=mrGet();
-  const sents=r[2].match(/[^.!?]+[.!?]+/g)||[r[2]];
+  const r=mrGet(),sents=r[2].match(/[^.!?]+[.!?]+/g)||[r[2]];
   if(window.__MRPLAY__){window.__MRPLAY__=false;toast('已停止连续朗读');return;}
-  window.__MRPLAY__=true;toast('🔊 连续朗读开始，再点一次可停止');
-  let i=0;
+  window.__MRPLAY__=true;toast('🔊 连续朗读开始，再点一次可停止');let i=0;
   (function next(){
     if(!window.__MRPLAY__||i>=sents.length){window.__MRPLAY__=false;return;}
     const s=sents[i++].trim();speak(s);
-    const ms=Math.max(1600,s.split(/\s+/).length*430);
-    setTimeout(next,ms+350);
+    setTimeout(next,Math.max(1600,s.split(/\s+/).length*430)+350);
   })();
 }
 function mrRender(){
@@ -3269,6 +3405,7 @@ function mrInner(){
       <button class="${tab==='words'?'on':''}" onclick="mrTab('words')">📒 我的生词本 (${Object.keys(st.words).length})</button>
     </div>`;
   if(tab==='read'){
+    const segs=mrSegments(r[2]);
     h+=`<div class="mr-day">第 ${r[0]} / 98 篇 · ${today()}</div>
       <div class="mr-title">${mrJs(r[1])}<button class="mr-spk" onclick="speak('${mrJs(r[1])}')">🔊 读标题</button></div>
       <div class="mr-body">${mrJs(r[2])}</div>
@@ -3287,6 +3424,33 @@ function mrInner(){
           <button class="mr-spk" onclick="event.stopPropagation();speak('${mrJs(p.w)}')">🔊</button>
           <i>${got?'✅ 已收入':'+ 收入'}</i></div>`;
       }).join('')+`</div>
+      <div class="mr-train">
+        <div class="mr-train-h">🎙️ 朗读训练 · 点读 1 遍 + 自己读 2 遍</div>
+        <div class="mr-train-tip">每段按上面流程：① 点「🔊 点读本段」听标准发音 1 遍 → ② 点「🎙 录第 1 遍」自己读 → ③ 点「🎙 录第 2 遍」再读一遍。录完可 ▷回放、⬇导出，把录音发给老师逐句听评。</div>`+
+      segs.map(function(sg,i){
+        const t1=mrRecGet(r[0],i,1),t2=mrRecGet(r[0],i,2);
+        return `<div class="mr-seg" id="mrseg-${i}">
+          <div class="mr-seg-h"><span class="mr-seg-n">第${i+1}段</span><span class="mr-seg-txt">${mrJs(sg)}</span></div>
+          <div class="mr-seg-btn">
+            <button class="read" onclick="mrPlaySeg(${i})">🔊 点读本段 1 遍</button>
+            <button class="rec ${t1?'has':''}" id="recBtn-mr-${r[0]}-${i}-1" onclick="mrRecToggle(${r[0]},${i},1)">${t1?'🎙 重录第1遍':'🎙 录第1遍'}</button>
+            <button class="rec ${t2?'has':''}" id="recBtn-mr-${r[0]}-${i}-2" onclick="mrRecToggle(${r[0]},${i},2)">${t2?'🎙 重录第2遍':'🎙 录第2遍'}</button>
+          </div>
+          <div class="mr-takes">
+            <div class="mr-take ${t1?'done':''}"><div class="mr-take-t">第 1 遍 ${t1?'· 已录':'· 未录'}</div>
+              <div class="mr-take-b"><button onclick="mrPlayRec(${r[0]},${i},1)" ${t1?'':'disabled'}>▷ 回放</button>
+              <button onclick="mrExportOne(${r[0]},${i},1)" ${t1?'':'disabled'}>⬇ 导出</button>
+              <button onclick="mrRecDel(${r[0]},${i},1)" ${t1?'':'disabled'}>🗑 删除</button></div></div>
+            <div class="mr-take ${t2?'done':''}"><div class="mr-take-t">第 2 遍 ${t2?'· 已录':'· 未录'}</div>
+              <div class="mr-take-b"><button onclick="mrPlayRec(${r[0]},${i},2)" ${t2?'':'disabled'}>▷ 回放</button>
+              <button onclick="mrExportOne(${r[0]},${i},2)" ${t2?'':'disabled'}>⬇ 导出</button>
+              <button onclick="mrRecDel(${r[0]},${i},2)" ${t2?'':'disabled'}>🗑 删除</button></div></div>
+          </div>
+        </div>`;
+      }).join('')+
+      `<div class="mr-export"><button onclick="mrExportAll()">⬇ 导出本篇全部录音（发给老师听评）</button></div>
+       <div class="mr-progress">已录 ${segs.reduce(function(a,_,i){return a+((mrRecGet(r[0],i,1)?1:0)+(mrRecGet(r[0],i,2)?1:0));},0)} / ${segs.length*2} 段</div>
+      </div>
       <div class="mr-claim">${owned
         ? '🏆 今日晨读已完成 · +5☀️ 已领取'
         : '<button onclick="mrClaim()">✅ 读完了 · 家长确认 +5☀️</button>'}</div>`;
