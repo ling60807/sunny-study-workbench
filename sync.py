@@ -534,6 +534,10 @@ def merge_states(old, new):
 
 
 class H(BaseHTTPRequestHandler):
+    # HTTP/1.1：Serveo 对外协商 HTTP/2，微信端靠它桥接；后端若停留 HTTP/1.0
+    # 会在点击触发多次请求时报 ERR_HTTP2_PROTOCOL_ERROR。1.1 保持长连接更稳。
+    protocol_version = "HTTP/1.1"
+
     def _send(self, code, body, ctype="application/json; charset=utf-8"):
         if isinstance(body, (dict, list)):
             body = json.dumps(body, ensure_ascii=False).encode("utf-8")
@@ -948,6 +952,7 @@ class H(BaseHTTPRequestHandler):
                             self.send_response(416)
                             self.send_header("Content-Range", "bytes */%d" % size)
                             self.send_header("Accept-Ranges", "bytes")
+                            self.send_header("Content-Length", "0")
                             self.end_headers()
                             return
                         if m.group(2):
