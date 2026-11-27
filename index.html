@@ -523,6 +523,20 @@ header{
 .cia-btn{background:#fff;border:1px solid #E8CE96;color:#8A6524;border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
 .cia-btn.hot{background:#E8A33D;border-color:#E8A33D;color:#fff}
 .cia-ok{font-size:12px;color:#8A8577}
+/* ── 放松区 · 交互式地球仪（v-pk12，iframe 内嵌，响应式）── */
+.glb-wrap{max-width:1040px;margin:0 auto}
+.glb-hero{background:linear-gradient(135deg,#1b2a3a 0%,#243b52 60%,#2b4a63 100%);color:#eaf2fb;border-radius:16px;padding:15px 18px;margin:14px 0 12px;box-shadow:0 6px 18px rgba(20,40,60,.18)}
+.glb-hero h3{font-size:18px;margin:0 0 6px;font-weight:800}
+.glb-hero p{font-size:13px;line-height:1.75;opacity:.92;margin:0 0 10px}
+.glb-hero b{color:#FFD98A}
+.glb-btns{display:flex;gap:8px;flex-wrap:wrap}
+.glb-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer}
+.glb-btn:hover{background:rgba(255,255,255,.24)}
+.glb-stage{position:relative;width:100%;height:min(76vh,760px);min-height:440px;background:#0d1117;border-radius:16px;overflow:hidden;border:1px solid #d7dee6;box-shadow:0 6px 20px rgba(20,40,60,.14)}
+.glb-stage iframe{display:block;width:100%;height:100%;border:0}
+.glb-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#9fb3c8;font-size:14px;text-align:center;padding:20px}
+.glb-tip{font-size:12px;color:var(--ink3);text-align:center;margin:10px 2px 4px;line-height:1.7}
+@media(max-width:720px){.glb-stage{height:62vh;min-height:360px}.glb-hero{padding:12px 14px}.glb-hero h3{font-size:16px}}
 </style>
 </head>
 <body data-page-node-id="TVz97NqjdF94z02EEB1dcC">
@@ -558,7 +572,7 @@ header{
     <button class="tab on" id="tabStudy" onclick="setView('study')" data-page-node-id="zZ8oFayv9KuGrFhMmbEfxn">📚 学习闯关</button>
     <button class="tab" id="tabPk" onclick="setView('pk')" data-page-node-id="Cfqj2QtOd7yS0vu4dXvoSL">🏆 三娃 PK 榜</button>
     <button class="tab" id="tabWrong" onclick="setView('wrong')" data-page-node-id="EUSChu2ChfNR9majmz5x2r">📕 错题集</button>
-    <button class="tab" id="tabGlobe" onclick="window.open('globe.html','_blank')" title="所有人可用 · 交互式地球仪">🌍 地球仪</button>
+    <button class="tab" id="tabGlobe" onclick="setView('globe')" title="放松区 · 交互式地球仪（不计积分 · 不限时 · 所有人可用）">🌍 放松一刻</button>
   </div>
 
   <div class="main" id="studyView" data-page-node-id="aHDjlMVrkC9V0NHpDvlZs1">
@@ -601,6 +615,21 @@ header{
     <div class="muted" style="margin:6px 0 4px;" data-page-node-id="V7G9b9iAtsaGuu4QRJvfyF">做错的题会自动收集到这里；掌握后点「已掌握·移除」。</div>
     <div id="wrongList" data-page-node-id="eTAjAuanzIHRKacXUEYEee"></div>
   </div>
+
+  <div class="glb-wrap hide" id="globeView">
+    <div class="glb-hero">
+      <h3>🌍 放松一刻 · 转转地球仪</h3>
+      <p>这里是纯粹给你放松玩的：转一转地球、看看白天黑夜和四季、拖小人上去逛逛……<b>不计积分、不算打卡、不限时</b>，想玩多久玩多久～</p>
+      <div class="glb-btns">
+        <button class="glb-btn" onclick="globeFullscreen()">⛶ 全屏玩（手机 / 平板更舒服）</button>
+        <button class="glb-btn" onclick="setView('study')">← 回学习闯关</button>
+      </div>
+    </div>
+    <div class="glb-stage" id="glbStage">
+      <div class="glb-ph" id="glbPh">🌐 正在把地球搬过来…（第一次加载约几秒）</div>
+    </div>
+    <div class="glb-tip">小提示：左边那条是控制面板，点「◀」能收起让地球更大；手机竖屏建议点上面的「⛶ 全屏玩」。</div>
+  </div>
 </div>
 
 <div class="scratch" id="scratch" data-page-node-id="mBH4hIbPuQQj0o6HCmjWSl">
@@ -614,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk11-p100';
+const APP_VER='2026.12.01-pk12-free';
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -2214,7 +2243,7 @@ function huTrial(id){return id==='hu'&&today()<HU_START;}
 /* 兔小姐专属打卡时间窗：每天 20:50 前可打卡（含周末难度打卡），20:50 之后截止。
    一旦点下打卡即永久记入、不会自动撤销（"开启后不会自动断开"）。截止点可调。 */
 function tuCheckinOpen(){
-  if(ACT!=='tu')return true;
+  if(NO_TIME_LIMIT||ACT!=='tu')return true;
   const now=new Date();
   const cut=new Date();cut.setHours(20,50,0,0);   // 20:50 截止
   return now<=cut;
@@ -2227,6 +2256,11 @@ function tuCheckinOpen(){
    工作日全员都要打卡；周末票票/糖糖/小鹿休息，只按柚子 + 兔小姐判定。 */
 const TMR_START='2026-11-06';
 const TMR_MS=30*60*1000;
+/* v-pk12（2026-11-27 起）：家长要求「不论何时都能打卡、不能限时」。
+   总开关恒 true：20:50 门禁、30 分钟超时降分、倒计时 UI 全部停用；
+   积分数值（出勤+10 / 用脑分 / 全员奖+5）一个都不变，历史分不追溯、服务端不动。
+   把此开关改回 false 即可完整恢复旧限时规则（可回退）。 */
+const NO_TIME_LIMIT=true;
 const TMR_BONUS=5;
 
 /* ═══ 2026-11-08 起：打卡积分「出勤 + 用脑」双段制 ═══
@@ -2369,7 +2403,7 @@ function tmrRequired(d){
 }
 /* 当天第一次动手：写入起算时刻。gen 是家长重置代次，重置后旧设备的旧起算不会复活 */
 function tmrStart(id,noPush){
-  if(!tmrOn()||!S)return;
+  if(NO_TIME_LIMIT||!tmrOn()||!S)return;
   S.tmr=S.tmr||{};
   const key=tmrKey(id),cur=S.tmr[key];
   if(cur&&cur.at)return;
@@ -2403,6 +2437,13 @@ function tmrFmt(ms){
 /* 只刷新倒计时条与主按钮文案，绝不整页 render（否则科学答题的手写 canvas 会被清空） */
 function tmrPaint(){
   const b=document.getElementById('tmrBox');if(!b||!S)return;
+  if(NO_TIME_LIMIT){
+    if(b.dataset.nl)return; b.dataset.nl='1';
+    b.className='tmr-box ok';
+    b.innerHTML='🕊️ <b>不限时打卡</b> · 什么时候完成都算数，出勤分照发、不赶时间'+
+      '<span class="tmr-sub">想打卡随时都可以，慢慢来～ 全员当天完成，每人再 +'+TMR_BONUS+'☀️</span>';
+    return;
+  }
   const inf=tmrInfo(ACT),d=today();
   const G2=grd2On();
   /* 双段制 11-08 起生效：生效前仍按原「打卡 +20」显示，避免文案提前错位 */
@@ -5705,7 +5746,7 @@ function setKid(id){
   const _cs=SUBJECTS.find(function(s){return s.id===CUR;});
   if(CUR&&_cs&&!subVisible(_cs))CUR='ch';
   /* 2026-11-26-pk5：点头像即回到「学习闯关」主界面（截图那样），并滚回顶部，避免停在PK榜/错题集 */
-  if(VIEW!=='study')setView('study');
+  if(VIEW!=='study'&&VIEW!=='globe')setView('study');
   render();
   try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}
   if(prev!==id){
@@ -5716,16 +5757,40 @@ function setKid(id){
   }
 }
 function setSubj(id){if(!SUBJECTS.some(s=>s.id===id))return;if(!subVisible(SUBJECTS.find(s=>s.id===id)))return;CUR=id;render();}
+/* 放松区·地球仪：首次进入才建 iframe（懒加载，5.7MB 不拖慢首屏）；全屏兜底保留原独立页能力 */
+function mountGlobe(){
+  const st=document.getElementById('glbStage');if(!st)return;
+  if(st.querySelector('iframe'))return;
+  const f=document.createElement('iframe');
+  f.setAttribute('src','globe.html');
+  f.setAttribute('title','交互式地球仪 · 放松区');
+  f.setAttribute('allowfullscreen','');
+  f.onload=function(){
+    const ph=document.getElementById('glbPh');if(ph)ph.style.display='none';
+    /* 窄屏（手机/平板竖屏）：地球仪自带 280px 固定左栏会挤压地球。
+       同源 iframe 里延迟点一下它原生的「◀ 收起面板」，让地球占满；失败也不影响使用。 */
+    if(window.innerWidth<760){setTimeout(function(){try{
+      const d=f.contentDocument;if(!d)return;
+      const tog=d.getElementById('panel-toggle');if(tog)tog.click();
+    }catch(e){}},900);}
+  };
+  st.appendChild(f);
+}
+function globeFullscreen(){window.open('globe.html','_blank');}
 function setView(v){
   VIEW=v;
   document.getElementById('studyView').classList.toggle('hide',v!=='study');
   document.getElementById('pkView').classList.toggle('hide',v!=='pk');
   document.getElementById('wrongView').classList.toggle('hide',v!=='wrong');
+  const gv=document.getElementById('globeView');if(gv)gv.classList.toggle('hide',v!=='globe');
   document.getElementById('tabStudy').classList.toggle('on',v==='study');
   document.getElementById('tabPk').classList.toggle('on',v==='pk');
   document.getElementById('tabWrong').classList.toggle('on',v==='wrong');
+  const tg=document.getElementById('tabGlobe');if(tg)tg.classList.toggle('on',v==='globe');
   if(v==='pk')renderPK();
   if(v==='wrong')renderWrong();
+  if(v==='globe')mountGlobe();
+  try{window.scrollTo(0,0);}catch(e){}
 }
 function renderPK(){
   const ks=S.kids.slice().sort((a,b)=>b.sun-a.sun);
@@ -5900,7 +5965,7 @@ function applyCheckin(type){
      未生效日完全不写限时记录，避免污染家长后台的限时报表 */
   const on=tmrOn();
   if(on)tmrStart(ACT,true);
-  const late=on&&tmrInfo(ACT).state==='expired';
+  const late=NO_TIME_LIMIT?false:(on&&tmrInfo(ACT).state==='expired');
   const g2=grd2On(t);
   /* 双段制：出勤分（按时10 / 超时5，不看对错）+ 用脑分（按当天动脑科数 0~10） */
   const gain=g2?(late?CI_LATE:CI_BASE):(late?0:20);
@@ -6157,25 +6222,16 @@ function renderParent(){
   /* 30 分钟限时打卡：今日四娃状态 + 家长重置入口 */
   if(tmrOn()){
     const need=tmrRequired(D);
-    h+=`<div class="pp-row pp-note">⏱ <b>30 分钟限时打卡</b>（${TMR_START} 起）· 当天第一次动手起算，超时仍可打卡记日历；当天需要打卡的娃全部按时，每人再 +${TMR_BONUS}☀️。今天是${need.length===2?'周末（仅柚子 / 兔小姐难度打卡）':'工作日（全员都要打卡）'}。</div>`;
-  h+=`<div class="pp-row pp-note">🎯 <b>打卡双段制</b>（${GRD2_START} 起）：原来的 20☀️ 拆成 <b>出勤分</b>（按时 +10 / 超时 +5，打卡即发、不看对错）与 <b>用脑分</b>（按当天有答对记录的科目数分档 0 / +3 / +6 / +8 / +10；先打卡后补做题会自动补发差额）。专属项每日合计 20☀️ 上限不变；连续打卡成就（今日 +5、连 3 天 +15、每满 7 天 +40）已解绑四项核心，各娃都只数自己的连续打卡，分值不变、不占专属额度。各娃历史总分不追溯、不重算。</div>`;
+    h+=`<div class="pp-row pp-note">🕊️ <b>不限时打卡</b>（2026-11-27 起）：取消 30 分钟倒计时与 20:50 门禁，任何时候都能打卡，出勤分一律照发、不降分、不追溯历史分；当天需要打卡的娃全部完成，每人再 +${TMR_BONUS}☀️。今天是${need.length===2?'周末（仅柚子 / 兔小姐难度打卡）':'工作日（全员都要打卡）'}。</div>`;
+  h+=`<div class="pp-row pp-note">🎯 <b>打卡双段制</b>（${GRD2_START} 起）：原来的 20☀️ 拆成 <b>出勤分</b>（打卡即得 +10，不看对错、不限时）与 <b>用脑分</b>（按当天有答对记录的科目数分档 0 / +3 / +6 / +8 / +10；先打卡后补做题会自动补发差额）。专属项每日合计 20☀️ 上限不变；连续打卡成就（今日 +5、连 3 天 +15、每满 7 天 +40）已解绑四项核心，各娃都只数自己的连续打卡，分值不变、不占专属额度。各娃历史总分不追溯、不重算。</div>`;
   h+=`<div class="pp-row pp-note">🎬 <b>每日数学视频 +${MVQ_SUN}☀️</b>（${MVQ_START} 起 · 仅柚子 / 兔小姐）：每天从七上 / 七下 ${MA7A_VIDEOS.length+MA7B_VIDEOS.length} 讲里随机抽或自己挑一讲，<b>完整看完</b>才发 +${MVQ_SUN}☀️，每天限一次、不占专属 20☀️ 额度。进度条隐藏，不能拖 / 快进 / 倍速；<b>单独计时 ${MVQ_MS/60000} 分钟</b>（不占 30 分钟限时打卡，也不触发它的起算），从点「开始观看」起算，暂停也计时，超时立即断开且本次不发分。今日：${['you','tu'].map(function(id){const mr=(S.mvq||{})[mvqKey(id,D)];const nm=S.kids.find(function(x){return x.id===id;});return (nm?nm.av+esc(nm.name):id)+' '+(mr&&mr.ok?'✅ 已领 +'+MVQ_SUN:(mr&&mr.exp?'⏰ 超时断开':(mr&&mr.at?'▶ 观看中':'⚪ 未开始')));}).join('　')}</div>`;
   h+=`<div class="pp-row pp-note">📖 <b>每日语文视频 +${LVQ_SUN}☀️</b>（${LVQ_START} 起 · 柚子和兔小姐）：从螺蛳语文七年级上册 ${LS_VIDEOS.length} 讲里随机抽或自己挑一讲，看完 +${LVQ_SUN}☀️，每天限一次、独立计时 ${LVQ_MS/60000} 分钟、超时断开；规则同数学每日一讲。另：${GW_START} 起，语文 26 讲 + 古诗文 23 讲 + 数学 90 讲（共 139 讲）统一改为「当天打卡 + 家长密码 ${GW_PASS}」后观看，禁拖进度条 / 禁倍速，观看内容记录到家长后台「视频观看记录(CSV)」。今日：${['you','tu'].map(function(id){const mr=(S.lvq||{})[lvqKey(id,D)];const nm=S.kids.find(function(x){return x.id===id;});return (nm?nm.av+esc(nm.name):id)+' '+(mr&&mr.ok?'✅ 已领 +'+LVQ_SUN:(mr&&mr.exp?'⏰ 超时断开':(mr&&mr.at?'▶ 观看中':'⚪ 未开始')));}).join('　')}</div>`;
   h+=`<div class="pp-row pp-note">📷 <b>数学练习拍照打卡</b>（${PHOTO_START} 起 · 柚子 / 兔小姐）：每天在数学页拍一张练习上传，当天 +${PHOTO_SUN}☀️；连拍满 100 天可核定再 +${PHOTO_M100}☀️（家长密码 666111）。照片存服务端 <code>photos/</code>，可在「数学·今日任务」卡片点开核对。今日：${['you','tu'].map(function(id){const pr=(S.photo||{})[photoKey(id,D)];const nm=S.kids.find(function(x){return x.id===id;});return (nm?nm.av+esc(nm.name):id)+' '+(pr&&pr.ok?'✅ 已拍':(pr&&pr.at?'📤 上传中':'⚪ 未拍'))+'（连 '+photoStreak(id)+' 天）';}).join('　')}</div>`;
     h+='<div class="pp-tmr">'+S.kids.map(function(k){
-      const inf=tmrInfo(k.id),key=tmrKey(k.id,D),rec=(S.tmr||{})[key],dn=(S.tmrDone||{})[key];
-      let tx='';
-      if(need.indexOf(k.id)<0)tx='🌙 今天休息';
-      else if(inf.state==='idle')tx='⚪ 未开始';
-      else if(inf.state==='run')tx='🟢 剩 '+tmrFmt(inf.left);
-      else if(inf.state==='expired')tx='🔴 已超时';
-      else if(inf.state==='ok')tx='✅ 按时 '+((rec&&rec.at&&dn.at)?tmrFmt(dn.at-rec.at):'—');
-      else if(inf.state==='legacy')tx='✅ 已打卡（规则启用前）';
-      else tx='🔴 超时完成';
+      const done=(k.last===D||k.hardLast===D);
+      const rest=tmrRequired(D).indexOf(k.id)<0?' · 今天休息':'';
       const got=(S.tmrBonus||{})[D+'|'+k.id]?' · 全员奖 +'+TMR_BONUS+'☀️':'';
-      const st=(rec&&rec.at)?' · 起算 '+new Date(rec.at).toTimeString().slice(0,5):'';
-      const rst=(need.indexOf(k.id)>=0&&!dn)?`<button class="tmr-reset" onclick="tmrReset('${k.id}')">重置</button>`:'';
-      return `<span>${k.av} ${esc(k.name)}：${tx}${got}${st}${rst}</span>`;
+      return `<span>${k.av} ${esc(k.name)}：${done?'✅ 已打卡':'⚪ 未打卡'}${rest}${got}</span>`;
     }).join('')+'</div>';
   }
   b.innerHTML=h;b.classList.remove('hide');
