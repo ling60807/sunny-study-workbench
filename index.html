@@ -643,7 +643,10 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-pk13-qbank';
+const APP_VER='2026.12.01-v12-h2fix';
+/* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
+   （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
+   正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
 /* 页面报错可见化：任何启动/渲染错误都会在页面顶部显示红条，方便截图定位 */
 (function(){
   function report(msg){
@@ -5228,7 +5231,7 @@ async function checkVer(manual){
     if(tried!==srv){
       try{sessionStorage.setItem('triedVer',srv);}catch(e){}
       if(manual){forceUpdate(srv);}
-      else{forceUpdate(srv);}
+      else{showUpdBar(srv);}   /* 自动模式只提示，绝不整页导航：微信 X5 跟随 302 会报 h2 错误 */
     }else{
       showUpdBar(srv);   /* 已尝试过但仍是旧版 → 交给用户手动点，避免死循环刷新 */
     }
