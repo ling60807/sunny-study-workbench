@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.11.28-v14-videos';
+const APP_VER='2026.11.29-v15-videosdone';
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
    正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
@@ -6506,7 +6506,13 @@ function videoFallback(v){
   if(!host)return;
   const d=document.createElement('div');
   d.style.cssText='background:#fff8ec;border:1px dashed #e8b96a;border-radius:10px;padding:18px 14px;color:#8a5a12;font-size:13px;line-height:1.7;text-align:center';
-  d.innerHTML='🎬 这一讲视频还没上传到平台<br><span style="font-size:12px;opacity:.8">请让家长把视频放进 videos/ 目录；或先按「家长确认」完成打卡</span>';
+  /* v15：v117「6.4 线段和差」原视频在腾讯视频已下架（页面显示"那条视频不见了"），
+     微信原生接口与 yt-dlp 均无法取到直链，本地/U盘也无源文件。给出专门说明，避免家长误以为漏传。 */
+  if(v.dataset.vid==='v117.mp4'){
+    d.innerHTML='📐 6.4《线段和差》这一讲的源视频已被原平台下架<br><span style="font-size:12px;opacity:.85">这一讲暂时看不了，可以先跳过学下一讲<br>家长若有视频文件，放进 videos/v117.mp4 即可自动播放</span>';
+  }else{
+    d.innerHTML='🎬 这一讲视频还没上传到平台<br><span style="font-size:12px;opacity:.8">请让家长把视频放进 videos/ 目录；或先按「家长确认」完成打卡</span>';
+  }
   host.appendChild(d);
 }
 function vwRate(v){if(v.playbackRate!==1)v.playbackRate=1;}
