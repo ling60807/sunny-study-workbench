@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-v12-h2fix';
+const APP_VER='2026.11.28-v13-quizfix';
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
    正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
@@ -6489,6 +6489,17 @@ function vwEnd(v){if(!gwOn())return;const r=vwRec(_vwId(v),v.dataset.vn);
   if(!r.ok){r.ok=true;r.end=Date.now();sfx('add');toast('✅ 已看完并记录：'+r.n);}saveLocal();push();}
 function vwGuard(v){if(!gwOn())return;const mx=+(v.dataset.mx||0);
   if(v.currentTime>mx+1.2){try{v.currentTime=mx;}catch(e){}toast('🔒 视频要完整观看，不能拖进度条哦');}}
+/* v13：视频文件未上云 / 加载失败时，在播放器位置显示友好提示，杜绝纯黑屏 */
+function videoFallback(v){
+  if(!v||v.dataset.vfDone)return;v.dataset.vfDone='1';
+  try{v.style.display='none';}catch(e){}
+  const host=v.parentNode;
+  if(!host)return;
+  const d=document.createElement('div');
+  d.style.cssText='background:#fff8ec;border:1px dashed #e8b96a;border-radius:10px;padding:18px 14px;color:#8a5a12;font-size:13px;line-height:1.7;text-align:center';
+  d.innerHTML='🎬 这一讲视频还没上传到平台<br><span style="font-size:12px;opacity:.8">请让家长把视频放进 videos/ 目录；或先按「家长确认」完成打卡</span>';
+  host.appendChild(d);
+}
 function vwRate(v){if(v.playbackRate!==1)v.playbackRate=1;}
 
 function renderLsVideos(){
@@ -6499,7 +6510,7 @@ function renderLsVideos(){
     <div class="sec-sub">上方「今日一讲」看完 +5☀️ · 下方 26 讲不计积分 · 仅柚子 / 兔小姐 · 需当天打卡 + 家长密码 666111 · 禁拖进度条、观看会记录</div>`
     + lvqCard() + `<div class="vgrid">` + LS_VIDEOS.map(function(v){
         return `<div class="vcard"><div class="vcard-t">${esc(v.n)}</div>
-          <video class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
+          <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
       }).join('') + `</div></div>`;
 }
 /* ═══ 语文·古诗文拓展视频 23 讲（2026-10-23-z3，2026-11-23-z1 对柚子开放）═══
@@ -6537,7 +6548,7 @@ function renderTuVideos(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
+        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
       </div>`;
     });
     h+='</div>';
@@ -6686,7 +6697,7 @@ function lvqInner(){
   const v=lvqFind(r.vid)||lvqAll()[0];
   h+='<div class="mvq-live"><div class="mvq-live-t">'+esc(r.book)+' · '+esc(r.n)+'</div>'+
     '<div class="mvq-clock" id="lvqClock">⏳ 剩余 '+tmrFmt(r.at+LVQ_MS-Date.now())+'</div>'+
-    '<video id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
+    '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
       'x5-video-player-type="h5" preload="metadata" disablepictureinpicture '+
       'oncontextmenu="return false" onclick="lvqTogglePlay()" src="videos/'+v.f+'" '+
       'onloadedmetadata="lvqResume(this)" ontimeupdate="lvqWatch(this)" onseeking="lvqGuard(this)" '+
@@ -6942,7 +6953,7 @@ function mvqInner(){
   const v=mvqFind(r.vid)||mvqAll()[0];
   h+='<div class="mvq-live"><div class="mvq-live-t">'+esc(r.book)+' · '+esc(r.n)+'</div>'+
     '<div class="mvq-clock" id="mvqClock">⏳ 剩余 '+tmrFmt(r.at+MVQ_MS-Date.now())+'</div>'+
-    '<video id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
+    '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
       'x5-video-player-type="h5" preload="metadata" disablepictureinpicture '+
       'oncontextmenu="return false" onclick="mvqTogglePlay()" src="videos/'+v.f+'" '+
       'onloadedmetadata="mvqResume(this)" ontimeupdate="mvqWatch(this)" onseeking="mvqGuard(this)" '+
@@ -7055,7 +7066,7 @@ function math7aBody(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="metadata" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
+        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="metadata" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
       </div>`;
     });
     h+='</div>';
@@ -7071,7 +7082,7 @@ function math7bBody(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="metadata" playsinline disablepictureinpicture
+        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="metadata" playsinline disablepictureinpicture
           src="videos/${v.f}" data-vid="${v.f}" data-vn="${esc(v.n)}"
           onloadedmetadata="vpResume(this)" onplay="vwPlay(this)" ontimeupdate="vpWatch(this);vwTick(this)" onseeking="vpGuard(this);vwGuard(this)" onended="vpEnd(this);vwEnd(this)" onratechange="vwRate(this)"></video>
         <div class="vp-row" data-vid="${v.f}">`+
@@ -7113,7 +7124,7 @@ function renderSciVideos(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video class="vvideo" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline
+        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline
           src="videos/${v.f}"></video>
       </div>`;
     });
@@ -7795,7 +7806,7 @@ function renderContent(c,id){
       const scDone=!!kid().done[id];
       const scTot=c.q.length,scOk=okCount(id);
       const foot=`<div class="qfoot">`+
-        (scDone?`<span class="qtip ok2">🏆 全部答对 · 已记录 +${scSun}☀️</span><button class="qbtn" onclick="undoWrite('${id}')">↩ 撤销</button>`
+        (scDone?`<span class="qtip ok2">${scOk>=scTot?'🏆 全部答对':'✅ 已交卷'} · 答对 ${scOk}/${scTot} 题 · 实得 +${((kid().qsc||{})[id]||0)}☀️</span><button class="qbtn" onclick="undoWrite('${id}')">↩ 撤销</button>`
         :`<button class="qbtn" onclick="finishWrite('${id}')">📝 我写完了·交卷结算</button><span class="qtip">已答对 <b>${scOk}/${scTot}</b> 题 · 答对的都拿 ☀️，没全对也能交卷</span>`)+`</div>`;
       return `<div class="quiz" id="qz-${id}">${tip}${symBar()}${rows}${hw}${foot}</div>`;
     }
@@ -7813,7 +7824,7 @@ function renderContent(c,id){
       const maDone=!!kid().done[id];
       const maTot=c.q.length,maOk=okCount(id);
       const foot=`<div class="qfoot">`+
-        (maDone?`<span class="qtip ok2">🏆 全部答对 · 已记录 +${maSun}☀️</span><button class="qbtn" onclick="undoWrite('${id}')">↩ 撤销</button>`
+        (maDone?`<span class="qtip ok2">${maOk>=maTot?'🏆 全部答对':'✅ 已交卷'} · 答对 ${maOk}/${maTot} 题 · 实得 +${((kid().qsc||{})[id]||0)}☀️</span><button class="qbtn" onclick="undoWrite('${id}')">↩ 撤销</button>`
         :`<button class="qbtn" onclick="finishWrite('${id}')">📝 我写完了·交卷结算</button><span class="qtip">已答对 <b>${maOk}/${maTot}</b> 题 · 答对的都拿 ☀️，没全对也能交卷</span>`)+`</div>`;
       return `<div class="quiz" id="qz-${id}">${tip}${symBar()}${rows}${hw}${foot}</div>`;
     }
@@ -7825,7 +7836,7 @@ function renderContent(c,id){
     const enDone=!!kid().done[id];
     const enTot=c.q.length,enOk=okCount(id);
     const foot=`<div class="qfoot">`+
-      (enDone?`<span class="qtip ok2">🏆 全部答对 · 已记录 +${enSun}☀️</span><button class="qbtn" onclick="undoWrite('${id}')">↩ 撤销</button>`
+      (enDone?`<span class="qtip ok2">${enOk>=enTot?'🏆 全部答对':'✅ 已交卷'} · 答对 ${enOk}/${enTot} 题 · 实得 +${((kid().qsc||{})[id]||0)}☀️</span><button class="qbtn" onclick="undoWrite('${id}')">↩ 撤销</button>`
       :`<button class="qbtn" onclick="finishWrite('${id}')">📝 我写完了·交卷结算</button><span class="qtip">已答对 <b>${enOk}/${enTot}</b> 题 · 答对的都拿 ☀️，没全对也能交卷</span>`)+`</div>`;
     return `<div class="quiz" id="qz-${id}">${rows}${hw}${foot}</div>`;
   }
@@ -8414,8 +8425,9 @@ function toggle(id){
   const k=kid();
   const parts=id.split('-');const ui=+parts[1];
   const unit=SUBJECTS.find(s=>s.id===CUR).units[ui];
-  /* 数学/科学的试题：不允许直接勾一下就完成拿分，必须展开答题、由系统判对错 */
-  if((CUR==='ma'||CUR==='sc')){
+  /* 所有学科的真题库试题：不允许直接勾一下就完成拿分，必须展开答题、逐题「检查」答对才发分。
+     v13 修复：原先只拦 ma/sc，语文/英语 ima 真题库的 quiz 点勾选框就直接 +28 完成（空答案也算全对）。 */
+  {
     const tks=(unit&&unit.gen)?(function(){try{return buildGen(unit)||[];}catch(e){return [];}})():(unit&&unit.t)||[];
     const it=tks[+parts[2]]||{};
     if(it&&it.c&&it.c.kind==='quiz'&&!k.done[id]){
