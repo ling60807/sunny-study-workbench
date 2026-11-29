@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.11.29-v16-v117fixed';
+const APP_VER='2026.11.29-v17-livescore-videofree';
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
    正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
@@ -5290,6 +5290,10 @@ function applyProfileFix(){
 }
 async function push(){
   saveLocal();
+  /* v17：本地一旦赋分就立即刷新顶栏阳光值 / PK榜 —— 不依赖服务端 SSE 回推。
+     原因：mergeState 是「取大」合并，本机分数已加到最新时，回推的相同分数不会触发 ch=true，
+     于是 syncRefresh 不被调用，表现成「有加分音效但顶栏/总榜数字不动」。此处本地直接刷新即修复。 */
+  try{syncRefresh();}catch(e){}
   try{
     await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(S)});
@@ -5590,7 +5594,7 @@ function render(){
   // 版本号（便于确认看到的是最新版）；点一下强制拉最新版
   const vt=document.getElementById('verTag');
   if(vt)vt.textContent='v'+APP_VER+' ⟳';
-  if(window.__UPDATED__){window.__UPDATED__=false;setTimeout(()=>toast('已更新到 v'+APP_VER+'（科学·教科版 / 运动打卡）'),600);}
+  if(window.__UPDATED__){window.__UPDATED__=false;setTimeout(()=>toast('已更新到 v'+APP_VER+'（积分实时刷新 · 视频随时可看）'),600);}
   // 顶部三娃
   document.getElementById('kids').innerHTML=S.kids.map(k=>{
     const L=levelOf(k.sun);
@@ -6451,7 +6455,11 @@ function gwOn(){return today()>=GW_START&&(ACT==='you'||ACT==='tu');}
 function gwCheckinOk(){return ciDone(ACT,today());}
 function gwPassKey(){return 'sun_gw_'+ACT+'_'+today();}
 function gwPassOk(){try{return sessionStorage.getItem(gwPassKey())==='1';}catch(e){return false;}}
-function gwState(){if(!gwOn())return 'ok';if(!gwCheckinOk())return 'checkin';if(!gwPassOk())return 'pass';return 'ok';}
+/* v17：视频改为「随时可看、任意选讲」——取消「先打卡 + 家长密码」门禁。
+   恒返回 ok 即让 gwSection() 直接渲染视频列表；保留观看记录与防拖进度条（讲内防作弊不受影响）。
+   原门禁逻辑保留在下方函数中，日后若要恢复，把本行换回原来的判断即可。 */
+function gwState(){return 'ok';}
+function _gwStateLegacy(){if(!gwOn())return 'ok';if(!gwCheckinOk())return 'checkin';if(!gwPassOk())return 'pass';return 'ok';}
 function gwTryUnlock(){
   const inp=document.getElementById('gwPassIn');if(!inp)return;
   const err=document.getElementById('gwPassErr');
@@ -6522,7 +6530,7 @@ function renderLsVideos(){
   if(ACT!=='you'&&ACT!=='tu')return '';
   return `<div class="vsec">
     <div class="sec-t"><span>📖</span>语文·七年级上册微课 · ${LS_VIDEOS.length} 讲（螺蛳语文 26 + 一课通精讲 7）</div>
-    <div class="sec-sub">上方「今日一讲」看完 +5☀️ · 下方 ${LS_VIDEOS.length} 讲不计积分 · 仅柚子 / 兔小姐 · 需当天打卡 + 家长密码 666111 · 禁拖进度条、观看会记录</div>`
+    <div class="sec-sub">随时可看、任意选讲 🎬 · 上方「今日一讲」看完 +5☀️ · 下方 ${LS_VIDEOS.length} 讲不计积分 · 仅柚子 / 兔小姐 · 观看会记录</div>`
     + lvqCard() + `<div class="vgrid">` + LS_VIDEOS.map(function(v){
         return `<div class="vcard"><div class="vcard-t">${esc(v.n)}</div>
           <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
@@ -6544,7 +6552,7 @@ function renderTuVideos(){
   const unlocked=(gwState()==='ok')||tuVideoUnlocked();  // z4：门禁已前置，兼容保留
   let h=`<div class="vsec">
     <div class="sec-t"><span>🎬</span>语文·古诗文拓展视频 · 23 讲</div>
-    <div class="sec-sub">当天打卡 + 家长密码 666111 后开放 · 禁拖进度条 · 不计积分 · 仅柚子 / 兔小姐可见</div>`;
+    <div class="sec-sub">随时可看、任意选讲 · 不计积分 · 仅柚子 / 兔小姐可见</div>`;
   if(!unlocked){
     h+=`<div class="vlock">
         <div class="vlock-ic">🔒</div>
@@ -7122,7 +7130,7 @@ function renderMathVideos(){
   if(ACT!=='you'&&ACT!=='tu')return '';
   return `<div class="vsec">
     <div class="sec-t"><span>📐</span>七年级数学微课 · ${MA7A_VIDEOS.length+MA7B_VIDEOS.length} 讲</div>
-    <div class="sec-sub">浙教版七年级上册 + 下册 · 上方「拍照打卡 +5☀️」「今日一讲 +5☀️」· 下方 90 讲需当天打卡 + 家长密码 666111、禁拖进度条、不计积分 · 仅柚子 / 兔小姐可见</div>`
+    <div class="sec-sub">浙教版七年级上册 + 下册 · 随时可看、任意选讲 🎬 · 上方「拍照打卡 +5☀️」「今日一讲 +5☀️」· 下方 90 讲不计积分 · 仅柚子 / 兔小姐可见</div>`
     + photoCard() + mvqCard() + math7aBody() + math7bBody() + `</div>`;
 }
 /* 科学·视频板块渲染：CUR==='sc' 时除小鹿外可见（z6 小鹿只做六年级）；不计分、不锁进度、可自由拖动 */
