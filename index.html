@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.11.29-v17-livescore-videofree';
+const APP_VER='2026.11.29-v18-videofullscreen';
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
    正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
@@ -6497,7 +6497,14 @@ function vwRec(vid,n){S.vwatch=S.vwatch||{};const k=vwKey(vid);
   return S.vwatch[k];}
 let _vwPushAt=0;
 function _vwId(v){return v.dataset.vid||(v.getAttribute('src')||'').split('/').pop();}
-function vwPlay(v){if(!gwOn())return;vwRec(_vwId(v),v.dataset.vn);saveLocal();}
+function vwPlay(v){
+  if(!gwOn())return;vwRec(_vwId(v),v.dataset.vn);saveLocal();
+  /* v18：从公网隧道看视频约 0.4MB/s（家里局域网 49MB/s），首次播放时提示一次更流畅的入口 */
+  if(!window.__wanHinted && /serveo|serveousercontent|localtunnel|ngrok|agentos-app/i.test(location.hostname)){
+    window.__wanHinted=true;
+    setTimeout(function(){toast('💡 家里看视频建议用「家里 WiFi 码」进入，快很多；在外面用公网看若有卡顿属正常');},1200);
+  }
+}
 function vwTick(v){if(!gwOn())return;const r=vwRec(_vwId(v),v.dataset.vn);
   const t=Math.floor(v.currentTime||0);if(t>(+r.t||0))r.t=t;
   v.dataset.mx=String(t);
@@ -6524,6 +6531,13 @@ function videoFallback(v){
   host.appendChild(d);
 }
 function vwRate(v){if(v.playbackRate!==1)v.playbackRate=1;}
+/* v18：双击视频切换全屏（手机/平板放大看更护眼）；全屏后防拖进度条/观看记录仍照常生效 */
+function vFullscreen(v){
+  try{
+    if(!document.fullscreenElement){ (v.requestFullscreen||v.webkitRequestFullscreen||v.msRequestFullscreen).call(v); }
+    else{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  }catch(e){/* 部分浏览器需用户手势，忽略 */}
+}
 
 function renderLsVideos(){
   if(CUR!=='tz'&&CUR!=='ch')return '';
@@ -6533,7 +6547,7 @@ function renderLsVideos(){
     <div class="sec-sub">随时可看、任意选讲 🎬 · 上方「今日一讲」看完 +5☀️ · 下方 ${LS_VIDEOS.length} 讲不计积分 · 仅柚子 / 兔小姐 · 观看会记录</div>`
     + lvqCard() + `<div class="vgrid">` + LS_VIDEOS.map(function(v){
         return `<div class="vcard"><div class="vcard-t">${esc(v.n)}</div>
-          <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
+          <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
       }).join('') + `</div></div>`;
 }
 /* ═══ 语文·古诗文拓展视频 23 讲（2026-10-23-z3，2026-11-23-z1 对柚子开放）═══
@@ -6571,7 +6585,7 @@ function renderTuVideos(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="none" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
+        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
       </div>`;
     });
     h+='</div>';
@@ -6721,7 +6735,7 @@ function lvqInner(){
   h+='<div class="mvq-live"><div class="mvq-live-t">'+esc(r.book)+' · '+esc(r.n)+'</div>'+
     '<div class="mvq-clock" id="lvqClock">⏳ 剩余 '+tmrFmt(r.at+LVQ_MS-Date.now())+'</div>'+
     '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
-      'x5-video-player-type="h5" preload="metadata" disablepictureinpicture '+
+      'x5-video-player-type="h5" preload="metadata" '+
       'oncontextmenu="return false" onclick="lvqTogglePlay()" src="videos/'+v.f+'" '+
       'onloadedmetadata="lvqResume(this)" ontimeupdate="lvqWatch(this)" onseeking="lvqGuard(this)" '+
       'onended="lvqFinish(this)" onratechange="if(this.playbackRate!==1)this.playbackRate=1" '+
@@ -6977,7 +6991,7 @@ function mvqInner(){
   h+='<div class="mvq-live"><div class="mvq-live-t">'+esc(r.book)+' · '+esc(r.n)+'</div>'+
     '<div class="mvq-clock" id="mvqClock">⏳ 剩余 '+tmrFmt(r.at+MVQ_MS-Date.now())+'</div>'+
     '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
-      'x5-video-player-type="h5" preload="metadata" disablepictureinpicture '+
+      'x5-video-player-type="h5" preload="metadata" '+
       'oncontextmenu="return false" onclick="mvqTogglePlay()" src="videos/'+v.f+'" '+
       'onloadedmetadata="mvqResume(this)" ontimeupdate="mvqWatch(this)" onseeking="mvqGuard(this)" '+
       'onended="mvqFinish(this)" onratechange="if(this.playbackRate!==1)this.playbackRate=1" '+
@@ -7089,7 +7103,7 @@ function math7aBody(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="metadata" playsinline disablepictureinpicture data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
+        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
       </div>`;
     });
     h+='</div>';
@@ -7105,8 +7119,7 @@ function math7bBody(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate nofullscreen" preload="metadata" playsinline disablepictureinpicture
-          src="videos/${v.f}" data-vid="${v.f}" data-vn="${esc(v.n)}"
+        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline          src="videos/${v.f}" data-vid="${v.f}" data-vn="${esc(v.n)}"
           onloadedmetadata="vpResume(this)" onplay="vwPlay(this)" ontimeupdate="vpWatch(this);vwTick(this)" onseeking="vpGuard(this);vwGuard(this)" onended="vpEnd(this);vwEnd(this)" onratechange="vwRate(this)"></video>
         <div class="vp-row" data-vid="${v.f}">`+
         VP_KIDS.map(function(kid){
@@ -7147,7 +7160,7 @@ function renderSciVideos(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline
+        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline
           src="videos/${v.f}"></video>
       </div>`;
     });
