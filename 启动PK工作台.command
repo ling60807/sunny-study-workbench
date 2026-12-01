@@ -62,7 +62,7 @@ for i in $(seq 1 20); do
   U=$(grep -oE 'https://[a-zA-Z0-9.-]+\.(trycloudflare\.com|serveousercontent\.com|serveo\.net)' 当前公网链接.txt 2>/dev/null | head -1)
   if [ -n "$U" ]; then
     BODY=$(mktemp)
-    CODE=$(curl -sL --noproxy '*' -o "$BODY" -w "%{http_code}" -m 8 "$U/api/ver?serveo-skip-browser-warning=true")
+    CODE=$(curl -sL --noproxy '*' -o "$BODY" -w "%{http_code}" -m 8 "$U/api/ver")
     if [ "$CODE" = "200" ] && grep -q '"ver"' "$BODY" 2>/dev/null; then URL="$U"; fi
     rm -f "$BODY"
     [ -n "$URL" ] && break

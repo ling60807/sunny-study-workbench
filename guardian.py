@@ -278,16 +278,14 @@ def saved_wan_url():
 
 
 def wan_entry(u):
-    """给公网域名附上『跳过 serveo 免费版浏览器警告页』参数。
-    首次访问 302 会 set 一个一年期 cookie(serveo-skip-browser-warning)，
-    之后该设备直达工作台，家长扫码一次即进、无需点 Continue、看不到英文警告。
-    仅对 serveo 域名加参数；其它通道原样返回。"""
-    if u and ("serveousercontent.com" in u or ".serveo.net" in u):
-        # 规范化：域名后无路径时补 "/"，避免出现 "...com?param" 这种不规范形式
-        if "?" in u:
-            return u + "&serveo-skip-browser-warning=true"
-        u = u if u.endswith("/") else u + "/"
-        return u + "?serveo-skip-browser-warning=true"
+    """公网入口 URL（v18 修复：绝不带 serveo-skip-browser-warning 参数）。
+    历史坑：该参数每次访问都触发 302，微信 X5 浏览器跟随 302 时报
+    ERR_HTTP2_PROTOCOL_ERROR，表现成「扫码进首页一点就报错」。
+    实测：纯域名（或仅带 ?v= 版本参数）返回 200，不触发 302。
+    这里只做规范化补 "/"，不加任何会引发跳转的参数。"""
+    if not u:
+        return u
+    u = u if u.endswith("/") else u + "/"
     return u
 
 
@@ -380,15 +378,14 @@ def main():
             u = ensure_tunnel()
             st = load_state()
             if u and u != st.get("url"):
-                # 二维码/链接一律用「直达版」：附 serveo 跳过参数，
-                # 首次访问 302 设一年期 cookie 后直达工作台，家长看不到英文警告页、无需点按钮。
+                # v18：二维码/链接用「干净直达 URL」，不加 serveo-skip-browser-warning（会触发 302 → 微信报错）
                 entry = wan_entry(u)
                 gen_qr(entry, QR_WAN, "#b4321a", "公网码 · 不同 WiFi / 外面的人扫")
                 open(LINK_TXT, "w", encoding="utf-8").write(entry + "\n")
                 st["url"] = u
                 save_state(st)
-                log("公网码已重写(直达版) -> " + entry)
-                write_notice(["公网域名变为 %s（公网码已自动重写为免警告直达版）" % u])
+                log("公网码已重写(干净直达) -> " + entry)
+                write_notice(["公网域名变为 %s（公网码已自动重写为干净直达版）" % u])
                 notify("阳光学习能量站", "公网链接已更新，请重发二维码给外面的人")
         except Exception as e:
             log("公网链路巡检异常: %r" % e)

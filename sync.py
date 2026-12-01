@@ -1050,7 +1050,8 @@ def ensure_asr():
                 return
     except Exception:
         pass
-    asr_py = os.path.expanduser(
+    # 云端部署：用 ASR_PY 环境变量指向服务器上的 venv；本机不设则沿用原路径。
+    asr_py = os.environ.get("ASR_PY") or os.path.expanduser(
         "~/.workbuddy/binaries/python/envs/asr/bin/python")
     asr_script = os.path.join(HERE, "asr_server.py")
     if not os.path.exists(asr_py) or not os.path.exists(asr_script):
