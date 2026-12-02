@@ -656,7 +656,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.03-v20-videosourceAB';
+const APP_VER='2026.12.03-v20.1-cloudvid';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -700,7 +700,7 @@ const CLOUD_VIDEO_IDS=(function(){
   for(var i=79;i<=149;i++)set['v'+i+'.mp4']=1;
   return set;
 })();
-const CLOUD_CDN='https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@gh-pages/cloud-videos/';
+const CLOUD_CDN='https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/';
 function videoSrcMode(){
   try{return localStorage.getItem('wb_video_src')||'A';}catch(_){return 'A';}
 }
@@ -9079,4 +9079,3 @@ function doImport(e){
 </script>
 </body>
 </html>
-
