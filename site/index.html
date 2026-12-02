@@ -643,7 +643,40 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.01-v19.1-globefix';
+const APP_VER='2026.12.02-v19.2-stable';
+/* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
+   Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
+   等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
+   疑似"打不开"。这里统一识别静态环境，把所有 API 变成即时离线响应：
+   GET 返回 ok:false 的空响应（页面自动走本地数据），POST 静默成功，
+   EventSource 直接不启动。有后端时（本地/隧道）本段完全不生效。 */
+const IS_STATIC_SITE=/(^|\.)github\.io$/.test(location.hostname)||location.protocol==='file:';
+if(IS_STATIC_SITE){
+  try{
+    const _realFetch=window.fetch;
+    window.fetch=function(input,init){
+      var u=(typeof input==='string')?input:(input&&input.url)||'';
+      if(u.indexOf('/api/')>=0||u.indexOf('/videos/')>=0){
+        var isPost=init&&/POST|PUT/.test(init.method||'');
+        var body=(u.indexOf('/api/state')>=0)
+          ? JSON.stringify({kids:[],_static:true})
+          : JSON.stringify({ok:false,_static:true});
+        return Promise.resolve({
+          ok:false,status:404,
+          json:function(){return Promise.resolve(JSON.parse(body));},
+          text:function(){return Promise.resolve(body);}
+        });
+      }
+      return _realFetch.apply(this,arguments);
+    };
+    if(window.EventSource){
+      window.EventSource=function(){
+        var e={close:function(){},onmessage:null,onerror:null,onopen:null};
+        return e;
+      };
+    }
+  }catch(_){}
+}
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
    正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
