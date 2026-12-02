@@ -656,7 +656,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.03-v20.1-cloudvid';
+const APP_VER='2026.12.03-v20.2-cloudauto';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -702,7 +702,12 @@ const CLOUD_VIDEO_IDS=(function(){
 })();
 const CLOUD_CDN='https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/';
 function videoSrcMode(){
-  try{return localStorage.getItem('wb_video_src')||'A';}catch(_){return 'A';}
+  try{
+    var m=localStorage.getItem('wb_video_src');
+    if(m)return m;
+    // 静态站(github.io/file:)没有 videos/ 目录,默认云端B;局域网有本地视频,默认家里A
+    return IS_STATIC_SITE?'B':'A';
+  }catch(_){return IS_STATIC_SITE?'B':'A';}
 }
 function setVideoSrcMode(m){
   m=(m==='B'?'B':'A');
@@ -724,7 +729,7 @@ function applyVideoSource(){
     if(v.getAttribute('src')!==want){
       try{v.pause();}catch(_){}
       v.setAttribute('src',want);
-      v.load();
+      try{v.load();}catch(_){}
       // 清除之前失败兜底提示，让新源有机会显示
       v.dataset.vfDone='';
       var host=v.parentNode;
@@ -773,12 +778,18 @@ function renderVideoSrcBtn(){
       fetch('/api/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(function(){});
     }catch(_){}
   }
+  function _harmless(msg){return /not supported|不支持|operation is not supported/i.test(String(msg||''));}
   window.addEventListener('error',function(e){
     var m=(e&&e.message||'脚本错误')+(e&&e.lineno?(' @行'+e.lineno):'');
+    if(_harmless(m))return;  // 微信X5无害抱怨,不显示红条
     showFatal(m);
     reportStack('window.error',e);
   });
-  window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;showFatal('异步错误: '+(r&&r.message||r));reportStack('unhandledrejection',r||e);});
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e&&e.reason,msg=(r&&r.message||String(r));
+    if(_harmless(msg)){if(e&&e.preventDefault)e.preventDefault();return;}
+    showFatal('异步错误: '+msg);reportStack('unhandledrejection',r||e);
+  });
 })();
 function forceReload(){
   try{
@@ -6627,7 +6638,10 @@ function videoFallback(v){
   d.style.cssText='background:#fff8ec;border:1px dashed #e8b96a;border-radius:10px;padding:18px 14px;color:#8a5a12;font-size:13px;line-height:1.7;text-align:center';
   /* v16：v117「6.4 线段和差」原腾讯视频源已下架，v15 已用 B 站优质替代课补齐并入库 videos/v117.mp4。
      该专门提示保留作兜底（万一文件被删/损坏时给出可操作的补救说明），正常情况视频能加载就不会触发。 */
-  d.innerHTML='🎬 微课视频请在家里观看<br><span style="font-size:12px;opacity:.85">手机流量 / 外网看不了视频（文件太大，没放网上）<br>回家连家里 WiFi、打开局域网地址就能看；打卡答题不受影响</span>';
+  var _isCloud=(typeof videoSrcMode==='function'&&videoSrcMode()==='B');
+  d.innerHTML=_isCloud
+    ? '🎬 这集云端暂时没加载出来<br><span style="font-size:12px;opacity:.85">可点一下稍后重试，或切回「家里」模式（需连家里 WiFi）<br>高频 71 集都已在云端；打卡答题不受影响</span>'
+    : '🎬 微课视频请在家里观看<br><span style="font-size:12px;opacity:.85">点顶部「🏠 家里 / ☁️ 云端」开关切到「云端」，外面就能看<br>或回家连家里 WiFi 看全 123 集；打卡答题不受影响</span>';
   host.appendChild(d);
 }
 function vwRate(v){if(v.playbackRate!==1)v.playbackRate=1;}
