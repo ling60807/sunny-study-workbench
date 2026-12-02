@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.02-v19.2-stable';
+const APP_VER='2026.12.02-v19.3-scorebase';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -5118,7 +5118,12 @@ function unitVisible(u){
 }
 
 /* 本地初始化：先试服务器，失败用 localStorage */
-function seed(){return {kids:KIDS0.map(k=>({...k,done:{},days:[],hardDays:[]})),redeemed:{piao:[],you:[],tu:[],hu:[],lu:[]},wrong:{piao:[],you:[],tu:[],hu:[],lu:[]},rec:{},sbq:{},tmr:{},tmrDone:{},tmrBonus:{},qday:{},ciPay:{},ciAch:{},mvq:{},lvq:{},photo:{},vwatch:{},p100:{}};}
+/* 积分基线快照（2026-12-02 从局域网完整进度导出）：静态版首次打开显示真实累计分，
+   不是 15 分空壳。之后各设备打卡各自存本机，汇总仍用进度码。 */
+const SEED_SUN={"piao":{"sun":952,"last":"2026-12-01","hardLast":"","hardStreak":0},"you":{"sun":2617,"last":"2026-11-30","hardLast":"2026-11-29","hardStreak":2},"tu":{"sun":2671,"last":"2026-11-30","hardLast":"2026-11-29","hardStreak":2},"hu":{"sun":539,"last":"2026-12-01","hardLast":"","hardStreak":0},"lu":{"sun":30,"last":"2026-11-27","hardLast":"","hardStreak":0}};
+function seed(){return {kids:KIDS0.map(function(k){var b=SEED_SUN[k.id]||{};return {...k,
+  sun:(typeof b.sun==='number'?b.sun:15),last:b.last||'',hardLast:b.hardLast||'',
+  hardStreak:b.hardStreak||0,done:{},days:[],hardDays:[]};}),redeemed:{piao:[],you:[],tu:[],hu:[],lu:[]},wrong:{piao:[],you:[],tu:[],hu:[],lu:[]},rec:{},sbq:{},tmr:{},tmrDone:{},tmrBonus:{},qday:{},ciPay:{},ciAch:{},mvq:{},lvq:{},photo:{},vwatch:{},p100:{}};}
 /* ═══ 2026-10-23 学科整合迁移：运动(sp)/睡眠(sl)/睡前平板(pt) → 兔小姐专属(tz) ═══
    旧任务的 done / wdone / pending 键名改写为新 tz 索引，历史进度与每周核定记录不丢；幂等，可重复执行 */
 const MERGE_MAP={'sp-0':'tz-7','sp-1':'tz-8','sp-2':'tz-9','sl-0':'tz-10','pt-0':'tz-11','pt-1':'tz-12'};
