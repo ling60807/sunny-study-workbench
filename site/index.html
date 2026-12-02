@@ -537,6 +537,18 @@ header{
 .glb-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#9fb3c8;font-size:14px;text-align:center;padding:20px}
 .glb-tip{font-size:12px;color:var(--ink3);text-align:center;margin:10px 2px 4px;line-height:1.7}
 @media(max-width:720px){.glb-stage{height:62vh;min-height:360px}.glb-hero{padding:12px 14px}.glb-hero h3{font-size:16px}}
+
+/* A/B 视频源切换按钮 */
+.video-src-btn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #ffcf7a;background:linear-gradient(135deg,#fffaf0,#fff3d9);color:#a86a12;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.18s;line-height:1.3}
+.video-src-btn:hover{box-shadow:0 2px 8px rgba(246,166,35,.28)}
+.video-src-btn.on{border-color:#79bdf5;background:linear-gradient(135deg,#f0f8ff,#e3f1ff);color:#2471a8}
+.vsb-ic{font-size:12px}
+.vsb-tx b{color:inherit}
+.vsb-sw{width:26px;height:15px;border-radius:999px;background:#d8dee4;position:relative;transition:.18s;flex:none}
+.vsb-sw i{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.18s}
+.vsb-sw.on{background:#4a9fe0}
+.vsb-sw.on i{left:13px}
+@media(max-width:520px){.video-src-btn{padding:3px 7px;font-size:10px}.vsb-tx{display:none}}
 </style>
 </head>
 <body data-page-node-id="TVz97NqjdF94z02EEB1dcC">
@@ -545,6 +557,7 @@ header{
   <div class="wrap" data-page-node-id="vMk4tgXP5U69Vr4LvxnR0F">
     <div class="hd-top" data-page-node-id="6ktaAd9WuB1rIHfqgsbloA">
       <div class="brand" data-page-node-id="6qdDJ5IlgKtfHIrY1ACf5U"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="19" r="8.5" fill="#F6A623"/><g stroke="#F6A623" stroke-width="3" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="7.5"/><line x1="20" y1="30.5" x2="20" y2="35"/><line x1="3.5" y1="19" x2="8" y2="19"/><line x1="32" y1="19" x2="36.5" y2="19"/><line x1="8.5" y1="7.5" x2="11.5" y2="10.5"/><line x1="28.5" y1="28.5" x2="31.5" y2="31.5"/><line x1="31.5" y1="7.5" x2="28.5" y2="10.5"/><line x1="8.5" y1="28.5" x2="11.5" y2="31.5"/></g><path d="M20 28 C20 32.5 24 35 28.5 33.5 C28.5 29 24 27 20 28 Z" fill="#5BA85F"/></svg></span><span class="bname">阳光学习能量站</span><span id="verTag" onclick="forceReload()" title="点一下强制更新到最新版" style="cursor:pointer;font-size:11px;font-weight:600;color:var(--ink3);margin-left:8px;letter-spacing:0"></span></div>
+      <button id="videoSrcBtn" class="video-src-btn" onclick="setVideoSrcMode(videoSrcMode()==='A'?'B':'A')" title="切换视频源"></button>
       <div class="kids" id="kids" data-page-node-id="HCv10hULLCloGShb9ZgEsD"></div>
     </div>
     <div class="stats" id="stats" data-page-node-id="U1UdInPybRZEWkJpGkNnsh"></div>
@@ -643,7 +656,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.02-v19.2-stable';
+const APP_VER='2026.12.03-v20.1-cloudvid';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -676,6 +689,58 @@ if(IS_STATIC_SITE){
       };
     }
   }catch(_){}
+}
+/* ═══ A/B 视频源切换（v20）═══
+   A = 家里局域网视频（videos/，仅连家里 WiFi 可看）
+   B = 云端 CDN 视频（cloud-videos/，jsDelivr，任何网络可看）
+   高频 71 集（数学七上 v79-v123 + 语文七上 v124-v149）已上云；其余仍仅家里看。
+   策略：始终用 <video src> 指向；渲染后统一重写 src，切 A/B 不重建 DOM。 */
+const CLOUD_VIDEO_IDS=(function(){
+  var set={};
+  for(var i=79;i<=149;i++)set['v'+i+'.mp4']=1;
+  return set;
+})();
+const CLOUD_CDN='https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/';
+function videoSrcMode(){
+  try{return localStorage.getItem('wb_video_src')||'A';}catch(_){return 'A';}
+}
+function setVideoSrcMode(m){
+  m=(m==='B'?'B':'A');
+  try{localStorage.setItem('wb_video_src',m);}catch(_){}
+  applyVideoSource();
+  renderVideoSrcBtn();
+  try{toast(m==='B'?'☁️ 已切云端视频：外面任何网络都能看':'🏠 已切家里视频：需连家里 WiFi');}catch(_){}
+}
+function applyVideoSource(){
+  var mode=videoSrcMode();
+  var vs=document.querySelectorAll('video.vvideo, video[data-vid]');
+  for(var i=0;i<vs.length;i++){
+    var v=vs[i], f=v.getAttribute('data-vid');
+    if(!f)continue;
+    // 记录原始相对源，避免重复拼接
+    if(!v.dataset.abBase)v.dataset.abBase='videos/'+f;
+    var want=v.dataset.abBase;
+    if(mode==='B'&&CLOUD_VIDEO_IDS[f])want=CLOUD_CDN+encodeURIComponent(f);
+    if(v.getAttribute('src')!==want){
+      try{v.pause();}catch(_){}
+      v.setAttribute('src',want);
+      v.load();
+      // 清除之前失败兜底提示，让新源有机会显示
+      v.dataset.vfDone='';
+      var host=v.parentNode;
+      if(host){var fb=host.querySelector('[data-vf-note]');if(fb)fb.remove();}
+      v.style.display='';
+    }
+  }
+}
+function renderVideoSrcBtn(){
+  var b=document.getElementById('videoSrcBtn');if(!b)return;
+  var m=videoSrcMode();
+  b.innerHTML='<span class="vsb-ic">'+(m==='B'?'☁️':'🏠')+'</span>'
+    +'<span class="vsb-tx">视频源：<b>'+(m==='B'?'云端':'家里')+'</b></span>'
+    +'<span class="vsb-sw '+(m==='B'?'on':'')+'"><i></i></span>';
+  b.className='video-src-btn '+(m==='B'?'on':'');
+  b.title=m==='B'?'云端视频：任何网络可看（高频71集）':'家里视频：需连家里WiFi（全123集）';
 }
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
@@ -5118,7 +5183,12 @@ function unitVisible(u){
 }
 
 /* 本地初始化：先试服务器，失败用 localStorage */
-function seed(){return {kids:KIDS0.map(k=>({...k,done:{},days:[],hardDays:[]})),redeemed:{piao:[],you:[],tu:[],hu:[],lu:[]},wrong:{piao:[],you:[],tu:[],hu:[],lu:[]},rec:{},sbq:{},tmr:{},tmrDone:{},tmrBonus:{},qday:{},ciPay:{},ciAch:{},mvq:{},lvq:{},photo:{},vwatch:{},p100:{}};}
+/* 积分基线快照（2026-12-02 从局域网完整进度导出）：静态版首次打开显示真实累计分，
+   不是 15 分空壳。之后各设备打卡各自存本机，汇总仍用进度码。 */
+const SEED_SUN={"piao":{"sun":952,"last":"2026-12-01","hardLast":"","hardStreak":0},"you":{"sun":2617,"last":"2026-11-30","hardLast":"2026-11-29","hardStreak":2},"tu":{"sun":2671,"last":"2026-11-30","hardLast":"2026-11-29","hardStreak":2},"hu":{"sun":539,"last":"2026-12-01","hardLast":"","hardStreak":0},"lu":{"sun":30,"last":"2026-11-27","hardLast":"","hardStreak":0}};
+function seed(){return {kids:KIDS0.map(function(k){var b=SEED_SUN[k.id]||{};return {...k,
+  sun:(typeof b.sun==='number'?b.sun:15),last:b.last||'',hardLast:b.hardLast||'',
+  hardStreak:b.hardStreak||0,done:{},days:[],hardDays:[]};}),redeemed:{piao:[],you:[],tu:[],hu:[],lu:[]},wrong:{piao:[],you:[],tu:[],hu:[],lu:[]},rec:{},sbq:{},tmr:{},tmrDone:{},tmrBonus:{},qday:{},ciPay:{},ciAch:{},mvq:{},lvq:{},photo:{},vwatch:{},p100:{}};}
 /* ═══ 2026-10-23 学科整合迁移：运动(sp)/睡眠(sl)/睡前平板(pt) → 兔小姐专属(tz) ═══
    旧任务的 done / wdone / pending 键名改写为新 tz 索引，历史进度与每周核定记录不丢；幂等，可重复执行 */
 const MERGE_MAP={'sp-0':'tz-7','sp-1':'tz-8','sp-2':'tz-9','sl-0':'tz-10','pt-0':'tz-11','pt-1':'tz-12'};
@@ -5713,6 +5783,7 @@ function render(){
   renderThemeSwatches();
   initCanvases();
   if(VIEW==='pk')renderPK();
+  applyVideoSource(); renderVideoSrcBtn();
 }
 /* 打卡日历：月视图，标记基础打卡(绿☀)与难度打卡(橙🔥·仅柚子/兔小姐) */
 function renderCal(){
@@ -6507,7 +6578,7 @@ function gwGateCard(){
     <div class="vlock"><div class="vlock-ic">☀️</div>
       <div class="vlock-tx">先完成今天的日常打卡，视频才会开放</div>
       <div class="vlock-sub">打完卡后，还要输入家长密码 ${GW_PASS} 才能观看哦</div>
-      <button class="vlock-btn" onclick="var e=document.getElementById('ciT');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">☀️ 去打卡</button>
+      <button class="vlock-btn" onclick="var e=document.getElementById('ciT');if(e){try{e.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){try{e.scrollIntoView();}catch(__){}}}">☀️ 去打卡</button>
     </div></div>`;
   if(st==='pass')return `<div class="vsec"><div class="sec-t"><span>🔐</span>七年级视频 · 家长密码验证</div>
     <div class="vlock"><div class="vlock-ic">🔐</div>
@@ -6601,7 +6672,7 @@ function renderTuVideos(){
         <div class="vlock-ic">🔒</div>
         <div class="vlock-tx">完成今天的任务打卡后，这里就会打开</div>
         <div class="vlock-sub">先把手头的四科任务和打卡完成，再来看视频～</div>
-        <button class="vlock-btn" onclick="document.getElementById('ciT').scrollIntoView({behavior:'smooth',block:'start'})">☀️ 去打卡</button>
+        <button class="vlock-btn" onclick="(function(){var e=document.getElementById('ciT');if(e){try{e.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){try{e.scrollIntoView();}catch(__){}}}})()">☀️ 去打卡</button>
       </div>`;
     h+='</div>';
     return h;
@@ -8377,7 +8448,7 @@ function mountGlobe(){
   f.setAttribute('src','globe.html');
   f.setAttribute('title','交互式地球仪 · 放松区');
   f.setAttribute('allowfullscreen','');
-  f.onload=function(){
+  const hidePh=function(){
     const ph=document.getElementById('glbPh');if(ph)ph.style.display='none';
     /* 窄屏（手机/平板竖屏）：地球仪自带 280px 固定左栏会挤压地球。
        同源 iframe 里延迟点一下它原生的「◀ 收起面板」，让地球占满；失败也不影响使用。 */
@@ -8386,6 +8457,21 @@ function mountGlobe(){
       const tog=d.getElementById('panel-toggle');if(tog)tog.click();
     }catch(e){}},900);}
   };
+  f.onload=hidePh;
+  /* 双保险：微信 X5 / 弱网下 5.4MB 的 iframe onload 可能迟迟不触发，
+     导致占位符一直转圈显示 0%。这里轮询检查 iframe 文档是否已就绪，
+     就绪就立刻隐藏占位符，不再干等 onload。 */
+  var tries=0;
+  var poll=setInterval(function(){
+    tries++;
+    try{
+      var d=f.contentDocument;
+      if(d&&d.readyState==='complete'&&d.body&&d.body.children.length>2){
+        hidePh();clearInterval(poll);return;
+      }
+    }catch(e){}
+    if(tries>60)clearInterval(poll);   // 最多等 30 秒，避免死循环
+  },500);
   st.appendChild(f);
 }
 function globeFullscreen(){window.open('globe.html','_blank');}
@@ -8405,7 +8491,7 @@ function setView(v){
   try{
     if(v==='globe'&&gv){
       var gy=gv.getBoundingClientRect().top+window.scrollY-12;
-      window.scrollTo({top:Math.max(0,gy),behavior:'smooth'});
+      try{window.scrollTo({top:Math.max(0,gy),behavior:'smooth'});}catch(_){window.scrollTo(0,Math.max(0,gy));}
     }else{window.scrollTo(0,0);}
   }catch(e){try{window.scrollTo(0,0);}catch(e2){}}
 }
