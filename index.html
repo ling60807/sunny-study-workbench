@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.02-v19.3-scorebase';
+const APP_VER='2026.12.02-v19.4-wechatfix';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -6512,7 +6512,7 @@ function gwGateCard(){
     <div class="vlock"><div class="vlock-ic">☀️</div>
       <div class="vlock-tx">先完成今天的日常打卡，视频才会开放</div>
       <div class="vlock-sub">打完卡后，还要输入家长密码 ${GW_PASS} 才能观看哦</div>
-      <button class="vlock-btn" onclick="var e=document.getElementById('ciT');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">☀️ 去打卡</button>
+      <button class="vlock-btn" onclick="var e=document.getElementById('ciT');if(e){try{e.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){try{e.scrollIntoView();}catch(__){}}}">☀️ 去打卡</button>
     </div></div>`;
   if(st==='pass')return `<div class="vsec"><div class="sec-t"><span>🔐</span>七年级视频 · 家长密码验证</div>
     <div class="vlock"><div class="vlock-ic">🔐</div>
@@ -6606,7 +6606,7 @@ function renderTuVideos(){
         <div class="vlock-ic">🔒</div>
         <div class="vlock-tx">完成今天的任务打卡后，这里就会打开</div>
         <div class="vlock-sub">先把手头的四科任务和打卡完成，再来看视频～</div>
-        <button class="vlock-btn" onclick="document.getElementById('ciT').scrollIntoView({behavior:'smooth',block:'start'})">☀️ 去打卡</button>
+        <button class="vlock-btn" onclick="(function(){var e=document.getElementById('ciT');if(e){try{e.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){try{e.scrollIntoView();}catch(__){}}}})()">☀️ 去打卡</button>
       </div>`;
     h+='</div>';
     return h;
@@ -8382,7 +8382,7 @@ function mountGlobe(){
   f.setAttribute('src','globe.html');
   f.setAttribute('title','交互式地球仪 · 放松区');
   f.setAttribute('allowfullscreen','');
-  f.onload=function(){
+  const hidePh=function(){
     const ph=document.getElementById('glbPh');if(ph)ph.style.display='none';
     /* 窄屏（手机/平板竖屏）：地球仪自带 280px 固定左栏会挤压地球。
        同源 iframe 里延迟点一下它原生的「◀ 收起面板」，让地球占满；失败也不影响使用。 */
@@ -8391,6 +8391,21 @@ function mountGlobe(){
       const tog=d.getElementById('panel-toggle');if(tog)tog.click();
     }catch(e){}},900);}
   };
+  f.onload=hidePh;
+  /* 双保险：微信 X5 / 弱网下 5.4MB 的 iframe onload 可能迟迟不触发，
+     导致占位符一直转圈显示 0%。这里轮询检查 iframe 文档是否已就绪，
+     就绪就立刻隐藏占位符，不再干等 onload。 */
+  var tries=0;
+  var poll=setInterval(function(){
+    tries++;
+    try{
+      var d=f.contentDocument;
+      if(d&&d.readyState==='complete'&&d.body&&d.body.children.length>2){
+        hidePh();clearInterval(poll);return;
+      }
+    }catch(e){}
+    if(tries>60)clearInterval(poll);   // 最多等 30 秒，避免死循环
+  },500);
   st.appendChild(f);
 }
 function globeFullscreen(){window.open('globe.html','_blank');}
@@ -8410,7 +8425,7 @@ function setView(v){
   try{
     if(v==='globe'&&gv){
       var gy=gv.getBoundingClientRect().top+window.scrollY-12;
-      window.scrollTo({top:Math.max(0,gy),behavior:'smooth'});
+      try{window.scrollTo({top:Math.max(0,gy),behavior:'smooth'});}catch(_){window.scrollTo(0,Math.max(0,gy));}
     }else{window.scrollTo(0,0);}
   }catch(e){try{window.scrollTo(0,0);}catch(e2){}}
 }
