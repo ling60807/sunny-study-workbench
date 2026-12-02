@@ -467,7 +467,7 @@ header{
 /* ── 打卡日历 ── */
 .cal-card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;}
 .cal-title{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-#ciCal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+#ciCal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:460px;}
 #ciCal .cal-h{font-size:11px;color:var(--ink3);text-align:center;font-weight:600;}
 #ciCal .cal-d{position:relative;aspect-ratio:1/1;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2);}
 #ciCal .cal-d.tod{background:var(--sun);color:#fff;border-color:var(--sun);font-weight:700;}
@@ -643,7 +643,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.11.29-v18-videofullscreen';
+const APP_VER='2026.11.29-v18.1-globefix';
 /* Serveo 公网入口注意：URL 上带 serveo-skip-browser-warning 参数反而会触发一次 302
    （Location 会丢掉所有参数），微信 X5 跟随这次 302 时可能报 ERR_HTTP2_PROTOCOL_ERROR。
    正确做法是依赖 Serveo 首次访问已写入的 cookie，因此自动刷新一律不往 URL 塞这个参数。 */
@@ -8373,7 +8373,12 @@ function setView(v){
   if(v==='pk')renderPK();
   if(v==='wrong')renderWrong();
   if(v==='globe')mountGlobe();
-  try{window.scrollTo(0,0);}catch(e){}
+  try{
+    if(v==='globe'&&gv){
+      var gy=gv.getBoundingClientRect().top+window.scrollY-12;
+      window.scrollTo({top:Math.max(0,gy),behavior:'smooth'});
+    }else{window.scrollTo(0,0);}
+  }catch(e){try{window.scrollTo(0,0);}catch(e2){}}
 }
 function renderPK(){
   const ks=S.kids.slice().sort((a,b)=>b.sun-a.sun);
