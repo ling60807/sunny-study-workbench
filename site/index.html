@@ -656,7 +656,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.03-v20.2-cloudauto';
+const APP_VER='2026.12.03-v20.3-dailyvideo';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -697,10 +697,19 @@ if(IS_STATIC_SITE){
    策略：始终用 <video src> 指向；渲染后统一重写 src，切 A/B 不重建 DOM。 */
 const CLOUD_VIDEO_IDS=(function(){
   var set={};
-  for(var i=79;i<=149;i++)set['v'+i+'.mp4']=1;
+  for(var i=24;i<=68;i++)set['v'+i+'.mp4']=1;   // 数学七下45讲
+  for(var i=79;i<=149;i++)set['v'+i+'.mp4']=1;  // 数学七上45 + 语文七上26
   return set;
 })();
 const CLOUD_CDN='https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/';
+/* 统一生成视频 src：B模式且该集在云端→CDN地址；否则本地相对路径。
+   供静态列表 + 今日一讲动态视频共用，确保两条路径一致。 */
+function videoSrcFor(f){
+  try{
+    if(videoSrcMode()==='B'&&CLOUD_VIDEO_IDS[f])return CLOUD_CDN+encodeURIComponent(f);
+  }catch(_){}
+  return 'videos/'+f;
+}
 function videoSrcMode(){
   try{
     var m=localStorage.getItem('wb_video_src');
@@ -718,7 +727,7 @@ function setVideoSrcMode(m){
 }
 function applyVideoSource(){
   var mode=videoSrcMode();
-  var vs=document.querySelectorAll('video.vvideo, video[data-vid]');
+  var vs=document.querySelectorAll('video.vvideo, video[data-vid], video#mvqVideo');
   for(var i=0;i<vs.length;i++){
     var v=vs[i], f=v.getAttribute('data-vid');
     if(!f)continue;
@@ -6850,7 +6859,7 @@ function lvqInner(){
     '<div class="mvq-clock" id="lvqClock">⏳ 剩余 '+tmrFmt(r.at+LVQ_MS-Date.now())+'</div>'+
     '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
       'x5-video-player-type="h5" preload="metadata" '+
-      'oncontextmenu="return false" onclick="lvqTogglePlay()" src="videos/'+v.f+'" '+
+      'oncontextmenu="return false" onclick="lvqTogglePlay()" src="'+videoSrcFor(v.f)+'" '+
       'onloadedmetadata="lvqResume(this)" ontimeupdate="lvqWatch(this)" onseeking="lvqGuard(this)" '+
       'onended="lvqFinish(this)" onratechange="if(this.playbackRate!==1)this.playbackRate=1" '+
       'onfullscreenchange="lvqNoFullscreen()" onwebkitfullscreenchange="lvqNoFullscreen()"></video>'+
@@ -7106,7 +7115,7 @@ function mvqInner(){
     '<div class="mvq-clock" id="mvqClock">⏳ 剩余 '+tmrFmt(r.at+MVQ_MS-Date.now())+'</div>'+
     '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
       'x5-video-player-type="h5" preload="metadata" '+
-      'oncontextmenu="return false" onclick="mvqTogglePlay()" src="videos/'+v.f+'" '+
+      'oncontextmenu="return false" onclick="mvqTogglePlay()" src="'+videoSrcFor(v.f)+'" '+
       'onloadedmetadata="mvqResume(this)" ontimeupdate="mvqWatch(this)" onseeking="mvqGuard(this)" '+
       'onended="mvqFinish(this)" onratechange="if(this.playbackRate!==1)this.playbackRate=1" '+
       'onfullscreenchange="mvqNoFullscreen()" onwebkitfullscreenchange="mvqNoFullscreen()"></video>'+
