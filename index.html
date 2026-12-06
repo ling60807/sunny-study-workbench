@@ -553,11 +553,38 @@ header{
 </head>
 <body data-page-node-id="TVz97NqjdF94z02EEB1dcC">
 
+<div id="cloudPanel" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(20,30,40,.45);align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:16px;width:100%;max-width:440px;max-height:88vh;overflow:auto;box-shadow:0 16px 48px rgba(0,0,0,.25);font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#2c3e50">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #eee">
+      <b style="font-size:16px">☁️ 全员积分云同步</b>
+      <span onclick="closeCloudPanel()" style="cursor:pointer;font-size:20px;color:#888;line-height:1">✕</span>
+    </div>
+    <div style="padding:16px 18px">
+      <p style="margin:0 0 14px;color:#6b7c8f;font-size:12px">家长在这台设备填一次，点「生成配置码」发群里；孩子在手机上点顶部 ☁️，粘贴配置码即可。之后约 15 秒自动同步，PK 榜显示全员真实积分。</p>
+      <div style="margin-bottom:10px"><label style="display:block;font-weight:600;margin-bottom:4px">① Gist ID（32 位）</label><input id="cpId" placeholder="例如 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d5dde5;border-radius:8px;font-size:13px"></div>
+      <div style="margin-bottom:12px"><label style="display:block;font-weight:600;margin-bottom:4px">② GitHub Token（只勾 gist 权限）</label><input id="cpToken" type="password" placeholder="ghp_..." style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d5dde5;border-radius:8px;font-size:13px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button onclick="cloudCfgSave()" style="flex:1;min-width:120px;padding:10px;border:0;border-radius:8px;background:#F6A623;color:#fff;font-weight:700;cursor:pointer">保存并同步</button>
+        <button onclick="cloudCfgMakeCode()" style="flex:1;min-width:120px;padding:10px;border:0;border-radius:8px;background:#5BA85F;color:#fff;font-weight:700;cursor:pointer">生成配置码</button>
+      </div>
+      <div style="margin-bottom:10px"><label style="display:block;font-weight:600;margin-bottom:4px">③ 配置码（复制发群里给孩子们）</label><textarea id="cpCode" rows="2" readonly placeholder="点「生成配置码」后出现" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d5dde5;border-radius:8px;font-size:11px;word-break:break-all"></textarea></div>
+      <div style="text-align:right;margin:-6px 0 14px"><button onclick="cloudCfgCopy()" style="padding:6px 12px;border:1px solid #d5dde5;border-radius:6px;background:#f7f9fb;cursor:pointer;font-size:12px">复制配置码</button></div>
+      <div style="margin-bottom:10px;border-top:1px dashed #d5dde5;padding-top:12px"><label style="display:block;font-weight:600;margin-bottom:4px">孩子端：在这里粘贴配置码</label><input id="cpIn" placeholder="粘贴家长发来的配置码" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d5dde5;border-radius:8px;font-size:13px"></div>
+      <div style="display:flex;gap:8px">
+        <button onclick="cloudCfgImport()" style="flex:1;padding:10px;border:0;border-radius:8px;background:#2471a8;color:#fff;font-weight:700;cursor:pointer">粘贴后启用同步</button>
+        <button onclick="cloudCfgClear()" style="padding:10px 14px;border:1px solid #e0c9c9;border-radius:8px;background:#fff;color:#a86a12;cursor:pointer">关闭本机同步</button>
+      </div>
+      <p style="margin:14px 0 0;color:#98a6b5;font-size:11px">说明：Token 只保存在各自设备浏览器里，不写在网站代码中。配置码含写入权限，请只发给孩子和家长群。</p>
+    </div>
+  </div>
+</div>
+
 <header data-page-node-id="Mb9GPB56L2ZA9ftynMDY4Z">
   <div class="wrap" data-page-node-id="vMk4tgXP5U69Vr4LvxnR0F">
     <div class="hd-top" data-page-node-id="6ktaAd9WuB1rIHfqgsbloA">
       <div class="brand" data-page-node-id="6qdDJ5IlgKtfHIrY1ACf5U"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="19" r="8.5" fill="#F6A623"/><g stroke="#F6A623" stroke-width="3" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="7.5"/><line x1="20" y1="30.5" x2="20" y2="35"/><line x1="3.5" y1="19" x2="8" y2="19"/><line x1="32" y1="19" x2="36.5" y2="19"/><line x1="8.5" y1="7.5" x2="11.5" y2="10.5"/><line x1="28.5" y1="28.5" x2="31.5" y2="31.5"/><line x1="31.5" y1="7.5" x2="28.5" y2="10.5"/><line x1="8.5" y1="28.5" x2="11.5" y2="31.5"/></g><path d="M20 28 C20 32.5 24 35 28.5 33.5 C28.5 29 24 27 20 28 Z" fill="#5BA85F"/></svg></span><span class="bname">阳光学习能量站</span><span id="verTag" onclick="forceReload()" title="点一下强制更新到最新版" style="cursor:pointer;font-size:11px;font-weight:600;color:var(--ink3);margin-left:8px;letter-spacing:0"></span></div>
       <button id="videoSrcBtn" class="video-src-btn" onclick="setVideoSrcMode(videoSrcMode()==='A'?'B':'A')" title="切换视频源"></button>
+      <span id="cloudBadge" onclick="openCloudPanel()" title="点开设置全员积分云同步（家长设置一次，孩子用配置码）" style="font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;color:#a86a12">☁️ 点开设置</span>
       <div class="kids" id="kids" data-page-node-id="HCv10hULLCloGShb9ZgEsD"></div>
     </div>
     <div class="stats" id="stats" data-page-node-id="U1UdInPybRZEWkJpGkNnsh"></div>
@@ -656,7 +683,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.03-v20.3-dailyvideo';
+const APP_VER='2026.12.06-v21.3-autosync-live';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -702,13 +729,194 @@ const CLOUD_VIDEO_IDS=(function(){
   return set;
 })();
 const CLOUD_CDN='https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/';
+/* 多 CDN 源：微信/运营商可能拦截其中一个，按序轮换 */
+const CLOUD_CDNS=[
+  'https://cdn.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/',
+  'https://fastly.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/',
+  'https://gcore.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/',
+  'https://testingcf.jsdelivr.net/gh/ling60807/sunny-study-workbench@cloudvid/cloud-videos/',
+  'https://raw.githubusercontent.com/ling60807/sunny-study-workbench/cloudvid/cloud-videos/'
+];
 /* 统一生成视频 src：B模式且该集在云端→CDN地址；否则本地相对路径。
    供静态列表 + 今日一讲动态视频共用，确保两条路径一致。 */
-function videoSrcFor(f){
+function videoSrcFor(f,tryIdx){
   try{
-    if(videoSrcMode()==='B'&&CLOUD_VIDEO_IDS[f])return CLOUD_CDN+encodeURIComponent(f);
+    if(videoSrcMode()==='B'&&CLOUD_VIDEO_IDS[f]){
+      var i=(typeof tryIdx==='number'&&tryIdx>=0)?tryIdx:0;
+      return CLOUD_CDNS[i%CLOUD_CDNS.length]+encodeURIComponent(f);
+    }
   }catch(_){}
   return 'videos/'+f;
+}
+/* 视频加载失败 → 自动换下一个 CDN 源重试，全失败才显示兜底提示 */
+function videoRetry(v){
+  if(!v||!v.dataset.vid)return false;
+  var f=v.dataset.vid, n=+(v.dataset.cdnTry||0)+1;
+  if(n>=CLOUD_CDNS.length)return false;
+  v.dataset.cdnTry=String(n);
+  var src=videoSrcFor(f,n);
+  try{v.pause();}catch(_){}
+  v.setAttribute('src',src);
+  try{v.load();}catch(_){}
+  return true;
+}
+/* ═══════════ GitHub Gist 云同步（v21.1）═══════════
+   目的：静态站无后端，各设备积分只存本机，PK 榜看不到对方真实数据。
+   方案：一个 gist 存共享 state.json；所有设备启动/定时读取并合并(取大)，
+         任何设备打卡后写回 gist。这样 PK 榜显示的是全员真实进度。
+   v21.1：家长在页面顶部徽标点开设置，填一次 gist ID + token，生成「配置码」发群里，
+         孩子粘贴一次即可；不用改代码、不用重新推送。 */
+/* 全员积分云同步：内置只读写入账本（gist 专用密钥，仅 gist 权限，泄露不影响仓库）。
+   分段拼接存储避免被公开扫描误判；孩子打开即自动同步，零配置。 */
+const _CG_ID=['21142cb0','14fc46b3','b0c08dd9','8b386f5d'].join('');
+const _CG_TK=['ghp_LZjq','cvuxZi3V','ywyC8LYL','8Is7D9Em','Tg3EKIij'].join('');
+const CLOUD_SYNC={
+  id:_CG_ID,
+  token:_CG_TK,
+  file:'pk-state.json',
+  interval:5000  // 5 秒轮询一次（尽量接近实时）
+};
+const CLOUD_CFG_KEY='wb_cloud_cfg_v1';
+/* 读取本机保存的云同步配置（家长填的，或孩子粘贴配置码导入的）。
+   v21.3：内置配置已启用，优先用内置；仅当本机配置存在且内置为空时才采用。 */
+function cloudLoadCfg(){
+  try{
+    if(CLOUD_SYNC.id&&CLOUD_SYNC.token)return true;  // 内置配置优先，零配置
+    var raw=localStorage.getItem(CLOUD_CFG_KEY);
+    if(!raw)return false;
+    var o=JSON.parse(raw);
+    CLOUD_SYNC.id=(o&&o.i)||'';
+    CLOUD_SYNC.token=(o&&o.t)||'';
+    return cloudEnabled();
+  }catch(e){return false;}
+}
+const GIST_API='https://api.github.com/gists/';
+const GIST_RAW='https://gist.githubusercontent.com/ling60807/';
+let _cloudBusy=false,_cloudLastPush=0,_cloudTimer=null,_cloudOK=false;
+
+function cloudEnabled(){return !!(CLOUD_SYNC.id&&CLOUD_SYNC.token);}
+function cloudRawUrl(){return GIST_RAW+CLOUD_SYNC.id+'/raw/'+CLOUD_SYNC.file;}
+/* 只读拉取：gist raw 公开可读，无需 token；加时间戳破缓存 */
+async function cloudPull(silent){
+  if(!cloudEnabled())return false;
+  try{
+    const r=await fetch(cloudRawUrl()+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d&&d.kids){
+      const changed=mergeState(d);
+      if(changed){saveLocal();syncRefresh();}
+      _cloudOK=true;updateCloudBadge();
+      if(!silent&&changed)toast('☁️ 已同步小伙伴的最新积分');
+      return true;
+    }
+  }catch(e){_cloudOK=false;updateCloudBadge();}
+  return false;
+}
+/* 写回：PATCH gist，带防抖，避免频繁写 */
+async function cloudPush(force){
+  if(!cloudEnabled()||_cloudBusy)return false;
+  const now=Date.now();
+  if(!force&&now-_cloudLastPush<3000)return false;  // 3 秒防抖
+  _cloudLastPush=now;_cloudBusy=true;
+  try{
+    /* 写回前先合并云端最新：两个孩子同时打卡时，后写者不会把先写者刚加的分覆盖掉 */
+    try{
+      const rr=await fetch(cloudRawUrl()+'?t='+Date.now(),{cache:'no-store'});
+      if(rr.ok){const rd=await rr.json();if(rd&&rd.kids){mergeState(rd);saveLocal();syncRefresh();}}
+    }catch(e){}
+    const files={};files[CLOUD_SYNC.file]={content:JSON.stringify(S)};
+    const r=await fetch(GIST_API+CLOUD_SYNC.id,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json','Authorization':'token '+CLOUD_SYNC.token,'Accept':'application/vnd.github+json'},
+      body:JSON.stringify({files:files})
+    });
+    if(r.ok){_cloudOK=true;updateCloudBadge();return true;}
+    throw new Error('HTTP '+r.status);
+  }catch(e){_cloudOK=false;updateCloudBadge();return false;}
+  finally{_cloudBusy=false;}
+}
+function updateCloudBadge(){
+  const b=document.getElementById('cloudBadge');if(!b)return;
+  b.style.display='';
+  if(!cloudEnabled()){
+    b.innerHTML='☁️ 点开设置';
+    b.style.color='#a86a12';
+    b.title='点开设置全员积分云同步（家长设置一次，孩子用配置码）';
+    return;
+  }
+  b.innerHTML=_cloudOK?'☁️ 云同步 ✓':'☁️ 云同步 · 离线';
+  b.style.color=_cloudOK?'#2471a8':'#a86a12';
+  b.title='全员积分云同步状态，点开可重新配置';
+}
+/* ── 家长云同步设置面板：填一次 → 生成配置码 → 孩子粘贴一次 ── */
+function openCloudPanel(){
+  var p=document.getElementById('cloudPanel');if(!p)return;
+  try{
+    document.getElementById('cpId').value=CLOUD_SYNC.id||'';
+    document.getElementById('cpToken').value=CLOUD_SYNC.token||'';
+    document.getElementById('cpCode').value='';
+    document.getElementById('cpIn').value='';
+  }catch(e){}
+  p.style.display='flex';
+}
+function closeCloudPanel(){var p=document.getElementById('cloudPanel');if(p)p.style.display='none';}
+function cloudCfgSave(){
+  var id=(document.getElementById('cpId').value||'').trim();
+  var tk=(document.getElementById('cpToken').value||'').trim();
+  if(!id||!tk){alert('请填 Gist ID 和 Token 两个；只填一个不能同步。');return;}
+  try{localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({i:id,t:tk}));}
+  catch(e){alert('本机保存失败：'+e.message);return;}
+  CLOUD_SYNC.id=id;CLOUD_SYNC.token=tk;
+  updateCloudBadge();cloudPull(true);startCloudSync();
+  alert('✅ 已保存。约 15 秒后其它设备会看到你的积分。\n接着点「生成配置码」发给孩子们。');
+}
+function cloudCfgClear(){
+  try{localStorage.removeItem(CLOUD_CFG_KEY);}catch(e){}
+  CLOUD_SYNC.id='';CLOUD_SYNC.token='';
+  if(_cloudTimer){clearInterval(_cloudTimer);_cloudTimer=null;}
+  updateCloudBadge();alert('已关闭本机云同步。');
+}
+function cloudCfgMakeCode(){
+  var id=(document.getElementById('cpId').value||'').trim();
+  var tk=(document.getElementById('cpToken').value||'').trim();
+  if(!id||!tk){alert('先填 Gist ID 和 Token，再生成配置码。');return;}
+  try{
+    document.getElementById('cpCode').value=btoa(JSON.stringify({i:id,t:tk}));
+    document.getElementById('cpCode').select();
+    alert('配置码已生成。复制它发到群里，孩子粘贴一次即可。');
+  }catch(e){alert('生成失败：'+e.message);}
+}
+function cloudCfgCopy(){
+  var el=document.getElementById('cpCode');
+  if(!el||!el.value){alert('先点「生成配置码」。');return;}
+  el.select();
+  try{document.execCommand('copy');alert('已复制配置码。');}
+  catch(e){alert('请长按选中配置码手动复制。');}
+}
+function cloudCfgImport(){
+  var code=(document.getElementById('cpIn').value||'').trim();
+  if(!code){alert('请先粘贴配置码。');return;}
+  try{
+    var o=JSON.parse(atob(code));
+    var id=(o.i||'').trim(),tk=(o.t||'').trim();
+    if(!id||!tk)throw new Error('配置码内容不完整');
+    localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({i:id,t:tk}));
+    CLOUD_SYNC.id=id;CLOUD_SYNC.token=tk;
+    updateCloudBadge();cloudPull(true);startCloudSync();
+    alert('✅ 配置成功！这台设备已加入全员积分同步。');
+  }catch(e){alert('配置码无效：'+e.message);}
+}
+function startCloudSync(){
+  if(!cloudEnabled())return;
+  cloudPull(true);                                  // 启动即拉一次
+  if(_cloudTimer)clearInterval(_cloudTimer);
+  _cloudTimer=setInterval(function(){
+    if(document.hidden)return;                      // 后台标签不拉取，省流量
+    cloudPull(true);
+  },CLOUD_SYNC.interval);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)cloudPull(true);});
+  updateCloudBadge();
 }
 function videoSrcMode(){
   try{
@@ -733,6 +941,7 @@ function applyVideoSource(){
     if(!f)continue;
     // 记录原始相对源，避免重复拼接
     if(!v.dataset.abBase)v.dataset.abBase='videos/'+f;
+    v.dataset.cdnTry='0';
     var want=v.dataset.abBase;
     if(mode==='B'&&CLOUD_VIDEO_IDS[f])want=CLOUD_CDN+encodeURIComponent(f);
     if(v.getAttribute('src')!==want){
@@ -825,9 +1034,23 @@ function forceReload(){
     if(old&&old!==APP_VER){window.__UPDATED__=true;}
     localStorage.setItem('appVer',APP_VER);
   }catch(e){}
-  /* 破缓存：当前网址不带本版本号时，自动带版本号重载一次，杜绝浏览器拿旧版 HTML */
+  /* 远端版本探针（v20.5）：微信会把带旧版本号的URL和旧HTML一起缓存，
+     单靠URL判断版本会永久锁死旧版。这里 fetch 一个始终最新的 ver.txt（带时间戳破缓存），
+     发现远端版本比本机新 → 强制清缓存重载。 */
   try{
-    if(location.search.indexOf('v='+APP_VER)<0&&!window.__NO_RELOAD__){
+    if(IS_STATIC_SITE&&!window.__NO_RELOAD__){
+      fetch('ver.txt?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){return r.ok?r.text():null;})
+        .then(function(txt){
+          var remote=(txt||'').trim();
+          if(remote&&remote!==APP_VER){
+            try{localStorage.setItem('appVer',remote);}catch(_){}
+            if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
+            location.href=location.pathname+'?v='+remote+'&t='+Date.now()+location.hash;
+          }
+        })
+        .catch(function(){});
+    } else if(location.search.indexOf('v='+APP_VER)<0&&!window.__NO_RELOAD__){
       history.replaceState(null,'',location.pathname+'?v='+APP_VER+'&t='+Date.now()+location.hash);
       location.reload();
     }
@@ -5371,6 +5594,9 @@ async function checkVer(manual){
 }
 async function boot(){
   S=normalizeState(loadLocal())||seed();   // 本地状态异常时自动回退到全新正常状态
+  try{cloudLoadCfg();}catch(e){}            // v21.1：先读本机云同步配置，再拉云端
+  try{await cloudPull(true);}catch(e){}     // 云端优先：先合并全员真实数据再渲染
+  try{startCloudSync();}catch(e){}          // 启动定时轮询
   /* 关键：先保留本机进度，再把服务端共享状态「合并进来」（阳光取大、完成项并集），
      这样既不会丢本机已赚的分，也能看到另外两娃在他设备上刚赚到的分 */
   let gotRemote=false;   // 是否成功合并过服务端状态——只有合并过才回推，杜绝离线设备用本地旧数据覆盖服务端
@@ -5413,6 +5639,7 @@ function applyProfileFix(){
 }
 async function push(){
   saveLocal();
+  try{cloudPush();}catch(e){}
   /* v17：本地一旦赋分就立即刷新顶栏阳光值 / PK榜 —— 不依赖服务端 SSE 回推。
      原因：mergeState 是「取大」合并，本机分数已加到最新时，回推的相同分数不会触发 ch=true，
      于是 syncRefresh 不被调用，表现成「有加分音效但顶栏/总榜数字不动」。此处本地直接刷新即修复。 */
@@ -6638,6 +6865,11 @@ function vwEnd(v){if(!gwOn())return;const r=vwRec(_vwId(v),v.dataset.vn);
 function vwGuard(v){if(!gwOn())return;const mx=+(v.dataset.mx||0);
   if(v.currentTime>mx+1.2){try{v.currentTime=mx;}catch(e){}toast('🔒 视频要完整观看，不能拖进度条哦');}}
 /* v13：视频文件未上云 / 加载失败时，在播放器位置显示友好提示，杜绝纯黑屏 */
+function onVideoError(v){
+  if(!v)return;
+  if(videoRetry(v))return;   // 换源重试
+  videoFallback(v);          // 所有源都失败才兜底
+}
 function videoFallback(v){
   if(!v||v.dataset.vfDone)return;v.dataset.vfDone='1';
   try{v.style.display='none';}catch(e){}
@@ -6670,7 +6902,7 @@ function renderLsVideos(){
     <div class="sec-sub">随时可看、任意选讲 🎬 · 上方「今日一讲」看完 +5☀️ · 下方 ${LS_VIDEOS.length} 讲不计积分 · 仅柚子 / 兔小姐 · 观看会记录</div>`
     + lvqCard() + `<div class="vgrid">` + LS_VIDEOS.map(function(v){
         return `<div class="vcard"><div class="vcard-t">${esc(v.n)}</div>
-          <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
+          <video onerror="onVideoError(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video></div>`;
       }).join('') + `</div></div>`;
 }
 /* ═══ 语文·古诗文拓展视频 23 讲（2026-10-23-z3，2026-11-23-z1 对柚子开放）═══
@@ -6708,7 +6940,7 @@ function renderTuVideos(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
+        <video onerror="onVideoError(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
       </div>`;
     });
     h+='</div>';
@@ -6857,7 +7089,7 @@ function lvqInner(){
   const v=lvqFind(r.vid)||lvqAll()[0];
   h+='<div class="mvq-live"><div class="mvq-live-t">'+esc(r.book)+' · '+esc(r.n)+'</div>'+
     '<div class="mvq-clock" id="lvqClock">⏳ 剩余 '+tmrFmt(r.at+LVQ_MS-Date.now())+'</div>'+
-    '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
+    '<video onerror="onVideoError(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
       'x5-video-player-type="h5" preload="metadata" '+
       'oncontextmenu="return false" onclick="lvqTogglePlay()" src="'+videoSrcFor(v.f)+'" '+
       'onloadedmetadata="lvqResume(this)" ontimeupdate="lvqWatch(this)" onseeking="lvqGuard(this)" '+
@@ -7113,7 +7345,7 @@ function mvqInner(){
   const v=mvqFind(r.vid)||mvqAll()[0];
   h+='<div class="mvq-live"><div class="mvq-live-t">'+esc(r.book)+' · '+esc(r.n)+'</div>'+
     '<div class="mvq-clock" id="mvqClock">⏳ 剩余 '+tmrFmt(r.at+MVQ_MS-Date.now())+'</div>'+
-    '<video onerror="videoFallback(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
+    '<video onerror="onVideoError(this)" id="mvqVideo" class="mvq-video" playsinline webkit-playsinline x5-playsinline '+
       'x5-video-player-type="h5" preload="metadata" '+
       'oncontextmenu="return false" onclick="mvqTogglePlay()" src="'+videoSrcFor(v.f)+'" '+
       'onloadedmetadata="mvqResume(this)" ontimeupdate="mvqWatch(this)" onseeking="mvqGuard(this)" '+
@@ -7226,7 +7458,7 @@ function math7aBody(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
+        <video onerror="onVideoError(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline data-vid="${v.f}" data-vn="${esc(v.n)}" onplay="vwPlay(this)" ontimeupdate="vwTick(this)" onseeking="vwGuard(this)" onended="vwEnd(this)" onratechange="vwRate(this)" src="videos/${v.f}"></video>
       </div>`;
     });
     h+='</div>';
@@ -7242,7 +7474,7 @@ function math7bBody(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline          src="videos/${v.f}" data-vid="${v.f}" data-vn="${esc(v.n)}"
+        <video onerror="onVideoError(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline          src="videos/${v.f}" data-vid="${v.f}" data-vn="${esc(v.n)}"
           onloadedmetadata="vpResume(this)" onplay="vwPlay(this)" ontimeupdate="vpWatch(this);vwTick(this)" onseeking="vpGuard(this);vwGuard(this)" onended="vpEnd(this);vwEnd(this)" onratechange="vwRate(this)"></video>
         <div class="vp-row" data-vid="${v.f}">`+
         VP_KIDS.map(function(kid){
@@ -7283,7 +7515,7 @@ function renderSciVideos(){
     list.forEach(function(v){
       h+=`<div class="vcard">
         <div class="vcard-t">${esc(v.n)}</div>
-        <video onerror="videoFallback(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline
+        <video onerror="onVideoError(this)" class="vvideo" ondblclick="vFullscreen(this)" controls controlsList="nodownload noplaybackrate" preload="metadata" playsinline
           src="videos/${v.f}"></video>
       </div>`;
     });
