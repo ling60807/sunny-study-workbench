@@ -1,1 +1,1 @@
-2026.12.06-v21.3-autosync-live
+2026.12.07-v21.4-pkrefresh
