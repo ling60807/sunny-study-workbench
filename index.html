@@ -683,7 +683,7 @@ header{
 
 <script>
 /* ═══ 版本号 · 每次内容更新请递增 ═══ */
-const APP_VER='2026.12.06-v21.3-autosync-live';
+const APP_VER='2026.12.07-v21.4-pkrefresh';
 /* ═══ 静态站点模式（GitHub Pages 等无后端环境）═══
    Pages 上没有 /api/* 服务。若不拦截，页面启动会发出 state/ver/asrhealth/stream
    等请求并全部 404，SSE 还会反复重连 —— 在手机流量/微信里表现为卡顿、耗电、
@@ -8740,7 +8740,11 @@ function setView(v){
   document.getElementById('tabPk').classList.toggle('on',v==='pk');
   document.getElementById('tabWrong').classList.toggle('on',v==='wrong');
   const tg=document.getElementById('tabGlobe');if(tg)tg.classList.toggle('on',v==='globe');
-  if(v==='pk')renderPK();
+  if(v==='pk'){
+    renderPK();
+    /* v21.4：每次点开PK榜都主动拉一次云端；微信会冻结后台定时器，这样一点就能看到别人最新分 */
+    try{cloudPull(true);}catch(e){}
+  }
   if(v==='wrong')renderWrong();
   if(v==='globe')mountGlobe();
   try{
