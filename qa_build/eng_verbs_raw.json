@@ -1,0 +1,2056 @@
+[
+ {
+  "base": "am，is",
+  "cn": "是",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 am，is（是）的过去式：",
+  "a": [
+   "was"
+  ],
+  "src": "was"
+ },
+ {
+  "base": "am，is",
+  "cn": "是",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 am，is（是）的过去分词：",
+  "a": [
+   "been"
+  ],
+  "src": "been"
+ },
+ {
+  "base": "are",
+  "cn": "是",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 are（是）的过去式：",
+  "a": [
+   "were"
+  ],
+  "src": "were"
+ },
+ {
+  "base": "are",
+  "cn": "是",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 are（是）的过去分词：",
+  "a": [
+   "been"
+  ],
+  "src": "been"
+ },
+ {
+  "base": "do",
+  "cn": "做",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 do（做）的过去式：",
+  "a": [
+   "did"
+  ],
+  "src": "did"
+ },
+ {
+  "base": "do",
+  "cn": "做",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 do（做）的过去分词：",
+  "a": [
+   "done"
+  ],
+  "src": "done"
+ },
+ {
+  "base": "go",
+  "cn": "去",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 go（去）的过去式：",
+  "a": [
+   "went"
+  ],
+  "src": "went"
+ },
+ {
+  "base": "go",
+  "cn": "去",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 go（去）的过去分词：",
+  "a": [
+   "gone"
+  ],
+  "src": "gone"
+ },
+ {
+  "base": "give",
+  "cn": "给",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 give（给）的过去式：",
+  "a": [
+   "gave"
+  ],
+  "src": "gave"
+ },
+ {
+  "base": "give",
+  "cn": "给",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 give（给）的过去分词：",
+  "a": [
+   "given"
+  ],
+  "src": "given"
+ },
+ {
+  "base": "eat",
+  "cn": "吃",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 eat（吃）的过去式：",
+  "a": [
+   "ate"
+  ],
+  "src": "ate"
+ },
+ {
+  "base": "eat",
+  "cn": "吃",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 eat（吃）的过去分词：",
+  "a": [
+   "eaten"
+  ],
+  "src": "eaten"
+ },
+ {
+  "base": "see",
+  "cn": "看见",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 see（看见）的过去式：",
+  "a": [
+   "saw"
+  ],
+  "src": "saw"
+ },
+ {
+  "base": "see",
+  "cn": "看见",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 see（看见）的过去分词：",
+  "a": [
+   "seen"
+  ],
+  "src": "seen"
+ },
+ {
+  "base": "come",
+  "cn": "来",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 come（来）的过去式：",
+  "a": [
+   "came"
+  ],
+  "src": "came"
+ },
+ {
+  "base": "come",
+  "cn": "来",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 come（来）的过去分词：",
+  "a": [
+   "come"
+  ],
+  "src": "come"
+ },
+ {
+  "base": "have",
+  "cn": "有",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 have（有）的过去式：",
+  "a": [
+   "had"
+  ],
+  "src": "had"
+ },
+ {
+  "base": "have",
+  "cn": "有",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 have（有）的过去分词：",
+  "a": [
+   "had"
+  ],
+  "src": "had"
+ },
+ {
+  "base": "let",
+  "cn": "让",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 let（让）的过去式：",
+  "a": [
+   "let"
+  ],
+  "src": "let"
+ },
+ {
+  "base": "let",
+  "cn": "让",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 let（让）的过去分词：",
+  "a": [
+   "let"
+  ],
+  "src": "let"
+ },
+ {
+  "base": "get",
+  "cn": "得到",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 get（得到）的过去式：",
+  "a": [
+   "got"
+  ],
+  "src": "got"
+ },
+ {
+  "base": "get",
+  "cn": "得到",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 get（得到）的过去分词：",
+  "a": [
+   "got"
+  ],
+  "src": "got"
+ },
+ {
+  "base": "say",
+  "cn": "说（内容）",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 say（说（内容））的过去式：",
+  "a": [
+   "said"
+  ],
+  "src": "said"
+ },
+ {
+  "base": "say",
+  "cn": "说（内容）",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 say（说（内容））的过去分词：",
+  "a": [
+   "said"
+  ],
+  "src": "said"
+ },
+ {
+  "base": "tell",
+  "cn": "告诉",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 tell（告诉）的过去式：",
+  "a": [
+   "told"
+  ],
+  "src": "told"
+ },
+ {
+  "base": "tell",
+  "cn": "告诉",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 tell（告诉）的过去分词：",
+  "a": [
+   "told"
+  ],
+  "src": "told"
+ },
+ {
+  "base": "make",
+  "cn": "制造",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 make（制造）的过去式：",
+  "a": [
+   "made"
+  ],
+  "src": "made"
+ },
+ {
+  "base": "make",
+  "cn": "制造",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 make（制造）的过去分词：",
+  "a": [
+   "made"
+  ],
+  "src": "made"
+ },
+ {
+  "base": "hear",
+  "cn": "听见",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 hear（听见）的过去式：",
+  "a": [
+   "heard"
+  ],
+  "src": "heard"
+ },
+ {
+  "base": "hear",
+  "cn": "听见",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 hear（听见）的过去分词：",
+  "a": [
+   "heard"
+  ],
+  "src": "heard"
+ },
+ {
+  "base": "pay",
+  "cn": "支付",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 pay（支付）的过去式：",
+  "a": [
+   "paid"
+  ],
+  "src": "paid"
+ },
+ {
+  "base": "pay",
+  "cn": "支付",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 pay（支付）的过去分词：",
+  "a": [
+   "paid"
+  ],
+  "src": "paid"
+ },
+ {
+  "base": "sell",
+  "cn": "卖",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 sell（卖）的过去式：",
+  "a": [
+   "sold"
+  ],
+  "src": "sold"
+ },
+ {
+  "base": "sell",
+  "cn": "卖",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 sell（卖）的过去分词：",
+  "a": [
+   "sold"
+  ],
+  "src": "sold"
+ },
+ {
+  "base": "sit",
+  "cn": "坐",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 sit（坐）的过去式：",
+  "a": [
+   "sat"
+  ],
+  "src": "sat"
+ },
+ {
+  "base": "sit",
+  "cn": "坐",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 sit（坐）的过去分词：",
+  "a": [
+   "sat"
+  ],
+  "src": "sat"
+ },
+ {
+  "base": "sleep",
+  "cn": "睡觉",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 sleep（睡觉）的过去式：",
+  "a": [
+   "slept"
+  ],
+  "src": "slept"
+ },
+ {
+  "base": "sleep",
+  "cn": "睡觉",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 sleep（睡觉）的过去分词：",
+  "a": [
+   "slept"
+  ],
+  "src": "slept"
+ },
+ {
+  "base": "cost",
+  "cn": "花费",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 cost（花费）的过去式：",
+  "a": [
+   "cost"
+  ],
+  "src": "cost"
+ },
+ {
+  "base": "cost",
+  "cn": "花费",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 cost（花费）的过去分词：",
+  "a": [
+   "cost"
+  ],
+  "src": "cost"
+ },
+ {
+  "base": "put",
+  "cn": "放",
+  "freq": "高频",
+  "kind": "过去式",
+  "q": "写出不规则动词 put（放）的过去式：",
+  "a": [
+   "put"
+  ],
+  "src": "put"
+ },
+ {
+  "base": "put",
+  "cn": "放",
+  "freq": "高频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 put（放）的过去分词：",
+  "a": [
+   "put"
+  ],
+  "src": "put"
+ },
+ {
+  "base": "begin",
+  "cn": "开始",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 begin（开始）的过去式：",
+  "a": [
+   "began"
+  ],
+  "src": "began"
+ },
+ {
+  "base": "begin",
+  "cn": "开始",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 begin（开始）的过去分词：",
+  "a": [
+   "begun"
+  ],
+  "src": "begun"
+ },
+ {
+  "base": "blow",
+  "cn": "吹",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 blow（吹）的过去式：",
+  "a": [
+   "blew"
+  ],
+  "src": "blew"
+ },
+ {
+  "base": "blow",
+  "cn": "吹",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 blow（吹）的过去分词：",
+  "a": [
+   "blown"
+  ],
+  "src": "blown"
+ },
+ {
+  "base": "break",
+  "cn": "打碎",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 break（打碎）的过去式：",
+  "a": [
+   "broke"
+  ],
+  "src": "broke"
+ },
+ {
+  "base": "break",
+  "cn": "打碎",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 break（打碎）的过去分词：",
+  "a": [
+   "broken"
+  ],
+  "src": "broken"
+ },
+ {
+  "base": "choose",
+  "cn": "选择",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 choose（选择）的过去式：",
+  "a": [
+   "chose"
+  ],
+  "src": "chose"
+ },
+ {
+  "base": "choose",
+  "cn": "选择",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 choose（选择）的过去分词：",
+  "a": [
+   "chosen"
+  ],
+  "src": "chosen"
+ },
+ {
+  "base": "draw",
+  "cn": "画",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 draw（画）的过去式：",
+  "a": [
+   "drew"
+  ],
+  "src": "drew"
+ },
+ {
+  "base": "draw",
+  "cn": "画",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 draw（画）的过去分词：",
+  "a": [
+   "drawn"
+  ],
+  "src": "drawn"
+ },
+ {
+  "base": "drink",
+  "cn": "喝",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 drink（喝）的过去式：",
+  "a": [
+   "drank"
+  ],
+  "src": "drank"
+ },
+ {
+  "base": "drink",
+  "cn": "喝",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 drink（喝）的过去分词：",
+  "a": [
+   "drunk"
+  ],
+  "src": "drunk"
+ },
+ {
+  "base": "drive",
+  "cn": "开车",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 drive（开车）的过去式：",
+  "a": [
+   "drove"
+  ],
+  "src": "drove"
+ },
+ {
+  "base": "drive",
+  "cn": "开车",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 drive（开车）的过去分词：",
+  "a": [
+   "driven"
+  ],
+  "src": "driven"
+ },
+ {
+  "base": "fall",
+  "cn": "落下",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 fall（落下）的过去式：",
+  "a": [
+   "fell"
+  ],
+  "src": "fell"
+ },
+ {
+  "base": "fall",
+  "cn": "落下",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 fall（落下）的过去分词：",
+  "a": [
+   "fallen"
+  ],
+  "src": "fallen"
+ },
+ {
+  "base": "fly",
+  "cn": "飞",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 fly（飞）的过去式：",
+  "a": [
+   "flew"
+  ],
+  "src": "flew"
+ },
+ {
+  "base": "fly",
+  "cn": "飞",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 fly（飞）的过去分词：",
+  "a": [
+   "flown"
+  ],
+  "src": "flown"
+ },
+ {
+  "base": "forget",
+  "cn": "忘记",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 forget（忘记）的过去式：",
+  "a": [
+   "forgot"
+  ],
+  "src": "forgot"
+ },
+ {
+  "base": "forget",
+  "cn": "忘记",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 forget（忘记）的过去分词：",
+  "a": [
+   "forgotten"
+  ],
+  "src": "forgotten"
+ },
+ {
+  "base": "grow",
+  "cn": "生长",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 grow（生长）的过去式：",
+  "a": [
+   "grew"
+  ],
+  "src": "grew"
+ },
+ {
+  "base": "grow",
+  "cn": "生长",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 grow（生长）的过去分词：",
+  "a": [
+   "grown"
+  ],
+  "src": "grown"
+ },
+ {
+  "base": "know",
+  "cn": "知道",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 know（知道）的过去式：",
+  "a": [
+   "knew"
+  ],
+  "src": "knew"
+ },
+ {
+  "base": "know",
+  "cn": "知道",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 know（知道）的过去分词：",
+  "a": [
+   "known"
+  ],
+  "src": "known"
+ },
+ {
+  "base": "lie",
+  "cn": "躺；平放；位于",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 lie（躺；平放；位于）的过去式：",
+  "a": [
+   "lay"
+  ],
+  "src": "lay"
+ },
+ {
+  "base": "lie",
+  "cn": "躺；平放；位于",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 lie（躺；平放；位于）的过去分词：",
+  "a": [
+   "lain"
+  ],
+  "src": "lain"
+ },
+ {
+  "base": "ride",
+  "cn": "骑车",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 ride（骑车）的过去式：",
+  "a": [
+   "rode"
+  ],
+  "src": "rode"
+ },
+ {
+  "base": "ride",
+  "cn": "骑车",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 ride（骑车）的过去分词：",
+  "a": [
+   "ridden"
+  ],
+  "src": "ridden"
+ },
+ {
+  "base": "rise",
+  "cn": "升起",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 rise（升起）的过去式：",
+  "a": [
+   "rose"
+  ],
+  "src": "rose"
+ },
+ {
+  "base": "rise",
+  "cn": "升起",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 rise（升起）的过去分词：",
+  "a": [
+   "risen"
+  ],
+  "src": "risen"
+ },
+ {
+  "base": "shake",
+  "cn": "摇动",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 shake（摇动）的过去式：",
+  "a": [
+   "shook"
+  ],
+  "src": "shook"
+ },
+ {
+  "base": "shake",
+  "cn": "摇动",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 shake（摇动）的过去分词：",
+  "a": [
+   "shaken"
+  ],
+  "src": "shaken"
+ },
+ {
+  "base": "sing",
+  "cn": "唱",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 sing（唱）的过去式：",
+  "a": [
+   "sang"
+  ],
+  "src": "sang"
+ },
+ {
+  "base": "sing",
+  "cn": "唱",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 sing（唱）的过去分词：",
+  "a": [
+   "sung"
+  ],
+  "src": "sung"
+ },
+ {
+  "base": "speak",
+  "cn": "说,讲",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 speak（说,讲）的过去式：",
+  "a": [
+   "spoke"
+  ],
+  "src": "spoke"
+ },
+ {
+  "base": "speak",
+  "cn": "说,讲",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 speak（说,讲）的过去分词：",
+  "a": [
+   "spoken"
+  ],
+  "src": "spoken"
+ },
+ {
+  "base": "steal",
+  "cn": "偷窃",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 steal（偷窃）的过去式：",
+  "a": [
+   "stole"
+  ],
+  "src": "stole"
+ },
+ {
+  "base": "steal",
+  "cn": "偷窃",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 steal（偷窃）的过去分词：",
+  "a": [
+   "stolen"
+  ],
+  "src": "stolen"
+ },
+ {
+  "base": "swim",
+  "cn": "游泳",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 swim（游泳）的过去式：",
+  "a": [
+   "swam"
+  ],
+  "src": "swam"
+ },
+ {
+  "base": "swim",
+  "cn": "游泳",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 swim（游泳）的过去分词：",
+  "a": [
+   "swum"
+  ],
+  "src": "swum"
+ },
+ {
+  "base": "take",
+  "cn": "带走",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 take（带走）的过去式：",
+  "a": [
+   "took"
+  ],
+  "src": "took"
+ },
+ {
+  "base": "take",
+  "cn": "带走",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 take（带走）的过去分词：",
+  "a": [
+   "taken"
+  ],
+  "src": "taken"
+ },
+ {
+  "base": "throw",
+  "cn": "扔",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 throw（扔）的过去式：",
+  "a": [
+   "threw"
+  ],
+  "src": "threw"
+ },
+ {
+  "base": "throw",
+  "cn": "扔",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 throw（扔）的过去分词：",
+  "a": [
+   "thrown"
+  ],
+  "src": "thrown"
+ },
+ {
+  "base": "wake",
+  "cn": "唤醒",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 wake（唤醒）的过去式：",
+  "a": [
+   "woke"
+  ],
+  "src": "woke"
+ },
+ {
+  "base": "wake",
+  "cn": "唤醒",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 wake（唤醒）的过去分词：",
+  "a": [
+   "woken"
+  ],
+  "src": "woken"
+ },
+ {
+  "base": "wear",
+  "cn": "穿",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 wear（穿）的过去式：",
+  "a": [
+   "wore"
+  ],
+  "src": "wore"
+ },
+ {
+  "base": "wear",
+  "cn": "穿",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 wear（穿）的过去分词：",
+  "a": [
+   "worn"
+  ],
+  "src": "worn"
+ },
+ {
+  "base": "write",
+  "cn": "写",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 write（写）的过去式：",
+  "a": [
+   "wrote"
+  ],
+  "src": "wrote"
+ },
+ {
+  "base": "write",
+  "cn": "写",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 write（写）的过去分词：",
+  "a": [
+   "written"
+  ],
+  "src": "written"
+ },
+ {
+  "base": "bring",
+  "cn": "带来",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 bring（带来）的过去式：",
+  "a": [
+   "brought"
+  ],
+  "src": "brought"
+ },
+ {
+  "base": "bring",
+  "cn": "带来",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 bring（带来）的过去分词：",
+  "a": [
+   "brought"
+  ],
+  "src": "brought"
+ },
+ {
+  "base": "build",
+  "cn": "建造",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 build（建造）的过去式：",
+  "a": [
+   "built"
+  ],
+  "src": "built"
+ },
+ {
+  "base": "build",
+  "cn": "建造",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 build（建造）的过去分词：",
+  "a": [
+   "built"
+  ],
+  "src": "built"
+ },
+ {
+  "base": "buy",
+  "cn": "买",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 buy（买）的过去式：",
+  "a": [
+   "bought"
+  ],
+  "src": "bought"
+ },
+ {
+  "base": "buy",
+  "cn": "买",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 buy（买）的过去分词：",
+  "a": [
+   "bought"
+  ],
+  "src": "bought"
+ },
+ {
+  "base": "catch",
+  "cn": "捉；抓",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 catch（捉；抓）的过去式：",
+  "a": [
+   "caught"
+  ],
+  "src": "caught"
+ },
+ {
+  "base": "catch",
+  "cn": "捉；抓",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 catch（捉；抓）的过去分词：",
+  "a": [
+   "caught"
+  ],
+  "src": "caught"
+ },
+ {
+  "base": "feed",
+  "cn": "喂养",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 feed（喂养）的过去式：",
+  "a": [
+   "fed"
+  ],
+  "src": "fed"
+ },
+ {
+  "base": "feed",
+  "cn": "喂养",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 feed（喂养）的过去分词：",
+  "a": [
+   "fed"
+  ],
+  "src": "fed"
+ },
+ {
+  "base": "feel",
+  "cn": "感到",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 feel（感到）的过去式：",
+  "a": [
+   "felt"
+  ],
+  "src": "felt"
+ },
+ {
+  "base": "feel",
+  "cn": "感到",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 feel（感到）的过去分词：",
+  "a": [
+   "felt"
+  ],
+  "src": "felt"
+ },
+ {
+  "base": "find",
+  "cn": "发现；找到",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 find（发现；找到）的过去式：",
+  "a": [
+   "found"
+  ],
+  "src": "found"
+ },
+ {
+  "base": "find",
+  "cn": "发现；找到",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 find（发现；找到）的过去分词：",
+  "a": [
+   "found"
+  ],
+  "src": "found"
+ },
+ {
+  "base": "keep",
+  "cn": "保持",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 keep（保持）的过去式：",
+  "a": [
+   "kept"
+  ],
+  "src": "kept"
+ },
+ {
+  "base": "keep",
+  "cn": "保持",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 keep（保持）的过去分词：",
+  "a": [
+   "kept"
+  ],
+  "src": "kept"
+ },
+ {
+  "base": "leave",
+  "cn": "离开",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 leave（离开）的过去式：",
+  "a": [
+   "left"
+  ],
+  "src": "left"
+ },
+ {
+  "base": "leave",
+  "cn": "离开",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 leave（离开）的过去分词：",
+  "a": [
+   "left"
+  ],
+  "src": "left"
+ },
+ {
+  "base": "lend",
+  "cn": "借给",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 lend（借给）的过去式：",
+  "a": [
+   "lent"
+  ],
+  "src": "lent"
+ },
+ {
+  "base": "lend",
+  "cn": "借给",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 lend（借给）的过去分词：",
+  "a": [
+   "lent"
+  ],
+  "src": "lent"
+ },
+ {
+  "base": "lose",
+  "cn": "丢失",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 lose（丢失）的过去式：",
+  "a": [
+   "lost"
+  ],
+  "src": "lost"
+ },
+ {
+  "base": "lose",
+  "cn": "丢失",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 lose（丢失）的过去分词：",
+  "a": [
+   "lost"
+  ],
+  "src": "lost"
+ },
+ {
+  "base": "mean",
+  "cn": "意思是",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 mean（意思是）的过去式：",
+  "a": [
+   "meant"
+  ],
+  "src": "meant"
+ },
+ {
+  "base": "mean",
+  "cn": "意思是",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 mean（意思是）的过去分词：",
+  "a": [
+   "meant"
+  ],
+  "src": "meant"
+ },
+ {
+  "base": "meet",
+  "cn": "遇见",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 meet（遇见）的过去式：",
+  "a": [
+   "met"
+  ],
+  "src": "met"
+ },
+ {
+  "base": "meet",
+  "cn": "遇见",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 meet（遇见）的过去分词：",
+  "a": [
+   "met"
+  ],
+  "src": "met"
+ },
+ {
+  "base": "send",
+  "cn": "派遣",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 send（派遣）的过去式：",
+  "a": [
+   "sent"
+  ],
+  "src": "sent"
+ },
+ {
+  "base": "send",
+  "cn": "派遣",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 send（派遣）的过去分词：",
+  "a": [
+   "sent"
+  ],
+  "src": "sent"
+ },
+ {
+  "base": "shine",
+  "cn": "照耀",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 shine（照耀）的过去式：",
+  "a": [
+   "shone"
+  ],
+  "src": "shone"
+ },
+ {
+  "base": "shine",
+  "cn": "照耀",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 shine（照耀）的过去分词：",
+  "a": [
+   "shone"
+  ],
+  "src": "shone"
+ },
+ {
+  "base": "smell",
+  "cn": "闻到",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 smell（闻到）的过去式：",
+  "a": [
+   "smelled",
+   "smelt"
+  ],
+  "src": "smelled/smelt"
+ },
+ {
+  "base": "smell",
+  "cn": "闻到",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 smell（闻到）的过去分词：",
+  "a": [
+   "smelled",
+   "smelt"
+  ],
+  "src": "smelled/smelt"
+ },
+ {
+  "base": "spend",
+  "cn": "花费",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 spend（花费）的过去式：",
+  "a": [
+   "spent"
+  ],
+  "src": "spent"
+ },
+ {
+  "base": "spend",
+  "cn": "花费",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 spend（花费）的过去分词：",
+  "a": [
+   "spent"
+  ],
+  "src": "spent"
+ },
+ {
+  "base": "spell",
+  "cn": "拼写",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 spell（拼写）的过去式：",
+  "a": [
+   "spelled",
+   "spelt"
+  ],
+  "src": "spelled/spelt"
+ },
+ {
+  "base": "spell",
+  "cn": "拼写",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 spell（拼写）的过去分词：",
+  "a": [
+   "spelled",
+   "spelt"
+  ],
+  "src": "spelled/spelt"
+ },
+ {
+  "base": "stand",
+  "cn": "站立",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 stand（站立）的过去式：",
+  "a": [
+   "stood"
+  ],
+  "src": "stood"
+ },
+ {
+  "base": "stand",
+  "cn": "站立",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 stand（站立）的过去分词：",
+  "a": [
+   "stood"
+  ],
+  "src": "stood"
+ },
+ {
+  "base": "stick",
+  "cn": "粘住",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 stick（粘住）的过去式：",
+  "a": [
+   "stuck"
+  ],
+  "src": "stuck"
+ },
+ {
+  "base": "stick",
+  "cn": "粘住",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 stick（粘住）的过去分词：",
+  "a": [
+   "stuck"
+  ],
+  "src": "stuck"
+ },
+ {
+  "base": "teach",
+  "cn": "教",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 teach（教）的过去式：",
+  "a": [
+   "taught"
+  ],
+  "src": "taught"
+ },
+ {
+  "base": "teach",
+  "cn": "教",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 teach（教）的过去分词：",
+  "a": [
+   "taught"
+  ],
+  "src": "taught"
+ },
+ {
+  "base": "think",
+  "cn": "认为",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 think（认为）的过去式：",
+  "a": [
+   "thought"
+  ],
+  "src": "thought"
+ },
+ {
+  "base": "think",
+  "cn": "认为",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 think（认为）的过去分词：",
+  "a": [
+   "thought"
+  ],
+  "src": "thought"
+ },
+ {
+  "base": "understand",
+  "cn": "理解",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 understand（理解）的过去式：",
+  "a": [
+   "understood"
+  ],
+  "src": "understood"
+ },
+ {
+  "base": "understand",
+  "cn": "理解",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 understand（理解）的过去分词：",
+  "a": [
+   "understood"
+  ],
+  "src": "understood"
+ },
+ {
+  "base": "win",
+  "cn": "赢",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 win（赢）的过去式：",
+  "a": [
+   "won"
+  ],
+  "src": "won"
+ },
+ {
+  "base": "win",
+  "cn": "赢",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 win（赢）的过去分词：",
+  "a": [
+   "won"
+  ],
+  "src": "won"
+ },
+ {
+  "base": "become",
+  "cn": "成为",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 become（成为）的过去式：",
+  "a": [
+   "became"
+  ],
+  "src": "became"
+ },
+ {
+  "base": "become",
+  "cn": "成为",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 become（成为）的过去分词：",
+  "a": [
+   "become"
+  ],
+  "src": "become"
+ },
+ {
+  "base": "run",
+  "cn": "跑",
+  "freq": "中频中频中频",
+  "kind": "过去式",
+  "q": "写出不规则动词 run（跑）的过去式：",
+  "a": [
+   "ran"
+  ],
+  "src": "ran"
+ },
+ {
+  "base": "run",
+  "cn": "跑",
+  "freq": "中频中频中频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 run（跑）的过去分词：",
+  "a": [
+   "run"
+  ],
+  "src": "run"
+ },
+ {
+  "base": "hit",
+  "cn": "撞；击",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 hit（撞；击）的过去式：",
+  "a": [
+   "hit"
+  ],
+  "src": "hit"
+ },
+ {
+  "base": "hit",
+  "cn": "撞；击",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 hit（撞；击）的过去分词：",
+  "a": [
+   "hit"
+  ],
+  "src": "hit"
+ },
+ {
+  "base": "hurt",
+  "cn": "伤害",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 hurt（伤害）的过去式：",
+  "a": [
+   "hurt"
+  ],
+  "src": "hurt"
+ },
+ {
+  "base": "hurt",
+  "cn": "伤害",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 hurt（伤害）的过去分词：",
+  "a": [
+   "hurt"
+  ],
+  "src": "hurt"
+ },
+ {
+  "base": "read",
+  "cn": "读",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 read（读）的过去式：",
+  "a": [
+   "read"
+  ],
+  "src": "read"
+ },
+ {
+  "base": "read",
+  "cn": "读",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 read（读）的过去分词：",
+  "a": [
+   "read"
+  ],
+  "src": "read"
+ },
+ {
+  "base": "set",
+  "cn": "树立",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 set（树立）的过去式：",
+  "a": [
+   "set"
+  ],
+  "src": "set"
+ },
+ {
+  "base": "set",
+  "cn": "树立",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 set（树立）的过去分词：",
+  "a": [
+   "set"
+  ],
+  "src": "set"
+ },
+ {
+  "base": "shut",
+  "cn": "关闭",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 shut（关闭）的过去式：",
+  "a": [
+   "shut"
+  ],
+  "src": "shut"
+ },
+ {
+  "base": "shut",
+  "cn": "关闭",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 shut（关闭）的过去分词：",
+  "a": [
+   "shut"
+  ],
+  "src": "shut"
+ },
+ {
+  "base": "spread",
+  "cn": "传播",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 spread（传播）的过去式：",
+  "a": [
+   "spread"
+  ],
+  "src": "spread"
+ },
+ {
+  "base": "spread",
+  "cn": "传播",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 spread（传播）的过去分词：",
+  "a": [
+   "spread"
+  ],
+  "src": "spread"
+ },
+ {
+  "base": "burn",
+  "cn": "燃烧",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 burn（燃烧）的过去式：",
+  "a": [
+   "burned",
+   "burnt"
+  ],
+  "src": "burned/burnt"
+ },
+ {
+  "base": "burn",
+  "cn": "燃烧",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 burn（燃烧）的过去分词：",
+  "a": [
+   "burned",
+   "burnt"
+  ],
+  "src": "burned/burnt"
+ },
+ {
+  "base": "deal",
+  "cn": "处理",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 deal（处理）的过去式：",
+  "a": [
+   "dealt"
+  ],
+  "src": "dealt"
+ },
+ {
+  "base": "deal",
+  "cn": "处理",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 deal（处理）的过去分词：",
+  "a": [
+   "dealt"
+  ],
+  "src": "dealt"
+ },
+ {
+  "base": "dig",
+  "cn": "挖",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 dig（挖）的过去式：",
+  "a": [
+   "dug"
+  ],
+  "src": "dug"
+ },
+ {
+  "base": "dig",
+  "cn": "挖",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 dig（挖）的过去分词：",
+  "a": [
+   "dug"
+  ],
+  "src": "dug"
+ },
+ {
+  "base": "dream",
+  "cn": "做梦",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 dream（做梦）的过去式：",
+  "a": [
+   "dreamed",
+   "dreamt"
+  ],
+  "src": "dreamed/dreamt"
+ },
+ {
+  "base": "dream",
+  "cn": "做梦",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 dream（做梦）的过去分词：",
+  "a": [
+   "dreamed",
+   "dreamt"
+  ],
+  "src": "dreamed/dreamt"
+ },
+ {
+  "base": "fight",
+  "cn": "斗争",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 fight（斗争）的过去式：",
+  "a": [
+   "fought"
+  ],
+  "src": "fought"
+ },
+ {
+  "base": "fight",
+  "cn": "斗争",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 fight（斗争）的过去分词：",
+  "a": [
+   "fought"
+  ],
+  "src": "fought"
+ },
+ {
+  "base": "hang",
+  "cn": "绞死",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 hang（绞死）的过去式：",
+  "a": [
+   "hanged"
+  ],
+  "src": "hanged"
+ },
+ {
+  "base": "hang",
+  "cn": "绞死",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 hang（绞死）的过去分词：",
+  "a": [
+   "hanged"
+  ],
+  "src": "hanged"
+ },
+ {
+  "base": "hang",
+  "cn": "挂",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 hang（挂）的过去式：",
+  "a": [
+   "hung"
+  ],
+  "src": "hung"
+ },
+ {
+  "base": "hang",
+  "cn": "挂",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 hang（挂）的过去分词：",
+  "a": [
+   "hung"
+  ],
+  "src": "hung"
+ },
+ {
+  "base": "lie",
+  "cn": "撒谎",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 lie（撒谎）的过去式：",
+  "a": [
+   "lied"
+  ],
+  "src": "lied"
+ },
+ {
+  "base": "lie",
+  "cn": "撒谎",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 lie（撒谎）的过去分词：",
+  "a": [
+   "lied"
+  ],
+  "src": "lied"
+ },
+ {
+  "base": "speed",
+  "cn": "加速",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 speed（加速）的过去式：",
+  "a": [
+   "sped"
+  ],
+  "src": "sped"
+ },
+ {
+  "base": "speed",
+  "cn": "加速",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 speed（加速）的过去分词：",
+  "a": [
+   "sped"
+  ],
+  "src": "sped"
+ },
+ {
+  "base": "bear",
+  "cn": "忍受",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 bear（忍受）的过去式：",
+  "a": [
+   "bore"
+  ],
+  "src": "bore"
+ },
+ {
+  "base": "bear",
+  "cn": "忍受",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 bear（忍受）的过去分词：",
+  "a": [
+   "born"
+  ],
+  "src": "born"
+ },
+ {
+  "base": "can",
+  "cn": "可以",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 can（可以）的过去式：",
+  "a": [
+   "could"
+  ],
+  "src": "could"
+ },
+ {
+  "base": "may",
+  "cn": "可能",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 may（可能）的过去式：",
+  "a": [
+   "might"
+  ],
+  "src": "might"
+ },
+ {
+  "base": "mistake",
+  "cn": "误解",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 mistake（误解）的过去式：",
+  "a": [
+   "mistook"
+  ],
+  "src": "mistook"
+ },
+ {
+  "base": "mistake",
+  "cn": "误解",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 mistake（误解）的过去分词：",
+  "a": [
+   "mistaken"
+  ],
+  "src": "mistaken"
+ },
+ {
+  "base": "ring",
+  "cn": "打电话",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 ring（打电话）的过去式：",
+  "a": [
+   "rang"
+  ],
+  "src": "rang"
+ },
+ {
+  "base": "ring",
+  "cn": "打电话",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 ring（打电话）的过去分词：",
+  "a": [
+   "rung"
+  ],
+  "src": "rung"
+ },
+ {
+  "base": "show",
+  "cn": "表明",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 show（表明）的过去式：",
+  "a": [
+   "showed"
+  ],
+  "src": "showed"
+ },
+ {
+  "base": "show",
+  "cn": "表明",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 show（表明）的过去分词：",
+  "a": [
+   "shown"
+  ],
+  "src": "shown"
+ },
+ {
+  "base": "beat",
+  "cn": "打败",
+  "freq": "低频",
+  "kind": "过去式",
+  "q": "写出不规则动词 beat（打败）的过去式：",
+  "a": [
+   "beat"
+  ],
+  "src": "beat"
+ },
+ {
+  "base": "beat",
+  "cn": "打败",
+  "freq": "低频",
+  "kind": "过去分词",
+  "q": "写出不规则动词 beat（打败）的过去分词：",
+  "a": [
+   "beaten"
+  ],
+  "src": "beaten"
+ }
+]

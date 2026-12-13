@@ -25,5 +25,9 @@ qimg/
 ink/
 photos/
 
+# 推送脚本内含访问令牌，绝不进公开仓库
+qa_build/push_v22.py
+qa_build/push_tree.py
+
 # WorkBuddy 内部数据
 .workbuddy/

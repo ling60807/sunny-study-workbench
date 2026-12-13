@@ -1,0 +1,642 @@
+[
+ {
+  "group": "A-B",
+  "words": "be, break, bring, build, buy",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：It ________ (build) three years ago, and since then, it 2. ________ (be) a popular place for us to practice speaking.",
+  "a": "was built",
+  "h": "build → was built"
+ },
+ {
+  "group": "A-B",
+  "words": "be, break, bring, build, buy",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：It 1. ________ (build) three years ago, and since then, it ________ (be) a popular place for us to practice speaking.",
+  "a": "has been",
+  "h": "be → has been"
+ },
+ {
+  "group": "A-B",
+  "words": "be, break, bring, build, buy",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：Last week, I ________ (bring) my favorite English novel there, but I accidentally 4. ________ (break) its cover when I put it on the shelf.",
+  "a": "brought",
+  "h": "bring → brought"
+ },
+ {
+  "group": "A-B",
+  "words": "be, break, bring, build, buy",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：Last week, I 3. ________ (bring) my favorite English novel there, but I accidentally ________ (break) its cover when I put it on the shelf.",
+  "a": "broke",
+  "h": "break → broke"
+ },
+ {
+  "group": "A-B",
+  "words": "be, break, bring, build, buy",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：My deskmate Lily ________ (buy) a new tape for me, and now the book 6. ________ (be) repaired well.",
+  "a": "bought",
+  "h": "buy → bought"
+ },
+ {
+  "group": "A-B",
+  "words": "be, break, bring, build, buy",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：My deskmate Lily 5. ________ (buy) a new tape for me, and now the book ________ (be) repaired well.",
+  "a": "has been",
+  "h": "be → has been"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：First, we ________ (choose) to collect old books to give to the village school — so far, we 2. ________ (choose) more than 200 books.",
+  "a": "chose",
+  "h": "choose → chose"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：First, we 1. ________ (choose) to collect old books to give to the village school — so far, we ________ (choose) more than 200 books.",
+  "a": "have chosen",
+  "h": "choose → have chosen"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：Last weekend, my family ________ (come) to help, and my dad 4. ________ (cut) some wooden shelves for the books.",
+  "a": "came",
+  "h": "come → came"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：Last weekend, my family 3. ________ (come) to help, and my dad ________ (cut) some wooden shelves for the books.",
+  "a": "cut",
+  "h": "cut → cut"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：The shelves ________ (cost) no money because we used old wood.",
+  "a": "cost",
+  "h": "cost → cost"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：When we sent the books to the village, the kids ________ (catch) the books happily, and I 7. ________ (dare) to give a short English speech to them — I never thought I could do that before!",
+  "a": "caught",
+  "h": "catch → caught"
+ },
+ {
+  "group": "C",
+  "words": "catch, choose, come, cost, cut, dare",
+  "num": 7,
+  "q": "用括号动词的正确形式填空：When we sent the books to the village, the kids 6. ________ (catch) the books happily, and I ________ (dare) to give a short English speech to them — I never thought I could do that before!",
+  "a": "dared",
+  "h": "dare → dared"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：I ________ (do) a lot of things for her: first, I 2. ________ (draw) a picture of our family — it 3. ________ (be) colored with her favorite pink.",
+  "a": "did",
+  "h": "do → did"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：I 1. ________ (do) a lot of things for her: first, I ________ (draw) a picture of our family — it 3. ________ (be) colored with her favorite pink.",
+  "a": "drew",
+  "h": "draw → drew"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：I 1. ________ (do) a lot of things for her: first, I 2. ________ (draw) a picture of our family — it ________ (be) colored with her favorite pink.",
+  "a": "was",
+  "h": "be → was"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：Then, I ________ (drink) a cup of milk to get energy, and my dad 5. ________ (drive) us to the cake shop.",
+  "a": "drank",
+  "h": "drink → drank"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：Then, I 4. ________ (drink) a cup of milk to get energy, and my dad ________ (drive) us to the cake shop.",
+  "a": "drove",
+  "h": "drive → drove"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：I ________ (drop) the cake box when I got out of the car, but luckily the cake 7. ________ (not break) — it 8. ________ (be) protected by the box.",
+  "a": "dropped",
+  "h": "drop → dropped"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 8,
+  "q": "用括号动词的正确形式填空：I 6. ________ (drop) the cake box when I got out of the car, but luckily the cake 7. ________ (not break) — it ________ (be) protected by the box.",
+  "a": "was",
+  "h": "be → was"
+ },
+ {
+  "group": "D",
+  "words": "do, draw, drink, drive, drop",
+  "num": 9,
+  "q": "用括号动词的正确形式填空：Mom said it was the best birthday she ________ (have) ever had!",
+  "a": "had",
+  "h": "have → had"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：The river there ________ (freeze) hard, so we could walk on it.",
+  "a": "froze",
+  "h": "freeze → froze"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：We ________ (fly) kites on the ice, but I almost 3. ________ (forget) to wear gloves — my hands 4. ________ (feel) like ice until my uncle gave me his.",
+  "a": "flew",
+  "h": "fly → flew"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：We 2. ________ (fly) kites on the ice, but I almost ________ (forget) to wear gloves — my hands 4. ________ (feel) like ice until my uncle gave me his.",
+  "a": "forgot",
+  "h": "forget → forgot"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：We 2. ________ (fly) kites on the ice, but I almost 3. ________ (forget) to wear gloves — my hands ________ (feel) like ice until my uncle gave me his.",
+  "a": "felt",
+  "h": "feel → felt"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：At noon, we ________ (eat) hot pot in a small restaurant; the food 6. ________ (be) so delicious that I 7. ________ (eat) two bowls of rice.",
+  "a": "ate",
+  "h": "eat → ate"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：At noon, we 5. ________ (eat) hot pot in a small restaurant; the food ________ (be) so delicious that I 7. ________ (eat) two bowls of rice.",
+  "a": "was",
+  "h": "be → was"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 7,
+  "q": "用括号动词的正确形式填空：At noon, we 5. ________ (eat) hot pot in a small restaurant; the food 6. ________ (be) so delicious that I ________ (eat) two bowls of rice.",
+  "a": "ate",
+  "h": "eat → ate"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 8,
+  "q": "用括号动词的正确形式填空：In the afternoon, we ________ (feed) the sheep on the farm, and when two sheep 9. ________ (fight) for grass, we 10. ________ (find) a way to separate them.",
+  "a": "fed",
+  "h": "feed → fed"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 9,
+  "q": "用括号动词的正确形式填空：In the afternoon, we 8. ________ (feed) the sheep on the farm, and when two sheep ________ (fight) for grass, we 10. ________ (find) a way to separate them.",
+  "a": "fought",
+  "h": "fight → fought"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 10,
+  "q": "用括号动词的正确形式填空：In the afternoon, we 8. ________ (feed) the sheep on the farm, and when two sheep 9. ________ (fight) for grass, we ________ (find) a way to separate them.",
+  "a": "found",
+  "h": "find → found"
+ },
+ {
+  "group": "E-F",
+  "words": "eat, fly, forget, freeze, feed, feel, fight, find",
+  "num": 11,
+  "q": "用括号动词的正确形式填空：By the end of the day, I ________ (feel) tired but happy.",
+  "a": "felt",
+  "h": "feel → felt"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：Our class has a charity tradition: every year, we ________ (give) away old toys to poor children.",
+  "a": "give",
+  "h": "give → give"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：Last year, I ________ (give) my teddy bear — I 3. ________ (keep) it for five years, but I knew it would make a child happy.",
+  "a": "gave",
+  "h": "give → gave"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：Last year, I 2. ________ (give) my teddy bear — I ________ (keep) it for five years, but I knew it would make a child happy.",
+  "a": "had kept",
+  "h": "keep → had kept"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：The toys ________ (send) to a village school, and we 5. ________ (go) to visit the kids there.",
+  "a": "were sent",
+  "h": "send → were sent"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：The toys 4. ________ (send) to a village school, and we ________ (go) to visit the kids there.",
+  "a": "went",
+  "h": "go → went"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：When we arrived, the kids ________ (run) to us, and one little girl told me she 7. ________ (never have) a toy before.",
+  "a": "ran",
+  "h": "run → ran"
+ },
+ {
+  "group": "G",
+  "words": "give, go",
+  "num": 9,
+  "q": "用括号动词的正确形式填空：This year, we 8. ________ (already give) more than 100 toys, and we plan to ________ (go) to the village again next month.",
+  "a": "go",
+  "h": "go → go"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：Last month, our school ________ (hold) a sports meeting.",
+  "a": "held",
+  "h": "hold → held"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：When I ran past the third lap, I tripped and ________ (hurt) my knee.",
+  "a": "hurt",
+  "h": "hurt → hurt"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：My friend Amy ________ (keep) me company and told me to put ice on the knee — she 4. ________ (know) first aid because her mom is a nurse.",
+  "a": "kept",
+  "h": "keep → kept"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：My friend Amy 3. ________ (keep) me company and told me to put ice on the knee — she ________ (know) first aid because her mom is a nurse.",
+  "a": "knew",
+  "h": "know → knew"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：The race ________ (won) by Tom, but the teacher said I was brave because I tried to finish even though I was hurt.",
+  "a": "was won",
+  "h": "won → was won"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：Now my knee ________ (heal) well, and I 7. ________ (know) I should wear sports shoes with good support next time.",
+  "a": "has healed",
+  "h": "heal → has healed"
+ },
+ {
+  "group": "H-K",
+  "words": "hold, hurt, keep, know",
+  "num": 7,
+  "q": "用括号动词的正确形式填空：Now my knee 6. ________ (heal) well, and I ________ (know) I should wear sports shoes with good support next time.",
+  "a": "know",
+  "h": "know → know"
+ },
+ {
+  "group": "L",
+  "words": "lay, leave, let",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：I ________ (leave) my alarm clock at my grandma’s house yesterday, so I woke up late.",
+  "a": "had left",
+  "h": "leave → had left"
+ },
+ {
+  "group": "L",
+  "words": "lay, leave, let",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：I ________ (lay) my school uniform on the bed quickly, but I almost 3. ________ (leave) my math homework.",
+  "a": "laid",
+  "h": "lay → laid"
+ },
+ {
+  "group": "L",
+  "words": "lay, leave, let",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：I 2. ________ (lay) my school uniform on the bed quickly, but I almost ________ (leave) my math homework.",
+  "a": "left",
+  "h": "leave → left"
+ },
+ {
+  "group": "L",
+  "words": "lay, leave, let",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：My mom ________ (let) me take her bike, and on the way, I saw my classmate Mike — he 5. ________ (leave) his notebook at home too, so we decided to share mine in class.",
+  "a": "let",
+  "h": "let → let"
+ },
+ {
+  "group": "L",
+  "words": "lay, leave, let",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：My mom 4. ________ (let) me take her bike, and on the way, I saw my classmate Mike — he ________ (leave) his notebook at home too, so we decided to share mine in class.",
+  "a": "had left",
+  "h": "leave → had left"
+ },
+ {
+  "group": "L",
+  "words": "lay, leave, let",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：When we arrived at school, the teacher ________ (tell) us that homework 7. ________ (can hand in) before noon, so we both felt relaxed.",
+  "a": "told",
+  "h": "tell → told"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：This Saturday, the sun ________ (rise) at 6 a.m., and I 2. ________ (read) the newspaper while waiting for customers.",
+  "a": "rose",
+  "h": "rise → rose"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：This Saturday, the sun 1. ________ (rise) at 6 a.m., and I ________ (read) the newspaper while waiting for customers.",
+  "a": "read",
+  "h": "read → read"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：At 9 a.m., a lady ________ (come) to buy some fruit — she 4. ________ (pay) 15 yuan and said the fruit was fresh.",
+  "a": "came",
+  "h": "come → came"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：At 9 a.m., a lady 3. ________ (come) to buy some fruit — she ________ (pay) 15 yuan and said the fruit was fresh.",
+  "a": "paid",
+  "h": "pay → paid"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：Then I ________ (put) some new apples on the shelf, and my grandma 6. ________ (ride) her bike to get more vegetables.",
+  "a": "put",
+  "h": "put → put"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：Then I 5. ________ (put) some new apples on the shelf, and my grandma ________ (ride) her bike to get more vegetables.",
+  "a": "rode",
+  "h": "ride → rode"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 7,
+  "q": "用括号动词的正确形式填空：Suddenly, the phone ________ (ring) — it was my mom, telling me to pick up my little sister after school.",
+  "a": "rang",
+  "h": "ring → rang"
+ },
+ {
+  "group": "P-R",
+  "words": "pay, put, read, ride, ring, rise, run",
+  "num": 8,
+  "q": "用括号动词的正确形式填空：At noon, a little boy ________ (run) into the shop and knocked over a basket, but we 9. ________ (not get) angry — we helped him pick up the fruit together.",
+  "a": "ran",
+  "h": "run → ran"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：My dad said we ________ (shall) 2. ________ (swim) first, but when we got to the water, we 3. ________ (see) a sign that said “No Swimming”.",
+  "a": "should",
+  "h": "shall → should"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：My dad said we 1. ________ (shall) ________ (swim) first, but when we got to the water, we 3. ________ (see) a sign that said “No Swimming”.",
+  "a": "swim",
+  "h": "swim → swim"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：My dad said we 1. ________ (shall) 2. ________ (swim) first, but when we got to the water, we ________ (see) a sign that said “No Swimming”.",
+  "a": "saw",
+  "h": "see → saw"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：So we ________ (set) up a picnic mat on the sand.",
+  "a": "set",
+  "h": "set → set"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：My mom ________ (sweep) the sand off the mat, and my brother 6. ________ (send) a photo to his friend.",
+  "a": "swept",
+  "h": "sweep → swept"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：My mom 5. ________ (sweep) the sand off the mat, and my brother ________ (send) a photo to his friend.",
+  "a": "sent",
+  "h": "send → sent"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 7,
+  "q": "用括号动词的正确形式填空：A man came to sell ice cream — he ________ (sell) all his ice cream in an hour.",
+  "a": "sold",
+  "h": "sell → sold"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 8,
+  "q": "用括号动词的正确形式填空：Suddenly, a little girl cried because her toy ________ (steal).",
+  "a": "had been stolen",
+  "h": "steal → had been stolen"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 9,
+  "q": "用括号动词的正确形式填空：We ________ (stop) a boy who was running with the toy, and he gave it back.",
+  "a": "stopped",
+  "h": "stop → stopped"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 10,
+  "q": "用括号动词的正确形式填空：The girl’s mom ________ (shake) our hands and 11. ________ (say) “Thank you” many times.",
+  "a": "shook",
+  "h": "shake → shook"
+ },
+ {
+  "group": "S",
+  "words": "say, see, sell, send, set, shake, shall, steal, stop, sweep, swim",
+  "num": 11,
+  "q": "用括号动词的正确形式填空：The girl’s mom 10. ________ (shake) our hands and ________ (say) “Thank you” many times.",
+  "a": "said",
+  "h": "say → said"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 1,
+  "q": "用括号动词的正确形式填空：My grandpa loves taking photos, and last month he ________ (teach) me how to use his old camera.",
+  "a": "taught",
+  "h": "teach → taught"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 2,
+  "q": "用括号动词的正确形式填空：He ________ (take) a photo of a bird to show me the skills — he said the photo 3. ________ (take) in the early morning when the light is soft.",
+  "a": "took",
+  "h": "take → took"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 3,
+  "q": "用括号动词的正确形式填空：He 2. ________ (take) a photo of a bird to show me the skills — he said the photo ________ (take) in the early morning when the light is soft.",
+  "a": "was taken",
+  "h": "take → was taken"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 4,
+  "q": "用括号动词的正确形式填空：Grandpa ________ (teach) me to relax, and after an hour, I 5. ________ (take) a beautiful photo of a sunflower.",
+  "a": "taught",
+  "h": "teach → taught"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 5,
+  "q": "用括号动词的正确形式填空：Grandpa 4. ________ (teach) me to relax, and after an hour, I ________ (take) a beautiful photo of a sunflower.",
+  "a": "took",
+  "h": "take → took"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 6,
+  "q": "用括号动词的正确形式填空：I ________ (send) the photo to my teacher, and she said it was the best photo she 7. ________ (see) from a student.",
+  "a": "sent",
+  "h": "send → sent"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 7,
+  "q": "用括号动词的正确形式填空：I 6. ________ (send) the photo to my teacher, and she said it was the best photo she ________ (see) from a student.",
+  "a": "had seen",
+  "h": "see → had seen"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 8,
+  "q": "用括号动词的正确形式填空：Now I ________ (take) photos every weekend, and I 9. ________ (learn) a lot from Grandpa’s lessons.",
+  "a": "take",
+  "h": "take → take"
+ },
+ {
+  "group": "T",
+  "words": "take, teach",
+  "num": 9,
+  "q": "用括号动词的正确形式填空：Now I 8. ________ (take) photos every weekend, and I ________ (learn) a lot from Grandpa’s lessons.",
+  "a": "have learned",
+  "h": "learn → have learned"
+ }
+]
